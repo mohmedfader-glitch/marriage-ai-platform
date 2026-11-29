@@ -5,7 +5,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="manifest" href="manifest.json">
-
 <script>
 async function enableVisitorNotifications() {
     if (!("serviceWorker" in navigator) || !("PushManager" in window)) {
@@ -60,18 +59,16 @@ async function enableVisitorNotifications() {
         await registration.update();
         await navigator.serviceWorker.ready;
 
-        var oldSubscription =
+        // إعادة استخدام الاشتراك الموجود إن وُجد حتى لا يتعطل اشتراك الإدارة على الجهاز نفسه.
+        var subscription =
             await registration.pushManager.getSubscription();
 
-        if (oldSubscription) {
-            await oldSubscription.unsubscribe();
-        }
-
-        var subscription =
-            await registration.pushManager.subscribe({
+        if (!subscription) {
+            subscription = await registration.pushManager.subscribe({
                 userVisibleOnly: true,
                 applicationServerKey: applicationServerKey
             });
+        }
 
         var subscriptionData = subscription.toJSON();
 
@@ -2165,7 +2162,7 @@ var fields = [
             loadRegistrationRequests();
         }
 
-// طلب إذن إشعارات المتصفح من خلال ضغطة المدير المباشرة.
+// تفعيل إشعارات الإدارة الحقيقية وحفظ اشتراك الجهاز في Supabase.
 async function enableAdminNotifications() {
     var status = document.getElementById("admin-notification-status");
     var button = document.getElementById("enable-admin-notifications-btn");
@@ -2175,33 +2172,77 @@ async function enableAdminNotifications() {
         notifyUser("يجب تسجيل دخول الإدارة قبل تفعيل الإشعارات");
         return;
     }
-    if (!("Notification" in window)) {
-        if (status) status.textContent = "المتصفح لا يدعم الإشعارات";
-        notifyUser("هذا المتصفح لا يدعم إشعارات سطح المكتب");
+
+    if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) {
+        if (status) status.textContent = "المتصفح لا يدعم إشعارات Push";
+        notifyUser("هذا المتصفح لا يدعم إشعارات الجهاز");
         return;
     }
 
     try {
         var permission = Notification.permission;
-        if (permission !== "granted") permission = await Notification.requestPermission();
+        if (permission !== "granted") {
+            permission = await Notification.requestPermission();
+        }
         if (permission !== "granted") {
             if (status) status.textContent = "لم يتم السماح بالإشعارات";
-            notifyUser("اسمح بإشعارات الموقع من إعدادات المتصفح ثم حاول مجدداً");
+            notifyUser("اسمح بإشعارات الموقع ثم حاول مجدداً");
             return;
         }
 
-        adminNotificationsEnabled = true;
-        if (status) status.textContent = "الإشعارات مفعّلة للطلبات الجديدة";
-        if (button) button.textContent = "🔔 الإشعارات مفعّلة";
-        notifyUser("تم تفعيل إشعارات الطلبات الجديدة");
+        var publicKey = "BAv8Y38qJd9EU1V9jJSYFh0sQtL02Y9ayTRyGNO0rm8BJdp2QWdv4EVntPQuHCIsl419r2AOPekLRKKAVVU2Eb4";
+        var padding = "=".repeat((4 - publicKey.length % 4) % 4);
+        var base64 = (publicKey + padding).replace(/-/g, "+").replace(/_/g, "/");
+        var raw = window.atob(base64);
+        var applicationServerKey = Uint8Array.from(raw, function(ch) {
+            return ch.charCodeAt(0);
+        });
 
-        // إنشاء خط أساس حتى لا تصدر تنبيهات عن الطلبات القديمة عند أول تفعيل.
+        var registration = await navigator.serviceWorker.register(
+            "./service-worker.js",
+            { updateViaCache: "none" }
+        );
+        await registration.update();
+        await navigator.serviceWorker.ready;
+
+        // إعادة استخدام الاشتراك الحالي حتى لا نلغي اشتراك الزوار على الجهاز نفسه.
+        var subscription = await registration.pushManager.getSubscription();
+        if (!subscription) {
+            subscription = await registration.pushManager.subscribe({
+                userVisibleOnly: true,
+                applicationServerKey: applicationServerKey
+            });
+        }
+
+        var subscriptionData = subscription.toJSON();
+        if (!subscriptionData.endpoint || !subscriptionData.keys ||
+            !subscriptionData.keys.p256dh || !subscriptionData.keys.auth) {
+            throw new Error("بيانات اشتراك الإشعارات غير مكتملة.");
+        }
+
+        var saveResult = await supabaseClient
+            .from("admin_push_subscriptions")
+            .upsert({
+                endpoint: subscriptionData.endpoint,
+                p256dh: subscriptionData.keys.p256dh,
+                auth: subscriptionData.keys.auth
+            }, { onConflict: "endpoint" });
+
+        if (saveResult.error) throw saveResult.error;
+
+        adminNotificationsEnabled = true;
+        if (status) status.textContent = "تم تسجيل جهاز الإدارة لاستقبال الإشعارات";
+        if (button) button.textContent = "🔔 جهاز الإدارة مفعّل";
+        notifyUser("تم تفعيل اشتراك إشعارات الإدارة وحفظ الجهاز بنجاح");
+
+        // الفحص الدوري يعمل فقط أثناء فتح لوحة الإدارة؛ إشعار Push سيعمل بعد ربط وظيفة الإرسال.
         await checkForNewAdminRequests(true);
         startAdminNotificationPolling();
+
     } catch (err) {
-        console.error("Notification permission error:", err);
-        if (status) status.textContent = "تعذر تفعيل الإشعارات";
-        notifyUser("تعذر تفعيل الإشعارات. تحقق من إعدادات المتصفح");
+        console.error("Admin push subscription error:", err);
+        if (status) status.textContent = "تعذر حفظ اشتراك جهاز الإدارة";
+        notifyUser("تعذر تفعيل إشعارات الإدارة: " + (err.message || err));
     }
 }
 window.enableAdminNotifications = enableAdminNotifications;
