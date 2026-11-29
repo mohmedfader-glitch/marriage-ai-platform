@@ -1494,9 +1494,11 @@ function toggleVisitorAccount() {
 }
 
 // فتح وإغلاق قائمة إشعارات الزوار
+
 function toggleVisitorNotifications() {
     var panel = document.getElementById("visitor-notifications-panel");
     var button = document.getElementById("visitor-notifications-btn");
+    var count = document.getElementById("visitor-notifications-count");
 
     if (!panel || !button) return;
 
@@ -1504,7 +1506,12 @@ function toggleVisitorNotifications() {
 
     panel.classList.toggle("hidden");
     button.setAttribute("aria-expanded", isOpening ? "true" : "false");
+
+    if (isOpening && count) {
+        count.classList.add("hidden");
+    }
 }
+
 
 
 // فتح استمارة الزواج للمستخدم المسجل دخوله فقط
