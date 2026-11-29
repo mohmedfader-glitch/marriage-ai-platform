@@ -169,13 +169,45 @@
                     منصة <strong class="text-emerald-900">قسمتنا</strong> تعمل بنظام الوساطة الشرعية الخاضعة لإشراف الإدارة الكامل؛ لا تُنشر أي أسماء أو أرقام هواتف أو صور للعامة، ويتم تبادل البيانات حصرياً عبر الإدارة بعد موافقة الطرفين.
                 </p>
 
-                <div class="flex flex-row flex-nowrap items-stretch justify-center gap-1.5 sm:gap-3 w-full max-w-5xl mx-auto">
-                  
-                    <a href="https://wa.me/201095383936" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-0 bg-white hover:bg-gold-100 text-emerald-900 font-bold text-[11px] sm:text-base px-1.5 sm:px-5 py-3 sm:py-4 rounded-xl sm:rounded-2xl shadow border-2 border-gold-500 transition flex items-center justify-center text-center">
-                        <span class="sm:hidden">واتساب الخاطبة</span>
-                        <span class="hidden sm:inline">تواصل مباشر مع الخاطبة (01095383936)</span>
-                    </a>
-              </div>
+              
+<div class="flex flex-col gap-3 w-full max-w-5xl mx-auto">
+
+    <!-- الصف الأول: الحساب وواتساب الخاطبة -->
+    <div class="flex flex-row gap-2 w-full">
+
+        <button
+            type="button"
+            id="open-visitor-account-btn"
+            onclick="toggleVisitorAccount()"
+            aria-expanded="false"
+            aria-controls="visitor-account-panel"
+            class="flex-1 min-w-0 bg-emerald-900 hover:bg-emerald-950 text-white font-bold text-[11px] sm:text-base px-2 sm:px-5 py-3 sm:py-4 rounded-xl sm:rounded-2xl shadow transition">
+            إنشاء حساب جديد أو تسجيل الدخول
+        </button>
+
+        <a
+            href="https://wa.me/201095383936"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex-1 min-w-0 bg-white hover:bg-gold-100 text-emerald-900 font-bold text-[11px] sm:text-base px-2 sm:px-5 py-3 sm:py-4 rounded-xl sm:rounded-2xl shadow border-2 border-gold-500 transition flex items-center justify-center text-center">
+            تواصل مباشر مع الخاطبة
+        </a>
+
+    </div>
+
+    <!-- الصف الثاني: بدء التقديم -->
+    <div class="w-full text-center">
+        <button
+            type="button"
+            id="open-visitor-form-btn"
+            onclick="showVisitorForm()"
+            class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-base px-6 py-4 rounded-xl shadow-lg transition">
+            ابدأ التقديم الآن ←
+        </button>
+    </div>
+
+</div>
+
             </div>
         </section>
 
@@ -191,13 +223,6 @@
            إنشاء الحساب مجاني ومطلوب للتقديم، ويمكنك الرجوع إلى بياناتك ومتابعة طلبك بعد تسجيل الدخول.
             </p>
 
-      <button
-    type="button"
-    id="open-visitor-account-btn"
-    onclick="toggleVisitorAccount()"
-    class="w-full bg-emerald-900 hover:bg-emerald-950 text-white font-extrabold py-4 px-6 rounded-xl shadow">
-    إنشاء حساب جديد أو تسجيل الدخول
-</button>
 
 <div id="visitor-account-panel" class="hidden mt-5 text-right">
 <div class="space-y-3 text-right">
@@ -366,15 +391,6 @@
             <span class="bg-emerald-900 text-gold-400 text-xs font-bold px-3 py-1 rounded-full">سرية تامة 100%</span>
             <h2 class="text-2xl sm:text-3xl font-extrabold text-emerald-950 mt-2">استمارة طلب التوافق والزواج الشرعي</h2>
             <p class="text-xs sm:text-sm text-gray-600 mt-1">أدخل بياناتك بدقة؛ فور الإرسال ستحصل على كودك السري وتظهر لك الحالات المتوافقة المعتمدة من الإدارة.</p>
-        </div>
-
-        <div class="text-center mb-6">
-            <button type="button" id="open-visitor-form-btn" onclick="showVisitorForm()"
-                class="inline-flex items-center justify-center gap-2 bg-emerald-900 hover:bg-emerald-950 text-white font-extrabold text-base px-8 py-4 rounded-2xl shadow-lg transition">
-                <span>ابدأ التقديم الآن</span>
-                <span aria-hidden="true">←</span>
-            </button>
-            <p class="text-xs text-gray-500 mt-2">اضغط على الزر لفتح استمارة التقديم</p>
         </div>
 
         <div id="visitor-form-panel" class="hidden">
