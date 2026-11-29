@@ -2348,7 +2348,12 @@ async function renderAdminList() {
         if (result.error) throw result.error;
 
         var records = result.data || [];
+// تحديث إجمالي طلبات الزواج في لوحة الإدارة
+var requestsCounter = document.getElementById("admin-total-requests");
 
+if (requestsCounter) {
+    requestsCounter.textContent = records.length.toLocaleString("ar-EG");
+}
         var list = records.filter(function(r) {
             var okS = fStatus === "all" || r.status === fStatus;
             var okG = fGender === "all" || r.gender === fGender;
