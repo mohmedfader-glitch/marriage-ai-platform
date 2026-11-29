@@ -132,19 +132,63 @@
             </div>
         </a>
 
-        <!-- واتساب الإدارة -->
-        <a
-            href="https://wa.me/201095383936?text=السلام%20عليكم%20ورحمة%20الله%20إدارة%20منصة%20قسمتنا،%20أرغب%20في%20الاستفسار%20عن%20التسجيل%20للزواج%20الشرعي"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="flex items-center gap-2 bg-emerald-900 hover:bg-emerald-950 text-white px-3 sm:px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm shadow transition border border-gold-500/40"
-        >
-            <span class="text-green-400">●</span>
-            <span>واتساب الإدارة</span>
-        </a>
+        <!-- الجرس وواتساب الإدارة -->
+        <div class="flex items-center gap-2">
+
+            <!-- جرس إشعارات الزوار -->
+            <div class="relative">
+                <button
+                    type="button"
+                    id="visitor-notifications-btn"
+                    onclick="toggleVisitorNotifications()"
+                    aria-label="إشعارات الزوار"
+                    aria-expanded="false"
+                    class="relative flex items-center justify-center w-11 h-11 bg-emerald-50 hover:bg-emerald-100 text-emerald-900 rounded-xl border border-emerald-200 shadow-sm transition">
+
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/>
+                    </svg>
+
+                    <span
+                        id="visitor-notifications-count"
+                        class="hidden absolute -top-1.5 -right-1.5 min-w-5 h-5 px-1 bg-red-600 text-white text-[10px] font-bold rounded-full flex items-center justify-center">
+                        0
+                    </span>
+                </button>
+
+                <!-- قائمة الإشعارات -->
+                <div
+                    id="visitor-notifications-panel"
+                    class="hidden absolute top-full right-0 mt-3 w-72 sm:w-80 bg-white border border-emerald-100 rounded-2xl shadow-xl z-50 p-4 text-right">
+
+                    <h3 class="font-extrabold text-emerald-950 text-base mb-3">
+                        إشعاراتك 🔔
+                    </h3>
+
+                    <div id="visitor-notifications-list" class="text-sm text-gray-600">
+                        لا توجد إشعارات جديدة حاليًا.
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- واتساب الإدارة -->
+            <a
+                href="https://wa.me/201095383936?text=السلام%20عليكم%20ورحمة%20الله%20إدارة%20منصة%20قسمتنا،%20أرغب%20في%20الاستفسار%20عن%20التسجيل%20للزواج%20الشرعي"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex items-center gap-2 bg-emerald-900 hover:bg-emerald-950 text-white px-3 sm:px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm shadow transition border border-gold-500/40">
+
+                <span class="text-green-400">●</span>
+                <span>واتساب الإدارة</span>
+            </a>
+
+        </div>
 
     </div>
 </header>
+
 
     <!-- ===================================================================== -->
     <!-- القسم الأول: واجهة المتقدمين والزوار (VISITOR VIEW) -->
