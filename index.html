@@ -2357,17 +2357,24 @@ try {
     );
 
     var membersCounter = document.getElementById("admin-total-members");
+if (membersResult.error) {
+    console.error("Members count error:", membersResult.error);
 
-    if (membersResult.error) {
-        console.error("Members count error:", membersResult.error);
+    if (membersCounter) {
+        membersCounter.textContent = "تعذر التحميل";
+        membersCounter.title = membersResult.error.message;
+    }
 
-        if (membersCounter) {
-            membersCounter.textContent = "تعذر التحميل";
-        }
-    } else if (membersCounter) {
+    alert("خطأ عدّ المشتركين: " + membersResult.error.message);
+
+} else {
+    console.log("إجمالي المشتركين:", membersResult.data);
+
+    if (membersCounter) {
         membersCounter.textContent =
             Number(membersResult.data || 0).toLocaleString("ar-EG");
     }
+}
 
 } catch (membersError) {
     console.error("Members count error:", membersError);
