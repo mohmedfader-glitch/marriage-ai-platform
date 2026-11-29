@@ -2350,7 +2350,28 @@ async function renderAdminList() {
         var records = result.data || [];
 // تحديث إجمالي طلبات الزواج في لوحة الإدارة
 var requestsCounter = document.getElementById("admin-total-requests");
+// تحديث إجمالي حسابات المشتركين
+try {
+    var membersResult = await supabaseClient.rpc(
+        "admin_get_total_members"
+    );
 
+    var membersCounter = document.getElementById("admin-total-members");
+
+    if (membersResult.error) {
+        console.error("Members count error:", membersResult.error);
+
+        if (membersCounter) {
+            membersCounter.textContent = "تعذر التحميل";
+        }
+    } else if (membersCounter) {
+        membersCounter.textContent =
+            Number(membersResult.data || 0).toLocaleString("ar-EG");
+    }
+
+} catch (membersError) {
+    console.error("Members count error:", membersError);
+}
 if (requestsCounter) {
     requestsCounter.textContent = records.length.toLocaleString("ar-EG");
 }
