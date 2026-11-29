@@ -1411,24 +1411,25 @@ setTimeout(async function() {
         setMaritalStatusOptions("v-status", document.getElementById("v-gender").value);
 
         // إظهار وإخفاء نموذج الحساب المجاني عند الضغط على الزر
-        function toggleVisitorAccount() {
-            var panel = document.getElementById("visitor-account-panel");
-            var button = document.getElementById("open-visitor-account-btn");
-            if (!panel || !button) return;
+    
+function toggleVisitorAccount() {
+    var panel = document.getElementById("visitor-account-panel");
+    var button = document.getElementById("open-visitor-account-btn");
 
-            var isOpening = panel.classList.contains("hidden");
-            panel.classList.toggle("hidden");
-            button.setAttribute("aria-expanded", isOpening ? "true" : "false");
-            button.innerHTML = isOpening
-                ? 'إغلاق نموذج الحساب <span aria-hidden="true">↑</span>'
-                : 'إنشاء حساب أو تسجيل الدخول <span aria-hidden="true">←</span>';
+    if (!panel || !button) return;
 
-            if (isOpening) {
-                window.setTimeout(function() {
-                    panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
-                }, 50);
-            }
-        }
+    panel.classList.remove("hidden");
+    button.setAttribute("aria-expanded", "true");
+    button.innerHTML = 'إنشاء حساب أو تسجيل الدخول';
+
+    window.setTimeout(function() {
+        panel.scrollIntoView({
+            behavior: "smooth",
+            block: "nearest"
+        });
+    }, 50);
+}
+
 
 // فتح استمارة الزواج للمستخدم المسجل دخوله فقط
 async function showVisitorForm() {
