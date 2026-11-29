@@ -2257,7 +2257,7 @@ async function sendVisitorNotification() {
         resultBox.textContent = "تعذر الإرسال: " + error.message;
     }
 }
-
+window.sendVisitorNotification = sendVisitorNotification;
 async function checkForNewAdminRequests(isInitial) {
     if (!isAdminLogged || !adminNotificationsEnabled) return;
     try {
