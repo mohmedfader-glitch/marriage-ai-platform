@@ -968,7 +968,31 @@ async function visitorSignIn() {
                     </div>
        
                 </div>
+                <!-- إحصائيات منصة قسمتنا -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-emerald-100 text-center">
+                        <div class="text-sm font-bold text-gray-500 mb-2">
+                            إجمالي المشتركين
+                        </div>
+                        <div id="admin-total-members"
+                             class="text-3xl font-extrabold text-emerald-800">
+                            جارٍ التحميل...
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-gold-200 text-center">
+                        <div class="text-sm font-bold text-gray-500 mb-2">
+                            إجمالي طلبات الزواج
+                        </div>
+                        <div id="admin-total-requests"
+                             class="text-3xl font-extrabold text-amber-600">
+                            جارٍ التحميل...
+                        </div>
+                    </div>
+
+                </div>
+                <!-- نهاية إحصائيات منصة قسمتنا -->
      <!-- طلبات التسجيل الجديدة المحفوظة في Supabase -->
                 <div class="bg-white rounded-3xl shadow-lg border border-cream-200 overflow-hidden">
                     <div class="bg-emerald-950 px-6 py-4 text-white flex flex-wrap items-center justify-between gap-3">
