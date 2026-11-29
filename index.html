@@ -172,7 +172,108 @@ window.enableVisitorNotifications = enableVisitorNotifications;
             from { opacity: 0; transform: translateY(8px); }
             to { opacity: 1; transform: translateY(0); }
         }
-    </style>
+    
+
+    /* تصميم حديث Mobile First لمنصة قسمتنا */
+    :root {
+        --qes-green: #145b4b;
+        --qes-green-dark: #103f36;
+        --qes-silver: #e8edf0;
+        --qes-surface: #ffffff;
+        --qes-text: #24323a;
+        --qes-radius: 20px;
+    }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body { color: var(--qes-text); background: #f3f6f7; }
+    button, input, select, textarea { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    input, select, textarea { max-width: 100%; }
+    :focus-visible { outline: 3px solid rgba(20,91,75,.28); outline-offset: 2px; }
+
+    @media (max-width: 640px) {
+        body { overflow-x: hidden; background: #f4f7f8; }
+        .max-w-7xl, .max-w-5xl, .max-w-4xl, .max-w-3xl, .max-w-2xl,
+        .max-w-xl, .max-w-lg, .max-w-md { max-width: 100%; }
+
+        /* شريط التنقل العلوي */
+        body > div:first-child { padding: 8px 10px !important; }
+        body > div:first-child > div { justify-content: center !important; gap: 8px !important; }
+        body > div:first-child > div > div:first-child { justify-content: center; width: 100%; }
+        body > div:first-child > div > div:last-child {
+            width: 100%; display: grid !important; grid-template-columns: 1fr 1fr;
+            gap: 5px !important; border-radius: 14px !important;
+        }
+        #btn-mode-visitor, #btn-mode-admin {
+            justify-content: center; min-height: 42px; padding: 8px 5px !important;
+            font-size: 11px !important; white-space: normal; line-height: 1.35;
+        }
+        #btn-mode-visitor span, #btn-mode-admin span { display: inline-block; }
+
+        /* رأس الصفحة */
+        header { box-shadow: 0 5px 18px rgba(25,45,55,.06) !important; }
+        header > div {
+            min-height: 0 !important; padding: 12px 14px !important;
+            gap: 12px !important; align-items: center !important;
+        }
+        header > div > a { gap: 10px !important; }
+        header > div > a img { width: 48px !important; height: 48px !important; }
+        header > div > a .font-quran { font-size: 23px !important; }
+        header > div > a span { line-height: 1.35 !important; }
+        header > div > div { width: 100%; justify-content: space-between; }
+        header > div > div > a { flex: 1; justify-content: center; min-height: 44px; }
+
+        /* مساحات وأقسام */
+        main, section { min-width: 0; }
+        main section { scroll-margin-top: 12px; }
+        .hero-pattern { background-size: 22px 22px !important; }
+        .hero-pattern section, .hero-pattern .relative { min-width: 0; }
+        section.py-12, section.py-16 { padding-top: 30px !important; padding-bottom: 30px !important; }
+        section.py-8 { padding-top: 24px !important; padding-bottom: 24px !important; }
+        .px-4 { padding-left: 14px !important; padding-right: 14px !important; }
+
+        /* البطاقات والنماذج */
+        form#visitor-form, #admin-login-form, #form-admin-add {
+            padding: 16px !important; border-radius: 18px !important;
+        }
+        #visitor-account .bg-white, #admin-auth-box,
+        #visitor-results-box, #visitor-account > div {
+            border-radius: 18px !important;
+        }
+        input:not([type="checkbox"]):not([type="radio"]), select, textarea {
+            min-height: 48px; border-radius: 13px !important; font-size: 16px !important;
+            padding-top: 11px !important; padding-bottom: 11px !important;
+        }
+        textarea { min-height: 100px; }
+        label { line-height: 1.6; }
+        button { min-height: 42px; border-radius: 13px; }
+        form button[type="submit"] { min-height: 50px; width: 100%; }
+
+        /* منع خروج الجداول والقوائم عن عرض الهاتف */
+        .overflow-x-auto { max-width: 100%; -webkit-overflow-scrolling: touch; }
+        table { min-width: 620px; }
+        #admin-section .grid { grid-template-columns: minmax(0, 1fr) !important; }
+        #admin-section .flex.flex-wrap { gap: 8px !important; }
+        #admin-section .flex.flex-wrap > button,
+        #admin-section .flex.flex-wrap > select { max-width: 100%; }
+
+        /* نوافذ الإضافة والإشعارات */
+        #visitor-notifications-panel { width: min( calc(100vw - 24px), 340px ) !important; }
+        [id*="modal"] > div, .fixed.inset-0 > div {
+            max-width: calc(100vw - 20px) !important;
+            max-height: calc(100dvh - 24px); overflow-y: auto;
+            border-radius: 20px !important;
+        }
+        #admin-section { padding-top: 22px !important; padding-bottom: 28px !important; }
+        #admin-section .rounded-3xl { border-radius: 18px !important; }
+    }
+
+    @media (max-width: 380px) {
+        header > div > a img { width: 42px !important; height: 42px !important; }
+        #btn-mode-visitor, #btn-mode-admin { font-size: 10px !important; }
+        header > div > div > a { font-size: 11px !important; padding-left: 8px !important; padding-right: 8px !important; }
+    }
+
+</style>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -3279,6 +3380,64 @@ async function saveNewAdminPassword() {
         }
     }
 }
+
+// استعادة لوحة الإدارة تلقائياً عند إعادة تحميل الصفحة إذا كانت جلسة المدير ما زالت صالحة.
+async function restoreAdminSessionOnLoad() {
+    try {
+        const { data: sessionData, error: sessionError } =
+            await supabaseClient.auth.getSession();
+
+        if (sessionError) throw sessionError;
+
+        const session = sessionData && sessionData.session;
+        if (!session || !session.user) return;
+
+        const { data: isMainAdmin, error: adminCheckError } =
+            await supabaseClient.rpc("is_main_admin");
+
+        if (adminCheckError || isMainAdmin !== true) return;
+
+        isAdminLogged = true;
+
+        const authBox = document.getElementById("admin-auth-box");
+        const adminPanel = document.getElementById("admin-panel");
+        const authError = document.getElementById("admin-auth-err");
+
+        if (authBox) authBox.classList.add("hidden");
+        if (adminPanel) adminPanel.classList.remove("hidden");
+        if (authError) authError.classList.add("hidden");
+
+        switchMode("admin");
+        refreshAdminUI();
+
+        if ("Notification" in window && Notification.permission === "granted") {
+            adminNotificationsEnabled = true;
+
+            const notificationStatus =
+                document.getElementById("admin-notification-status");
+            const notificationButton =
+                document.getElementById("enable-admin-notifications-btn");
+
+            if (notificationStatus) {
+                notificationStatus.textContent = "الإشعارات مفعّلة للطلبات الجديدة";
+            }
+            if (notificationButton) {
+                notificationButton.textContent = "🔔 الإشعارات مفعّلة";
+            }
+
+            checkForNewAdminRequests(true).then(startAdminNotificationPolling);
+        }
+    } catch (error) {
+        console.error("تعذرت استعادة جلسة الإدارة:", error);
+    }
+}
+
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", restoreAdminSessionOnLoad, { once: true });
+} else {
+    restoreAdminSessionOnLoad();
+}
+
 </script>
 
 <script>
