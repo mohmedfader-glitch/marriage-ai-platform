@@ -1845,6 +1845,37 @@ user_id: currentUser.id,
 });
 
 if (error) throw error;
+
+// إرسال إشعار Push للإدارة بعد نجاح حفظ طلب التسجيل.
+// فشل الإشعار لا يؤثر على نجاح تسجيل العضو.
+try {
+    const notificationResult = await supabaseClient.functions.invoke(
+        "notify-admin-new-registration",
+        {
+            body: {
+                profile_code: generatedCode
+            }
+        }
+    );
+
+    if (notificationResult.error) {
+        console.error(
+            "تعذر إرسال إشعار الإدارة:",
+            notificationResult.error
+        );
+    } else {
+        console.log(
+            "نتيجة إشعار الإدارة:",
+            notificationResult.data
+        );
+    }
+} catch (notificationError) {
+    console.error(
+        "حدث خطأ أثناء إرسال إشعار الإدارة:",
+        notificationError
+    );
+}
+
                 var newEntry = {
                     code: generatedCode,
                     name: name,
