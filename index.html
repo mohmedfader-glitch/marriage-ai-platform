@@ -31,8 +31,9 @@ async function enableVisitorNotifications() {
 
         await navigator.serviceWorker.ready;
 
- var publicKey = "BF7SOwKTAvFk1wVlUkY-M4PvfpuOPi1vZCDtiB_N1c-J_w_m3bKcuSW-Dpda5NImNNQ763Su2yi8AavPKCtcq34";
-    "BM0FqSBV1EHN4znaKBWXDmc5HSNjWbh13HB_UrXTGeeBt7386t9AKLqR5sPnMHZdK7j7ovVlWOMpPUasGhkGOmw";
+        // ضع هنا المفتاح العام الحالي فقط
+        var publicKey = "BF7SOwKTAvFk1wVlUkY-M4PvfpuOPi1vZCDtiB_N1c-J_w_m3bKcuSW-Dpda5NImNNQ763Su2yi8AavPKCtcq34";
+
         function urlBase64ToUint8Array(base64String) {
             var padding = "=".repeat((4 - base64String.length % 4) % 4);
             var base64 = (base64String + padding)
@@ -49,28 +50,35 @@ async function enableVisitorNotifications() {
             return output;
         }
 
+        // إلغاء الاشتراك القديم
         var subscription =
             await registration.pushManager.getSubscription();
 
-        if (!subscription) {
-            subscription = await registration.pushManager.subscribe({
-                userVisibleOnly: true,
-                applicationServerKey: urlBase64ToUint8Array(publicKey)
-            });
+        if (subscription) {
+            await subscription.unsubscribe();
         }
+
+        // إنشاء اشتراك جديد بالمفتاح الحالي
+        subscription = await registration.pushManager.subscribe({
+            userVisibleOnly: true,
+            applicationServerKey: urlBase64ToUint8Array(publicKey)
+        });
 
         var subscriptionData = subscription.toJSON();
 
+        // حفظ الاشتراك الجديد
         var result = await supabaseClient
             .from("visitor_push_subscriptions")
-            .insert({
+            .upsert({
                 endpoint: subscriptionData.endpoint,
                 p256dh: subscriptionData.keys.p256dh,
                 auth: subscriptionData.keys.auth,
                 user_agent: navigator.userAgent
+            }, {
+                onConflict: "endpoint"
             });
 
-        if (result.error && result.error.code !== "23505") {
+        if (result.error) {
             throw result.error;
         }
 
