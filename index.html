@@ -26,7 +26,68 @@ async function enableVisitorNotifications() {
         }
 
         var publicKey =
-            "BF7SOwKTAvFk1wVlUkY-M4PvfpuOPi1vZCDtiB_N1c-J_w_m3bKcuSW-Dpda5NImNNQ763Su2yi8AavPKCtcq34";
+"a1d114d639f2690e7129178bff87949cfdca7a18ae72fd67e36fd1d3a5359a46"
+
+29 Nov 2026 15:55:39 (+0000)	
+
+Default secrets
+Reserved secrets available in every project
+
+Docs
+Name	Description
+
+SUPABASE_URL
+
+The API gateway for your Supabase project.
+
+
+SUPABASE_DB_URL
+
+The direct PostgreSQL connection URL. Should not be shared with anyone, only use it on the server.
+
+
+SUPABASE_PUBLISHABLE_KEYS
+
+JSON dictionary of publishable API keys. Safe to use in a browser if RLS is enabled.
+
+
+SUPABASE_SECRET_KEYS
+
+JSON dictionary of secret API keys. Should never be exposed to a browser.
+
+
+SUPABASE_ANON_KEY
+
+Deprecated
+Legacy anonymous key. Use SUPABASE_PUBLISHABLE_KEYS issued through JWT Signing Keys instead.
+
+
+SUPABASE_SERVICE_ROLE_KEY
+
+Deprecated
+Legacy service role key. Use SUPABASE_SECRET_KEYS issued through JWT Signing Keys instead.
+
+
+SUPABASE_JWKS
+
+JSON Web Key Set used to verify JWTs issued by your project's auth server.
+
+
+SB_REGION
+
+The region the function was invoked in. Set per request.
+
+
+SB_EXECUTION_ID
+
+A unique identifier for each function instance. Set per request.
+
+
+DENO_DEPLOYMENT_ID
+
+The version of the function code. Set when the function is deployed.
+
+80ms";
 
         function urlBase64ToUint8Array(base64String) {
             var padding = "=".repeat((4 - base64String.length % 4) % 4);
