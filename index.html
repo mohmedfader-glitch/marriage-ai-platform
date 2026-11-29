@@ -2200,6 +2200,64 @@ async function showAdminBrowserNotification(title, body) {
     }
 }
 
+// إرسال إشعار إلى الزوار المشتركين
+async function sendVisitorNotification() {
+    var resultBox = document.getElementById("visitor-push-result");
+    var title = document.getElementById("visitor-push-title").value.trim();
+    var message = document.getElementById("visitor-push-message").value.trim();
+
+    if (!isAdminLogged) {
+        resultBox.textContent = "يجب تسجيل دخول الإدارة أولاً.";
+        return;
+    }
+
+    if (!title || !message) {
+        resultBox.textContent = "اكتب عنوان الإشعار ونص الرسالة أولاً.";
+        return;
+    }
+
+    try {
+        resultBox.textContent = "جارٍ إرسال الإشعار...";
+
+        var sessionResult = await supabaseClient.auth.getSession();
+
+        if (sessionResult.error || !sessionResult.data.session) {
+            throw new Error("انتهت جلسة الإدارة. سجّل الدخول مرة أخرى.");
+        }
+
+        var response = await supabaseClient.functions.invoke(
+            "send-visitor-notifications",
+            {
+                body: {
+                    title: title,
+                    body: message,
+                    url: "/marriage-ai-platform/"
+                },
+                headers: {
+                    Authorization: "Bearer " +
+                        sessionResult.data.session.access_token
+                }
+            }
+        );
+
+        if (response.error) throw response.error;
+        if (response.data && response.data.error) {
+            throw new Error(response.data.error);
+        }
+
+        var data = response.data || {};
+
+        resultBox.textContent =
+            "تم الإرسال: " + data.sent +
+            " | فشل: " + data.failed +
+            " | إجمالي الأجهزة: " + data.total;
+
+    } catch (error) {
+        console.error("Send visitor notification error:", error);
+        resultBox.textContent = "تعذر الإرسال: " + error.message;
+    }
+}
+
 async function checkForNewAdminRequests(isInitial) {
     if (!isAdminLogged || !adminNotificationsEnabled) return;
     try {
