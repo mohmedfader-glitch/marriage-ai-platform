@@ -728,8 +728,16 @@ async function visitorSignUp() {
         if (error) throw error;
 
         if (data && data.session) {
-            message.textContent = "تم إنشاء الحساب وتسجيل الدخول بنجاح. يمكنك الآن متابعة استمارة الزواج.";
+            message.textContent = "تم إنشاء الحساب وتسجيل الدخول بنجاح.";
             message.style.color = "#047857";
+
+            const visitorNameField = document.getElementById("v-name");
+            if (visitorNameField) {
+                visitorNameField.value = name;
+            }
+
+            await showVisitorForm();
+
         } else {
             message.textContent = "تم إنشاء الحساب. افتح بريدك الإلكتروني واضغط رابط التأكيد، ثم ارجع وسجّل الدخول.";
             message.style.color = "#047857";
@@ -746,6 +754,7 @@ async function visitorSignUp() {
         }
     }
 }
+
 
 // تسجيل دخول الزائر عبر Supabase
 async function visitorSignIn() {
