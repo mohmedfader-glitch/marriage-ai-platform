@@ -2269,7 +2269,9 @@ async function enableAdminNotifications() {
         notifyUser("تعذر تفعيل الإشعارات. تحقق من إعدادات المتصفح");
     }
 }
+window.enableAdminNotifications = enableAdminNotifications;
 
+// عرض إشعار الإدارة
 async function showAdminBrowserNotification(title, body) {
     if (!adminNotificationsEnabled || !isAdminLogged || Notification.permission !== "granted") return;
     try {
