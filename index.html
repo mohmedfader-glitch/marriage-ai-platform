@@ -1307,9 +1307,54 @@ async function showVisitorForm() {
     const accountPanel = document.getElementById("visitor-account-panel");
     const accountMessage = document.getElementById("visitor-account-message");
 
-    if (!panel) return;
+    if (!panel) {
+        console.error("visitor-form-panel غير موجود");
+        return;
+    }
 
     try {
+        const { data, error } = await supabaseClient.auth.getSession();
+
+        if (error) throw error;
+
+        if (!data || !data.session) {
+            if (accountPanel) {
+                accountPanel.classList.remove("hidden");
+            }
+
+            panel.classList.add("hidden");
+
+            if (accountMessage) {
+                accountMessage.textContent =
+                    "للتقديم، أنشئ حسابًا مجانيًا أو سجّل الدخول أولاً.";
+                accountMessage.style.color = "#dc2626";
+            }
+            return;
+        }
+
+        // إخفاء لوحة الحساب بعد نجاح تسجيل الدخول
+        if (accountPanel) {
+            accountPanel.classList.add("hidden");
+        }
+
+        // إظهار استمارة الزواج
+        panel.classList.remove("hidden");
+
+        if (openButton) {
+            openButton.classList.add("hidden");
+        }
+
+        panel.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+    } catch (error) {
+        console.error("Session check error:", error);
+        alert("تعذر التحقق من تسجيل الدخول. حدّث الصفحة وحاول مرة أخرى.");
+    }
+}
+
         const { data, error } = await supabaseClient.auth.getSession();
 
         if (error) throw error;
