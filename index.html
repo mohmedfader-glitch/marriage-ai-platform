@@ -1317,12 +1317,20 @@ async function showVisitorForm() {
 
         if (error) throw error;
 
-        if (!data || !data.session) {
+        if (!data || !data.session || !data.session.user) {
             if (accountPanel) {
                 accountPanel.classList.remove("hidden");
+                accountPanel.scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
             }
 
             panel.classList.add("hidden");
+
+            if (openButton) {
+                openButton.classList.remove("hidden");
+            }
 
             if (accountMessage) {
                 accountMessage.textContent =
@@ -1344,43 +1352,12 @@ async function showVisitorForm() {
             openButton.classList.add("hidden");
         }
 
-        panel.scrollIntoView({
-            behavior: "smooth",
-            block: "start"
-        });
+        // ملء الاسم من بيانات الحساب إن كان الحقل فارغاً
+        const nameInput = document.getElementById("v-name");
+        const accountName = data.session.user.user_metadata?.display_name;
 
-    } catch (error) {
-        console.error("Session check error:", error);
-        alert("تعذر التحقق من تسجيل الدخول. حدّث الصفحة وحاول مرة أخرى.");
-    }
-}
-
-        const { data, error } = await supabaseClient.auth.getSession();
-
-        if (error) throw error;
-
-        if (!data || !data.session) {
-            if (accountPanel) {
-                accountPanel.classList.remove("hidden");
-                accountPanel.scrollIntoView({
-                    behavior: "smooth",
-                    block: "center"
-                });
-            }
-
-            if (accountMessage) {
-                accountMessage.textContent =
-                    "للتقديم، أنشئ حسابًا مجانيًا أو سجّل الدخول أولاً.";
-                accountMessage.style.color = "#dc2626";
-            }
-
-            return;
-        }
-
-        panel.classList.remove("hidden");
-
-        if (openButton) {
-            openButton.classList.add("hidden");
+        if (nameInput && !nameInput.value.trim() && accountName) {
+            nameInput.value = accountName;
         }
 
         panel.scrollIntoView({
