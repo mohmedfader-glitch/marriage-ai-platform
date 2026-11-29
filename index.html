@@ -1482,6 +1482,19 @@ function toggleVisitorAccount() {
     }, 50);
 }
 
+// فتح وإغلاق قائمة إشعارات الزوار
+function toggleVisitorNotifications() {
+    var panel = document.getElementById("visitor-notifications-panel");
+    var button = document.getElementById("visitor-notifications-btn");
+
+    if (!panel || !button) return;
+
+    var isOpening = panel.classList.contains("hidden");
+
+    panel.classList.toggle("hidden");
+    button.setAttribute("aria-expanded", isOpening ? "true" : "false");
+}
+
 
 // فتح استمارة الزواج للمستخدم المسجل دخوله فقط
 async function showVisitorForm() {
