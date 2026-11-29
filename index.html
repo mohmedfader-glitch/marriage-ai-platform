@@ -785,7 +785,25 @@ async function visitorSignUp() {
                 visitorNameField.value = name;
             }
 
-            await showVisitorForm();
+            const accountPanel = document.getElementById("visitor-account-panel");
+const formPanel = document.getElementById("visitor-form-panel");
+const welcomePanel = document.getElementById("visitor-welcome-panel");
+const welcomeName = document.getElementById("visitor-welcome-name");
+
+if (welcomeName) {
+    welcomeName.textContent = name || "ضيفنا العزيز";
+}
+
+if (accountPanel) accountPanel.classList.add("hidden");
+if (formPanel) formPanel.classList.add("hidden");
+
+if (welcomePanel) {
+    welcomePanel.classList.remove("hidden");
+    welcomePanel.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
 
         } else {
             message.textContent = "تم إنشاء الحساب. افتح بريدك الإلكتروني واضغط رابط التأكيد، ثم ارجع وسجّل الدخول.";
