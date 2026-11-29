@@ -4,6 +4,32 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
      <link rel="manifest" href="manifest.json">
+
+<script>
+async function enableVisitorNotifications() {
+    if (!("serviceWorker" in navigator) || !("PushManager" in window)) {
+        alert("متصفحك لا يدعم إشعارات الجهاز.");
+        return;
+    }
+
+    try {
+        var permission = await Notification.requestPermission();
+
+        if (permission !== "granted") {
+            alert("لم يتم السماح بإشعارات الجهاز.");
+            return;
+        }
+
+        var registration = await navigator.serviceWorker.register("./service-worker.js");
+
+        alert("تم تفعيل إذن الإشعارات بنجاح. سنكمل ربط استقبال الرسائل في الخطوة التالية.");
+    } catch (error) {
+        console.error("Notification error:", error);
+        alert("تعذر تفعيل الإشعارات. حاول مرة أخرى.");
+    }
+}
+</script>
+
   <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="theme-color" content="#c2185b">
     <title>منصة قسمتنا | التوافق والزواج الشرعي بإشراف الإدارة</title>
