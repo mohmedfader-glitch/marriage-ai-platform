@@ -268,29 +268,34 @@
         dir="ltr">
 </div>
 
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-5">
-
-    <button
-        type="button"
-        onclick="visitorSignUp()"
-        class="w-full bg-emerald-800 hover:bg-emerald-900 text-white font-extrabold py-3.5 px-4 rounded-xl shadow-md transition">
-        إنشاء حساب مجاني
-    </button>
+<div class="mt-5 space-y-4">
 
     <button
         type="button"
         onclick="visitorSignIn()"
-        class="w-full bg-amber-600 hover:bg-amber-700 text-white font-extrabold py-3.5 px-4 rounded-xl shadow-md transition">
+        class="w-full bg-emerald-800 hover:bg-emerald-900 text-white font-extrabold py-4 px-4 rounded-xl shadow-md transition">
         تسجيل الدخول
     </button>
 
+    <div class="flex items-center justify-center gap-6 text-sm font-bold">
+        <button
+            type="button"
+            onclick="visitorSignUp()"
+            class="text-emerald-800 hover:text-emerald-950 underline">
+            إنشاء حساب جديد
+        </button>
+
+        <span class="text-gray-300">|</span>
+
+        <button
+            type="button"
+            onclick="visitorForgotPassword()"
+            class="text-amber-700 hover:text-amber-800 underline">
+            هل نسيت كلمة السر؟
+        </button>
+    </div>
+
 </div>
-
-
-    <button type="button" onclick="visitorForgotPassword()"
-        class="text-sm text-emerald-800 underline mt-4">
-        نسيت كلمة المرور؟
-    </button>
 
     <p id="visitor-account-message"
        class="text-sm font-bold mt-4"
