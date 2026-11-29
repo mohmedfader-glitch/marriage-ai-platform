@@ -1404,6 +1404,52 @@ async function showVisitorForm() {
     }
 }
 
+<!-- صفحة الترحيب بعد تسجيل الدخول -->
+<div id="visitor-welcome-panel" class="hidden my-8">
+    <div class="rounded-3xl overflow-hidden shadow-xl border border-emerald-100 bg-white">
+
+        <div class="bg-gradient-to-br from-emerald-950 via-emerald-800 to-emerald-700 text-white text-center p-8 sm:p-12">
+            <div class="text-5xl mb-5">💚</div>
+
+            <p class="text-gold-300 font-bold text-sm mb-3">
+                أهلًا وسهلًا بك في قسمتنا
+            </p>
+
+            <h2 class="text-3xl sm:text-4xl font-extrabold mb-4">
+                <span id="visitor-welcome-name">ضيفنا العزيز</span>
+            </h2>
+
+            <p class="text-emerald-50 leading-8 max-w-xl mx-auto">
+                كل حكاية جميلة تبدأ بخطوة، وربما تكون خطوتك اليوم بداية أجمل حكاية في حياتك.
+            </p>
+
+            <div class="text-3xl mt-5">💍 🌷 💍</div>
+        </div>
+
+        <div class="p-6 sm:p-8 text-center">
+            <h3 class="text-xl font-extrabold text-emerald-950 mb-3">
+                رحلتك نحو التوافق تبدأ من هنا
+            </h3>
+
+            <p class="text-gray-600 leading-7 mb-7">
+                أكمل بياناتك بسرية تامة، ودع إدارة قسمتنا تساعدك في البحث عن شريك الحياة المناسب.
+            </p>
+
+            <button
+                type="button"
+                onclick="startCompatibilityJourney()"
+                class="w-full sm:w-auto bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-lg px-10 py-4 rounded-2xl shadow-lg transition">
+                ابدأ رحلة التوافق 💚
+            </button>
+
+            <p class="text-xs text-gray-500 mt-5">
+                🔒 بياناتك سرية ولا تظهر للزوار
+            </p>
+        </div>
+    </div>
+</div>
+<!-- نهاية صفحة الترحيب -->
+
         // إرسال استمارة الزائر إلى جدول registration_requests في Supabase
         document.getElementById("visitor-form").addEventListener("submit", async function(e) {
             e.preventDefault();
