@@ -2424,14 +2424,12 @@ async function renderPublicApprovedList() {
 
             var waHref = "https://wa.me/" + ADMIN_WA_NUMBER +
                 "?text=" + encodeURIComponent(msg);
-
-            // البطاقة الرئيسية
-            var card = document.createElement("div");
-            card.className =
-                "bg-white rounded-3xl p-4 sm:p-5 border border-gray-200 shadow-sm flex flex-col justify-between gap-4";
-            card.style.cssText =
-                "box-shadow:0 5px 22px rgba(16,63,54,.07);";
-
+// حاوية بيانات الحالة بدون برواز أبيض
+var card = document.createElement("div");
+card.className =
+    "rounded-2xl p-4 sm:p-5 border-b border-emerald-200 flex flex-col justify-between gap-4";
+card.style.cssText = "background:transparent; box-shadow:none;";
+            
             // رأس البطاقة
             var head = document.createElement("div");
             head.className =
