@@ -1104,7 +1104,9 @@ window.enableVisitorNotifications = enableVisitorNotifications;
                     }
                 });
 
-// إنشاء حساب مجاني للزائر
+// 
+                
+// إنشاء حساب مجاني وإرسال رمز تأكيد إلى البريد
 async function visitorSignUp() {
     const nameInput = document.getElementById("visitor-display-name");
     const roleInput = document.getElementById("visitor-role");
@@ -1112,6 +1114,7 @@ async function visitorSignUp() {
     const passwordInput = document.getElementById("visitor-password");
     const confirmInput = document.getElementById("visitor-password-confirm");
     const message = document.getElementById("visitor-account-message");
+    const otpPanel = document.getElementById("visitor-otp-panel");
 
     if (!nameInput || !roleInput || !emailInput || !passwordInput || !confirmInput || !message) {
         alert("بعض حقول التسجيل غير موجودة في الصفحة.");
@@ -1149,7 +1152,7 @@ async function visitorSignUp() {
         return;
     }
 
-    if (typeof supabaseClient === "undefined" || !supabaseClient) {
+    if (!supabaseClient) {
         message.textContent = "خدمة الحسابات غير متاحة حالياً.";
         message.style.color = "#dc2626";
         return;
@@ -1163,7 +1166,7 @@ async function visitorSignUp() {
         button.textContent = "جارٍ إنشاء الحساب...";
     }
 
-    message.textContent = "جارٍ إنشاء الحساب...";
+    message.textContent = "جارٍ إنشاء الحساب وإرسال رمز التأكيد...";
     message.style.color = "#047857";
 
     try {
@@ -1174,45 +1177,27 @@ async function visitorSignUp() {
                 data: {
                     display_name: name,
                     role: role
-                },
-                emailRedirectTo: window.location.origin + window.location.pathname
+                }
             }
         });
 
         if (error) throw error;
 
         if (data && data.session) {
-            message.textContent = "تم إنشاء الحساب وتسجيل الدخول بنجاح.";
-            message.style.color = "#047857";
+            throw new Error("الحساب دخل بالفعل دون طلب رمز. راجع إعداد تأكيد البريد في Supabase قبل المتابعة.");
+        }
 
-            const visitorNameField = document.getElementById("v-name");
-            if (visitorNameField) {
-                visitorNameField.value = name;
-            }
+        if (otpPanel) {
+            otpPanel.classList.remove("hidden");
+        }
 
-            const accountPanel = document.getElementById("visitor-account-panel");
-const formPanel = document.getElementById("visitor-form-panel");
-const welcomePanel = document.getElementById("visitor-welcome-panel");
-const welcomeName = document.getElementById("visitor-welcome-name");
+        message.textContent = "تم إرسال رمز التأكيد إلى بريدك الإلكتروني. أدخله في الخانة الظاهرة.";
+        message.style.color = "#047857";
 
-if (welcomeName) {
-    welcomeName.textContent = name || "ضيفنا العزيز";
-}
-
-if (accountPanel) accountPanel.classList.add("hidden");
-if (formPanel) formPanel.classList.add("hidden");
-
-if (welcomePanel) {
-    welcomePanel.classList.remove("hidden");
-    welcomePanel.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-    });
-}
-
-        } else {
-            message.textContent = "تم إنشاء الحساب. افتح بريدك الإلكتروني واضغط رابط التأكيد، ثم ارجع وسجّل الدخول.";
-            message.style.color = "#047857";
+        const otpInput = document.getElementById("visitor-otp-code");
+        if (otpInput) {
+            otpInput.value = "";
+            otpInput.focus();
         }
 
     } catch (error) {
@@ -1222,7 +1207,7 @@ if (welcomePanel) {
     } finally {
         if (button) {
             button.disabled = false;
-            button.textContent = oldText || "إنشاء حساب مجاني";
+            button.textContent = oldText || "إنشاء حساب جديد";
         }
     }
 }
