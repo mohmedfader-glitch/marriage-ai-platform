@@ -1903,7 +1903,7 @@ var guestRecords = (result.data || []).map(function(item) {
     var specsText = item.specs || "";
     return {
         code: item.profile_code,
-        displayName: item.display_name || "",
+       nickname: item.nickname || "",
         gender: item.gender,
         age: item.age,
         city: item.city || item.governorate || "",
