@@ -273,6 +273,85 @@ window.enableVisitorNotifications = enableVisitorNotifications;
         header > div > div > a { font-size: 11px !important; padding-left: 8px !important; padding-right: 8px !important; }
     }
 
+/* ===== قسمتنا | تحسينات الموبايل الاحترافية ===== */
+
+@media (max-width: 640px) {
+
+    body {
+        background: #f3f7f6 !important;
+    }
+
+    /* شريط التنقل */
+    body > div:first-child {
+        background: #103f36 !important;
+        border-bottom: 2px solid #c5d2d0 !important;
+    }
+
+    /* الهيدر */
+    header {
+        background: #ffffff !important;
+        border-bottom: 1px solid #dce7e4 !important;
+    }
+
+    header > div {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: wrap !important;
+    }
+
+    /* العنوان الرئيسي */
+    .hero-pattern {
+        background-color: #f0f6f3 !important;
+    }
+
+    .hero-pattern h1 {
+        font-size: 25px !important;
+        line-height: 1.65 !important;
+        margin-bottom: 16px !important;
+    }
+
+    .hero-pattern p {
+        line-height: 1.9 !important;
+    }
+
+    /* أزرار الصفحة الرئيسية */
+    #open-visitor-account-btn,
+    #open-visitor-form-btn {
+        min-height: 54px !important;
+        border-radius: 16px !important;
+        font-size: 13px !important;
+        box-shadow: 0 5px 14px rgba(16,63,54,.10) !important;
+    }
+
+    /* البطاقات */
+    #visitor-account .bg-emerald-50 {
+        background: #ffffff !important;
+        border: 1px solid #dce7e4 !important;
+        box-shadow: 0 5px 20px rgba(20,60,50,.05);
+    }
+
+    /* حقول التسجيل */
+    input, select, textarea {
+        border-color: #d5e0dd !important;
+        background-color: #ffffff;
+    }
+
+    input:focus, select:focus, textarea:focus {
+        border-color: #438b78 !important;
+        box-shadow: 0 0 0 3px rgba(67,139,120,.12);
+    }
+
+    /* تحسين المسافات */
+    section {
+        box-sizing: border-box;
+    }
+
+    /* منع اهتزاز العرض الأفقي */
+    html, body {
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+}
 </style>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
