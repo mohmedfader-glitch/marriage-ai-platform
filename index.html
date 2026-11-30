@@ -733,8 +733,7 @@ window.enableVisitorNotifications = enableVisitorNotifications;
                                        class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-emerald-900 outline-none text-sm text-right">
                             </div>
                         </div>
-
-                        <!-- مواصفات شريك الحياة -->
+<!-- مواصفات شريك الحياة -->
                         <div>
                             <label for="v-specs" class="block text-sm font-bold text-gray-700 mb-1.5">نبذة عنك ومواصفات شريك الحياة المطلوب <span class="text-red-600">*</span></label>
                             <textarea id="v-specs" rows="3" required placeholder="اذكر ظروفك باختصار وأهم الصفات التي تتمناها في شريك حياتك..." 
@@ -1397,11 +1396,7 @@ setTimeout(async function() {
                         <label class="block font-bold text-gray-700 mb-1">الواتساب الشخصي *</label>
                         <input type="tel" id="a-phone" dir="ltr" required placeholder="010xxxxxxxx" class="w-full px-3 py-2.5 rounded-xl border border-gray-300 outline-none text-right">
                     </div>
-                    <div>
-                        <label class="block font-bold text-gray-700 mb-1">واتساب ولي الأمر (للفتاة)</label>
-                        <input type="tel" id="a-guardian" dir="ltr" placeholder="010xxxxxxxx" class="w-full px-3 py-2.5 rounded-xl border border-gray-300 outline-none text-right">
-                    </div>
-                </div>
+</div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div><label class="block font-bold text-gray-700 mb-1" for="a-height">الطول (سم)</label><input type="number" id="a-height" min="100" max="230" class="w-full px-3 py-2.5 rounded-xl border border-gray-300 outline-none"></div>
                     <div><label class="block font-bold text-gray-700 mb-1" for="a-weight">الوزن (كجم)</label><input type="number" id="a-weight" min="30" max="300" class="w-full px-3 py-2.5 rounded-xl border border-gray-300 outline-none"></div>
@@ -1602,6 +1597,14 @@ setTimeout(async function() {
             if (options.indexOf(previous) !== -1) select.value = previous;
         }
 
+        // تحديث الحالة الاجتماعية حسب النوع.
+        function toggleGuardianField() {
+            var gender = document.getElementById("v-gender").value;
+            setMaritalStatusOptions("v-status", gender);
+        }
+
+        
+
         // مزامنة خيارات الحالة الاجتماعية في نموذج الإضافة اليدوية للإدارة.
         document.getElementById("a-gender").addEventListener("change", function() {
             setMaritalStatusOptions("a-status", this.value);
@@ -1744,19 +1747,16 @@ try {
 
     const currentUser = sessionData?.session?.user;
 
- 
-if (!currentUser) {
-    throw new Error("يجب إنشاء حساب أو تسجيل الدخول أولاً قبل إرسال الاستمارة.");
-}
+    if (!currentUser) {
+        throw new Error("يجب إنشاء حساب أو تسجيل الدخول أولاً قبل إرسال الاستمارة.");
+    }
 
-var gender = document.getElementById("v-gender").value;
-var phone = document.getElementById("v-phone").value.trim();
-
-if (!phone) {
-    throw new Error("من فضلك أدخل رقم الواتساب الشخصي.");
-}
-
-    var name = document.getElementById("v-name").value.trim();
+    var gender = document.getElementById("v-gender").value;
+    var phone = document.getElementById("v-phone").value.trim();
+    if (!phone) {
+        throw new Error("من فضلك أدخل رقم الواتساب الشخصي.");
+    }
+var name = document.getElementById("v-name").value.trim();
     var age = parseInt(document.getElementById("v-age").value, 10);
 
     if (!Number.isFinite(age) || age < 18 || age > 75) {
@@ -1811,8 +1811,6 @@ user_id: currentUser.id,
     marital_status: maritalStatus,
     religion: religion,
     phone: phone,
-
-      
     specs: fullSpecs,
 
     // البيانات الإضافية في أعمدتها الصحيحة
@@ -1838,7 +1836,6 @@ if (error) throw error;
                     maritalStatus: maritalStatus,
                     religion: religion,
                     phone: phone,
-                
                     specs: fullSpecs,
                     status: "pending"
                 };
@@ -2401,7 +2398,6 @@ grid.innerHTML = "";
                 ["عدد الأولاد", req.children_count],
                 ["الالتزام", req.religion],
                 ["رقم الهاتف", req.phone],
-                ["رقم ولي الأمر", req.guardian_phone],
                 ["المواصفات والتفاصيل", req.specs]
             ];
 
@@ -2641,7 +2637,6 @@ grid.innerHTML = "";
             document.getElementById("cmp-g-city").textContent = groom.city;
             document.getElementById("cmp-g-work").textContent = groom.work;
             document.getElementById("cmp-g-religion").textContent = groom.religion;
-          || "لا يوجد";
             document.getElementById("cmp-g-specs").textContent = groom.specs;
 
             // تعبئة بطاقة العروس
@@ -2652,13 +2647,11 @@ grid.innerHTML = "";
             document.getElementById("cmp-b-city").textContent = bride.city;
             document.getElementById("cmp-b-work").textContent = bride.work;
             document.getElementById("cmp-b-religion").textContent = bride.religion;
-          
             document.getElementById("cmp-b-specs").textContent = bride.specs;
+            // التواصل يكون على رقم واتساب العروس الشخصي.
+            var brideContactNumber = bride.phone;
 
-            // تحديد رقم التواصل المعتمد للعروس (رقم ولي الأمر إن وجد، وإلا رقمها)
-           
-
-            // زر 1: إرسال بيانات العروس (وولي الأمر) إلى واتساب العريس
+            // زر 1: إرسال بيانات العروس إلى واتساب العريس
             var msgToGroom = "السلام عليكم ورحمة الله وبركاته أستاذ *" + groom.name + "*،\n" +
                 "معك *إدارة منصة قسمتنا للتوافق والزواج الشرعي* (" + ADMIN_WA_NUMBER + ").\n" +
                 "بناءً على طلبك (" + groom.code + ")، نرشح لك عروساً متوافقة معك بنسبة *" + matchData.score + "%*:\n\n" +
@@ -2669,13 +2662,13 @@ grid.innerHTML = "";
                 "- المؤهل والعمل: " + bride.work + "\n" +
                 "- الالتزام الديني: " + bride.religion + "\n" +
                 "- نبذة: " + bride.specs + "\n\n" +
-                "📞 *رقم التواصل الشرعي (ولي الأمر / العروس):*\n" +
+                "📞 *رقم واتساب العروس الشخصي:*\n" +
                 brideContactNumber + "\n\n" +
                 "نسأل الله لكما التوفيق والسداد، ويرجى إبلاغ الإدارة بنتيجة التواصل.";
 
             document.getElementById("link-send-bride-to-groom").href = "https://wa.me/" + toEgyptianWhatsApp(groom.phone) + "?text=" + encodeURIComponent(msgToGroom);
 
-            // زر 2: إرسال بيانات العريس إلى واتساب العروس / ولي الأمر
+            // زر 2: إرسال بيانات العريس إلى واتساب العروس
             var msgToBride = "السلام عليكم ورحمة الله وبركاته،\n" +
                 "معك *إدارة منصة قسمتنا للتوافق والزواج الشرعي* (" + ADMIN_WA_NUMBER + ").\n" +
                 "بخصوص طلبكم (" + bride.code + ")، نرشح لكم عريساً متوافقاً معكم بنسبة *" + matchData.score + "%*:\n\n" +
@@ -2862,7 +2855,6 @@ if (requestsCounter) {
             addField(details, "المؤهل والعمل", rec.work);
             addField(details, "الالتزام", rec.religion);
             addField(details, "واتساب العضو", rec.phone);
-            addField(details, "واتساب ولي الأمر", rec.guardian_phone);
 addField(details, "الطول", rec.height ? rec.height + " سم" : "");
 addField(details, "الوزن", rec.weight ? rec.weight + " كجم" : "");
 addField(details, "لون البشرة", rec.skin_tone);
@@ -3065,7 +3057,7 @@ document.getElementById("form-admin-add").addEventListener("submit", async funct
             p_marital_status: document.getElementById("a-status").value.trim(),
             p_religion: document.getElementById("a-religion").value.trim(),
             p_phone: document.getElementById("a-phone").value.trim(),
-            p_guardian_phone: document.getElementById("a-guardian").value.trim(),
+            p_guardian_phone: "", // لا يتم جمع رقم ولي الأمر
             p_specs: document.getElementById("a-specs").value.trim(),
             p_height: document.getElementById("a-height").value,
             p_weight: document.getElementById("a-weight").value,
