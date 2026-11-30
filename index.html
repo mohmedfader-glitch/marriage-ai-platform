@@ -1770,21 +1770,17 @@ try {
 
     const currentUser = sessionData?.session?.user;
 
-    if (!currentUser) {
-        throw new Error("يجب إنشاء حساب أو تسجيل الدخول أولاً قبل إرسال الاستمارة.");
-    }
+ 
+if (!currentUser) {
+    throw new Error("يجب إنشاء حساب أو تسجيل الدخول أولاً قبل إرسال الاستمارة.");
+}
 
-    var gender = document.getElementById("v-gender").value;
-    var phone = document.getElementById("v-phone").value.trim();
-    var guardianPhone = document.getElementById("v-guardian-phone").value.trim();
+var gender = document.getElementById("v-gender").value;
+var phone = document.getElementById("v-phone").value.trim();
 
-    if (!phone) {
-        throw new Error("من فضلك أدخل رقم الواتساب الشخصي.");
-    }
-
-    if (gender === "female" && !guardianPhone) {
-        throw new Error("رقم ولي الأمر مطلوب لتسجيل الفتاة.");
-    }
+if (!phone) {
+    throw new Error("من فضلك أدخل رقم الواتساب الشخصي.");
+}
 
     var name = document.getElementById("v-name").value.trim();
     var age = parseInt(document.getElementById("v-age").value, 10);
