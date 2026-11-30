@@ -578,156 +578,196 @@ window.enableVisitorNotifications = enableVisitorNotifications;
 
 
 <div id="visitor-account-panel" class="hidden mt-5 text-right">
-<div class="space-y-3 text-right">
 
-    <div>
-        <label for="visitor-display-name" class="block text-sm font-bold text-emerald-950 mb-1">
-            الاسم بالكامل
-        </label>
-        <input
-            id="visitor-display-name"
-            type="text"
-            autocomplete="name"
-            placeholder="اكتب اسمك"
-            class="w-full p-3 rounded-xl border border-gray-300 bg-white">
-    </div>
+    <div class="max-w-md mx-auto bg-white rounded-3xl border border-gray-200 shadow-xl overflow-hidden">
 
-    <div>
-        <label for="visitor-role" class="block text-sm font-bold text-emerald-950 mb-1">
-            نوع الحساب
-        </label>
-        <select
-            id="visitor-role"
-            class="w-full p-3 rounded-xl border border-gray-300 bg-white">
-            <option value="groom">شاب / رجل</option>
-            <option value="bride">فتاة / سيدة</option>
-        </select>
-    </div>
-
-    <div>
-        <label for="visitor-email" class="block text-sm font-bold text-emerald-950 mb-1">
-            البريد الإلكتروني
-        </label>
-        <input
-            id="visitor-email"
-            type="email"
-            autocomplete="email"
-            placeholder="أدخل بريدك الإلكتروني"
-            class="w-full p-3 rounded-xl border border-gray-300 bg-white text-left"
-            dir="ltr">
-    </div>
-<div>
-    <label for="visitor-password" class="block text-sm font-bold text-emerald-950 mb-1">
-        كلمة المرور التي تختارها
-    </label>
-    <input
-        id="visitor-password"
-        type="password"
-        autocomplete="new-password"
-        minlength="6"
-        required
-        placeholder="6 أحرف على الأقل"
-        class="w-full p-3 rounded-xl border border-gray-300 bg-white text-left"
-        dir="ltr">
-</div>
-
-<div>
-    <label for="visitor-password-confirm" class="block text-sm font-bold text-emerald-950 mb-1">
-        تأكيد كلمة المرور
-    </label>
-    <input
-        id="visitor-password-confirm"
-        type="password"
-        autocomplete="new-password"
-        minlength="6"
-        required
-        placeholder="أعد كتابة كلمة المرور"
-        class="w-full p-3 rounded-xl border border-gray-300 bg-white text-left"
-        dir="ltr">
-</div>
-
-<div class="mt-5 space-y-4">
-
-    <button
-        type="button"
-        onclick="visitorSignIn()"
-        class="w-full bg-emerald-800 hover:bg-emerald-900 text-white font-extrabold py-4 px-4 rounded-xl shadow-md transition">
-        تسجيل الدخول
-    </button>
-
-    <div class="flex items-center justify-center gap-6 text-sm font-bold">
-        <button
-            type="button"
-            onclick="visitorSignUp()"
-            class="text-emerald-800 hover:text-emerald-950 underline">
-            إنشاء حساب جديد
-        </button>
-
-        <span class="text-gray-300">|</span>
-
-        <button
-            type="button"
-            onclick="visitorForgotPassword()"
-            class="text-amber-700 hover:text-amber-800 underline">
-            هل نسيت كلمة السر؟
-        </button>
-    </div>
-
-</div>
-
-    <p id="visitor-account-message"
-       class="text-sm font-bold mt-4"
-       role="status"
-            aria-live="polite"></p>
-<!-- تأكيد الحساب برمز البريد الإلكتروني -->
-<div id="visitor-otp-panel" class="hidden mt-5 p-4 rounded-xl border border-emerald-200 bg-emerald-50">
-
-    <h3 class="text-lg font-extrabold text-emerald-950 text-center mb-2">
-        تأكيد البريد الإلكتروني
-    </h3>
-
-    <p class="text-sm text-gray-600 text-center mb-3">
-        أرسلنا رمز تأكيد إلى بريدك الإلكتروني. أدخل الرمز المكوّن من 6 أرقام.
-    </p>
-
-    <input
-        id="visitor-otp-code"
-        type="text"
-        inputmode="numeric"
-        autocomplete="one-time-code"
-        maxlength="6"
-        placeholder="اكتب رمز التأكيد"
-        class="w-full p-3 rounded-xl border border-emerald-300 bg-white text-center text-2xl font-extrabold tracking-widest"
-        dir="ltr">
-
-    <button
-        type="button"
-        onclick="verifyVisitorOTP()"
-        class="w-full mt-3 bg-emerald-800 hover:bg-emerald-900 text-white font-extrabold py-3 rounded-xl">
-        تأكيد الرمز وتفعيل الحساب
-    </button>
-
-    <button
-        type="button"
-        onclick="resendVisitorOTP()"
-        class="w-full mt-3 text-emerald-800 font-bold underline">
-        إعادة إرسال رمز التأكيد
-    </button>
-
-</div>
-    <div class="border-t border-emerald-200 mt-5 pt-4">
-    <p class="text-sm text-gray-500 text-center">
-        التقديم متاح بعد إنشاء حساب مجاني وتسجيل الدخول.
-    </p>
-</div>
-
-</div>
+        <!-- رأس واجهة الحساب -->
+        <div class="bg-gradient-to-br from-emerald-950 via-emerald-800 to-emerald-700 text-white text-center px-5 py-8">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-white/15 border border-white/20 flex items-center justify-center text-4xl shadow-lg mb-4">
+                💍
             </div>
+
+            <h2 class="text-3xl font-extrabold mb-2">
+                قسمتنا
+            </h2>
+
+            <p class="text-emerald-100 text-sm leading-7">
+                ابدأ رحلتك نحو التوافق والزواج الشرعي
+            </p>
+        </div>
+
+        <!-- بيانات الحساب -->
+        <div class="p-5 sm:p-7 space-y-4">
+
+            <div class="text-center mb-5">
+                <h3 class="text-xl font-extrabold text-emerald-950">
+                    مرحبًا بك
+                </h3>
+                <p class="text-sm text-gray-500 mt-1">
+                    سجّل الدخول أو أنشئ حسابك المجاني
+                </p>
+            </div>
+
+            <div>
+                <label for="visitor-display-name" class="block text-sm font-bold text-gray-700 mb-2">
+                    الاسم بالكامل
+                </label>
+                <input
+                    id="visitor-display-name"
+                    type="text"
+                    autocomplete="name"
+                    placeholder="اكتب اسمك"
+                    class="w-full p-3.5 rounded-xl border border-gray-300 bg-gray-50 focus:bg-white focus:border-emerald-700 focus:ring-2 focus:ring-emerald-100 outline-none transition">
+            </div>
+
+            <div>
+                <label for="visitor-role" class="block text-sm font-bold text-gray-700 mb-2">
+                    نوع الحساب
+                </label>
+                <select
+                    id="visitor-role"
+                    class="w-full p-3.5 rounded-xl border border-gray-300 bg-gray-50 focus:bg-white focus:border-emerald-700 outline-none transition">
+                    <option value="groom">شاب / رجل</option>
+                    <option value="bride">فتاة / سيدة</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="visitor-email" class="block text-sm font-bold text-gray-700 mb-2">
+                    البريد الإلكتروني
+                </label>
+                <input
+                    id="visitor-email"
+                    type="email"
+                    autocomplete="email"
+                    placeholder="أدخل بريدك الإلكتروني"
+                    class="w-full p-3.5 rounded-xl border border-gray-300 bg-gray-50 focus:bg-white focus:border-emerald-700 outline-none transition text-left"
+                    dir="ltr">
+            </div>
+
+            <div>
+                <label for="visitor-password" class="block text-sm font-bold text-gray-700 mb-2">
+                    كلمة المرور
+                </label>
+                <input
+                    id="visitor-password"
+                    type="password"
+                    autocomplete="new-password"
+                    minlength="6"
+                    required
+                    placeholder="6 أحرف على الأقل"
+                    class="w-full p-3.5 rounded-xl border border-gray-300 bg-gray-50 focus:bg-white focus:border-emerald-700 outline-none transition text-left"
+                    dir="ltr">
+            </div>
+
+            <div>
+                <label for="visitor-password-confirm" class="block text-sm font-bold text-gray-700 mb-2">
+                    تأكيد كلمة المرور
+                </label>
+                <input
+                    id="visitor-password-confirm"
+                    type="password"
+                    autocomplete="new-password"
+                    minlength="6"
+                    required
+                    placeholder="أعد كتابة كلمة المرور"
+                    class="w-full p-3.5 rounded-xl border border-gray-300 bg-gray-50 focus:bg-white focus:border-emerald-700 outline-none transition text-left"
+                    dir="ltr">
+            </div>
+
+            <!-- أزرار الحساب -->
+            <div class="pt-3 space-y-4">
+
+                <button
+                    type="button"
+                    onclick="visitorSignIn()"
+                    class="w-full bg-emerald-800 hover:bg-emerald-900 text-white font-extrabold text-lg py-4 px-4 rounded-xl shadow-md transition">
+                    تسجيل الدخول
+                </button>
+
+                <div class="flex items-center gap-3">
+                    <div class="flex-1 border-t border-gray-200"></div>
+                    <span class="text-xs font-bold text-gray-400">أو</span>
+                    <div class="flex-1 border-t border-gray-200"></div>
+                </div>
+
+                <button
+                    type="button"
+                    onclick="visitorSignUp()"
+                    class="w-full bg-gradient-to-l from-gray-100 to-emerald-50 hover:from-gray-200 hover:to-emerald-100 border border-emerald-200 text-emerald-900 font-extrabold py-3.5 px-4 rounded-xl transition">
+                    إنشاء حساب جديد مجانًا
+                </button>
+
+                <div class="text-center">
+                    <button
+                        type="button"
+                        onclick="visitorForgotPassword()"
+                        class="text-sm text-emerald-800 hover:text-emerald-950 font-bold underline">
+                        هل نسيت كلمة المرور؟
+                    </button>
+                </div>
+
+            </div>
+
+            <p id="visitor-account-message"
+               class="text-sm font-bold mt-3 text-center"
+               role="status"
+               aria-live="polite"></p>
+
+            <!-- تأكيد الحساب برمز البريد الإلكتروني -->
+            <div id="visitor-otp-panel" class="hidden mt-5 p-5 rounded-2xl border border-emerald-200 bg-emerald-50">
+
+                <div class="text-center mb-3">
+                    <div class="text-3xl mb-2">📩</div>
+                    <h3 class="text-lg font-extrabold text-emerald-950">
+                        تأكيد البريد الإلكتروني
+                    </h3>
+                </div>
+
+                <p class="text-sm text-gray-600 text-center leading-6 mb-4">
+                    أرسلنا رمز تأكيد إلى بريدك الإلكتروني. أدخل الرمز المكوّن من 6 أرقام.
+                </p>
+
+                <input
+                    id="visitor-otp-code"
+                    type="text"
+                    inputmode="numeric"
+                    autocomplete="one-time-code"
+                    maxlength="6"
+                    placeholder="000000"
+                    class="w-full p-3.5 rounded-xl border border-emerald-300 bg-white text-center text-2xl font-extrabold tracking-widest outline-none focus:ring-2 focus:ring-emerald-200"
+                    dir="ltr">
+
+                <button
+                    type="button"
+                    onclick="verifyVisitorOTP()"
+                    class="w-full mt-3 bg-emerald-800 hover:bg-emerald-900 text-white font-extrabold py-3.5 rounded-xl transition">
+                    تأكيد الرمز وتفعيل الحساب
+                </button>
+
+                <button
+                    type="button"
+                    onclick="resendVisitorOTP()"
+                    class="w-full mt-3 text-emerald-800 font-bold underline">
+                    إعادة إرسال رمز التأكيد
+                </button>
+
+            </div>
+
+            <!-- الخصوصية -->
+            <div class="border-t border-gray-200 mt-5 pt-4">
+                <p class="text-sm text-gray-500 text-center leading-6">
+                    🔒 بياناتك سرية ومحفوظة لدى الإدارة
+                </p>
+                <p class="text-xs text-gray-400 text-center mt-2">
+                    التقديم متاح بعد إنشاء حساب مجاني وتسجيل الدخول
+                </p>
+            </div>
+
         </div>
     </div>
-</section>
-<!-- نهاية قسم الحساب المجاني -->
-<!-- صفحة الترحيب بعد تسجيل الدخول -->
+</div>
+
 <div id="visitor-welcome-panel" class="hidden my-8">
     <div class="rounded-3xl overflow-hidden shadow-xl border border-emerald-100 bg-white">
 
