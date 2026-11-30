@@ -1213,6 +1213,97 @@ async function visitorSignUp() {
 }
 
 
+// تأكيد حساب الزائر باستخدام رمز البريد
+async function verifyVisitorOTP() {
+    const email = document.getElementById("visitor-email").value.trim().toLowerCase();
+    const tokenInput = document.getElementById("visitor-otp-code");
+    const message = document.getElementById("visitor-account-message");
+    const token = tokenInput ? tokenInput.value.trim() : "";
+
+    if (!email || !/^\d{6}$/.test(token)) {
+        message.textContent = "أدخل رمز التأكيد المكوّن من 6 أرقام.";
+        message.style.color = "#dc2626";
+        return;
+    }
+
+    try {
+        message.textContent = "جارٍ التحقق من الرمز...";
+        message.style.color = "#047857";
+
+        const { data, error } = await supabaseClient.auth.verifyOtp({
+            email: email,
+            token: token,
+            type: "signup"
+        });
+
+        if (error) throw error;
+
+        if (!data || !data.session) {
+            throw new Error("لم يكتمل تسجيل الدخول بعد التأكيد.");
+        }
+
+        const name = data.user?.user_metadata?.display_name || "ضيفنا العزيز";
+        const visitorNameField = document.getElementById("v-name");
+        const welcomePanel = document.getElementById("visitor-welcome-panel");
+        const welcomeName = document.getElementById("visitor-welcome-name");
+        const accountPanel = document.getElementById("visitor-account-panel");
+        const formPanel = document.getElementById("visitor-form-panel");
+        const otpPanel = document.getElementById("visitor-otp-panel");
+
+        if (visitorNameField) visitorNameField.value = name;
+        if (welcomeName) welcomeName.textContent = name;
+
+        if (otpPanel) otpPanel.classList.add("hidden");
+        if (accountPanel) accountPanel.classList.add("hidden");
+        if (formPanel) formPanel.classList.add("hidden");
+
+        if (welcomePanel) {
+            welcomePanel.classList.remove("hidden");
+            welcomePanel.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+
+        message.textContent = "تم تأكيد بريدك الإلكتروني وتفعيل حسابك بنجاح.";
+        message.style.color = "#047857";
+
+    } catch (error) {
+        console.error("OTP verification error:", error);
+        message.textContent = "تعذر تأكيد الرمز: " + (error.message || "تحقق من الرمز وحاول مرة أخرى.");
+        message.style.color = "#dc2626";
+    }
+}
+
+// إعادة إرسال رمز التأكيد
+async function resendVisitorOTP() {
+    const email = document.getElementById("visitor-email").value.trim().toLowerCase();
+    const message = document.getElementById("visitor-account-message");
+
+    if (!email) {
+        message.textContent = "اكتب بريدك الإلكتروني أولاً.";
+        message.style.color = "#dc2626";
+        return;
+    }
+
+    try {
+        message.textContent = "جارٍ إعادة إرسال رمز التأكيد...";
+        message.style.color = "#047857";
+
+        const { error } = await supabaseClient.auth.resend({
+            type: "signup",
+            email: email
+        });
+
+        if (error) throw error;
+
+        message.textContent = "تم إرسال رمز جديد إلى بريدك الإلكتروني.";
+        message.style.color = "#047857";
+
+    } catch (error) {
+        console.error("OTP resend error:", error);
+        message.textContent = "تعذر إعادة إرسال الرمز: " + (error.message || "حاول مرة أخرى.");
+        message.style.color = "#dc2626";
+    }
+}
+
 // تسجيل دخول الزائر عبر Supabase
 async function visitorSignIn() {
     const emailInput = document.getElementById("visitor-email");
