@@ -915,26 +915,32 @@ async function enableVisitorNotifications() {
                 });
 
 // إنشاء حساب مجاني للزائر
+
+// إنشاء حساب مجاني للزائر
 async function visitorSignUp() {
     const nameInput = document.getElementById("visitor-display-name");
+    const nicknameInput = document.getElementById("visitor-nickname");
     const roleInput = document.getElementById("visitor-role");
     const emailInput = document.getElementById("visitor-email");
     const passwordInput = document.getElementById("visitor-password");
     const confirmInput = document.getElementById("visitor-password-confirm");
     const message = document.getElementById("visitor-account-message");
 
-    if (!nameInput || !roleInput || !emailInput || !passwordInput || !confirmInput || !message) {
+    if (!nameInput || !nicknameInput || !roleInput || !emailInput ||
+        !passwordInput || !confirmInput || !message) {
         alert("بعض حقول التسجيل غير موجودة في الصفحة.");
         return;
     }
 
     const name = nameInput.value.trim();
+    const nickname = nicknameInput.value.trim();
     const role = roleInput.value;
     const email = emailInput.value.trim().toLowerCase();
     const password = passwordInput.value;
     const confirmPassword = confirmInput.value;
 
-    if (!name || !role || !email || !password || !confirmPassword) {
+    if (!name || !nickname || !role || !email ||
+        !password || !confirmPassword) {
         message.textContent = "من فضلك أكمل جميع البيانات.";
         message.style.color = "#dc2626";
         return;
@@ -976,19 +982,19 @@ async function visitorSignUp() {
     message.textContent = "جارٍ إنشاء الحساب...";
     message.style.color = "#047857";
 
-    try {
-        const { data, error } = await supabaseClient.auth.signUp({
-            email: email,
-            password: password,
-            options: {
-                data: {
-                    display_name: name,
-                    role: role
-                },
-                emailRedirectTo: window.location.origin + window.location.pathname
-            }
-        });
-
+   try {
+    const { data, error } = await supabaseClient.auth.signUp({
+        email: email,
+        password: password,
+        options: {
+            data: {
+                display_name: name,
+                nickname: nickname,
+                role: role
+            },
+            emailRedirectTo: window.location.origin + window.location.pathname
+        }
+    });
         if (error) throw error;
 
         if (data && data.session) {
@@ -1001,34 +1007,37 @@ async function visitorSignUp() {
             }
 
             const accountPanel = document.getElementById("visitor-account-panel");
-const formPanel = document.getElementById("visitor-form-panel");
-const welcomePanel = document.getElementById("visitor-welcome-panel");
-const welcomeName = document.getElementById("visitor-welcome-name");
+            const formPanel = document.getElementById("visitor-form-panel");
+            const welcomePanel = document.getElementById("visitor-welcome-panel");
+            const welcomeName = document.getElementById("visitor-welcome-name");
 
-if (welcomeName) {
-    welcomeName.textContent = name || "ضيفنا العزيز";
-}
+            if (welcomeName) {
+                welcomeName.textContent = nickname || "ضيفنا العزيز";
+            }
 
-if (accountPanel) accountPanel.classList.add("hidden");
-if (formPanel) formPanel.classList.add("hidden");
+            if (accountPanel) accountPanel.classList.add("hidden");
+            if (formPanel) formPanel.classList.add("hidden");
 
-if (welcomePanel) {
-    welcomePanel.classList.remove("hidden");
-    welcomePanel.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-    });
-}
+            if (welcomePanel) {
+                welcomePanel.classList.remove("hidden");
+                welcomePanel.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+            }
 
         } else {
-            message.textContent = "تم إنشاء الحساب. افتح بريدك الإلكتروني واضغط رابط التأكيد، ثم ارجع وسجّل الدخول.";
+            message.textContent =
+                "تم إنشاء الحساب. افتح بريدك الإلكتروني واضغط رابط التأكيد، ثم ارجع وسجّل الدخول.";
             message.style.color = "#047857";
         }
 
     } catch (error) {
         console.error("Visitor sign-up error:", error);
-        message.textContent = "تعذر إنشاء الحساب: " + (error.message || "حدث خطأ غير معروف.");
+        message.textContent =
+            "تعذر إنشاء الحساب: " + (error.message || "حدث خطأ غير معروف.");
         message.style.color = "#dc2626";
+
     } finally {
         if (button) {
             button.disabled = false;
@@ -1097,7 +1106,12 @@ setTimeout(async function() {
     const welcomePanel = document.getElementById("visitor-welcome-panel");
     const welcomeName = document.getElementById("visitor-welcome-name");
 
-    const accountName = data.session.user.user_metadata?.display_name;
+   const userMetadata = data.session.user.user_metadata || {};
+
+const accountName =
+    userMetadata.nickname ||
+    userMetadata.display_name ||
+    "ضيفنا العزيز";
 
     if (welcomeName) {
         welcomeName.textContent = accountName || "ضيفنا العزيز";
@@ -2026,7 +2040,7 @@ var guestRecords = (result.data || []).map(function(item) {
     var specsText = item.specs || "";
     return {
         code: item.profile_code,
-        displayName: item.display_name || "",
+  nickname: item.nickname || "",
         gender: item.gender,
         age: item.age,
         city: item.city || item.governorate || "",
