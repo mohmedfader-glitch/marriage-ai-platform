@@ -2191,63 +2191,61 @@ async function renderPublicApprovedList() {
     if (!container) return;
 
     container.innerHTML =
-        '<div class="col-span-full text-center py-6 text-gray-500">جارٍ تحميل الحالات المعتمدة...</div>';
+        '<div class="col-span-full text-center py-8 text-gray-500">جارٍ تحميل الحالات المعتمدة...</div>';
 
     try {
-var result = await supabaseClient.rpc(
-    "get_public_approved_guest_profiles"
-);
+        var result = await supabaseClient.rpc(
+            "get_public_approved_guest_profiles"
+        );
+
         if (result.error) throw result.error;
-// استخراج القيم من نص المواصفات كحل احتياطي إذا لم تُرجع دالة العرض الأعمدة الإضافية.
-function getSpecValue(specs, label) {
-    if (!specs) return "";
-    var escaped = label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    var pattern = new RegExp("(?:^|\\n|\\r)\\s*" + escaped + "\\s*[:：-]\\s*([^\\n\\r]+)", "i");
-    var match = String(specs).match(pattern);
-    return match ? match[1].trim() : "";
-}
 
-var guestRecords = (result.data || []).map(function(item) {
-    var specsText = item.specs || "";
-    return {
-        code: item.profile_code,
-        displayName: item.display_name || "",
-        gender: item.gender,
-        age: item.age,
-        city: item.city || item.governorate || "",
-        work: item.work || "",
-        maritalStatus: item.marital_status || "",
-        religion: item.religion || "",
-        specs: specsText,
-        height: item.height || getSpecValue(specsText, "الطول"),
-        weight: item.weight || getSpecValue(specsText, "الوزن"),
-        skinTone: item.skin_tone || getSpecValue(specsText, "لون البشرة"),
-        job: item.job || getSpecValue(specsText, "الوظيفة"),
-        country: item.country || getSpecValue(specsText, "البلد"),
-        area: item.area || getSpecValue(specsText, "المنطقة"),
-        fatherJob: item.father_job || getSpecValue(specsText, "وظيفة الوالد"),
-        motherJob: item.mother_job || getSpecValue(specsText, "وظيفة الوالدة"),
-        childrenCount: item.children_count || getSpecValue(specsText, "عدد الأولاد")
-    };
-});
-        
+        // استخراج القيم من المواصفات عند عدم توفر الأعمدة الإضافية
+        function getSpecValue(specs, label) {
+            if (!specs) return "";
+            var escaped = label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+            var pattern = new RegExp(
+                "(?:^|\\n|\\r)\\s*" + escaped + "\\s*[:：-]\\s*([^\\n\\r]+)",
+                "i"
+            );
+            var match = String(specs).match(pattern);
+            return match ? match[1].trim() : "";
+        }
 
-      
-        // الاحتفاظ بالحالات المعتمدة القديمة من السجل المحلي
-      guestRecords.forEach(function(item) {
-    item.city = item.city || item.governorate || "";
-});
+        var guestRecords = (result.data || []).map(function(item) {
+            var specsText = item.specs || "";
+
+            return {
+                code: item.profile_code,
+                gender: item.gender,
+                age: item.age,
+                city: item.city || item.governorate || "",
+                work: item.work || "",
+                maritalStatus: item.marital_status || "",
+                religion: item.religion || "",
+                height: item.height || getSpecValue(specsText, "الطول"),
+                weight: item.weight || getSpecValue(specsText, "الوزن"),
+                skinTone: item.skin_tone || getSpecValue(specsText, "لون البشرة"),
+                job: item.job || getSpecValue(specsText, "الوظيفة"),
+                country: item.country || getSpecValue(specsText, "البلد"),
+                area: item.area || getSpecValue(specsText, "المنطقة"),
+                childrenCount: item.children_count || getSpecValue(specsText, "عدد الأولاد")
+            };
+        });
+
         var localRecords = loadRecords().filter(function(item) {
             return item.status === "approved";
         });
 
         var allRecords = guestRecords.concat(localRecords);
 
-        // إزالة التكرار باستخدام كود الحالة
+        // إزالة التكرار والفلترة
         var seen = {};
+
         var filtered = allRecords.filter(function(item) {
             var key = item.code || "";
-            if (seen[key]) return false;
+            if (!key || seen[key]) return false;
+
             seen[key] = true;
 
             return currentPublicFilter === "all" ||
@@ -2258,7 +2256,7 @@ var guestRecords = (result.data || []).map(function(item) {
 
         if (!filtered.length) {
             container.innerHTML =
-                '<div class="col-span-full text-center py-8 text-gray-500 bg-cream-50 rounded-2xl border border-cream-200">لا توجد حالات معتمدة في هذا التصنيف حالياً.</div>';
+                '<div class="col-span-full text-center py-8 text-gray-500 bg-white rounded-2xl border border-gray-200">لا توجد حالات معتمدة في هذا التصنيف حالياً.</div>';
             return;
         }
 
@@ -2273,75 +2271,93 @@ var guestRecords = (result.data || []).map(function(item) {
             var waHref = "https://wa.me/" + ADMIN_WA_NUMBER +
                 "?text=" + encodeURIComponent(msg);
 
+            // البطاقة الرئيسية
             var card = document.createElement("div");
             card.className =
-                "bg-cream-50 rounded-2xl p-6 border border-cream-200 shadow-sm flex flex-col justify-between space-y-4";
+                "bg-white rounded-3xl p-4 sm:p-5 border border-gray-200 shadow-sm flex flex-col justify-between gap-4";
+            card.style.cssText =
+                "box-shadow:0 5px 22px rgba(16,63,54,.07);";
 
-            var content = document.createElement("div");
-
+            // رأس البطاقة
             var head = document.createElement("div");
             head.className =
-                "flex items-center justify-between border-b border-cream-200 pb-3 mb-3";
+                "flex items-center justify-between gap-2 pb-3 border-b border-gray-100";
 
-            var code = document.createElement("span");
-            code.className = "font-extrabold text-emerald-950 text-base";
+            var code = document.createElement("div");
+            code.className = "font-extrabold text-emerald-950 text-sm sm:text-base";
             code.textContent = "الكود السري: " + item.code;
 
             var gender = document.createElement("span");
             gender.className =
-                "text-xs font-bold px-3 py-1 rounded-full " +
-                (isMale ? "bg-emerald-900 text-white" : "bg-gold-500 text-white");
+                "text-xs font-bold px-4 py-2 rounded-full text-white " +
+                (isMale ? "bg-emerald-800" : "bg-emerald-600");
             gender.textContent = isMale ? "عريس" : "عروس";
 
             head.append(code, gender);
-            content.appendChild(head);
+            card.appendChild(head);
 
-            var list = document.createElement("ul");
-            list.className =
-                "space-y-1.5 text-xs sm:text-sm text-gray-700 mb-3";
-var fields = [
-    ["السن والحالة", (item.age || "") + " سنة (" + (item.maritalStatus || "") + ")"],
-    ["المحافظة", item.city],
-    ["المنطقة", item.area],
-    ["المؤهل", item.work],
-    ["الوظيفة", item.job],
-    ["الالتزام", item.religion],
-    ["الطول", item.height ? item.height + " سم" : ""],
-    ["الوزن", item.weight ? item.weight + " كجم" : ""],
-    ["لون البشرة", item.skinTone],
-    ["البلد", item.country],
-    ["وظيفة الوالد", item.fatherJob],
-    ["وظيفة الوالدة", item.motherJob],
-    ["عدد الأولاد", item.childrenCount]
-];
+            // بيانات الحالة
+            var fields = [
+                ["السن", item.age ? item.age + " سنة" : ""],
+                ["الحالة الاجتماعية", item.maritalStatus],
+                ["المحافظة", item.city],
+                ["المنطقة", item.area],
+                ["المؤهل", item.work],
+                ["الوظيفة", item.job],
+                ["الالتزام", item.religion],
+                ["الطول", item.height ? item.height + " سم" : ""],
+                ["الوزن", item.weight ? item.weight + " كجم" : ""],
+                ["لون البشرة", item.skinTone],
+                ["البلد", item.country],
+                ["عدد الأولاد", item.childrenCount]
+            ];
+
+            var list = document.createElement("div");
+            list.className = "grid grid-cols-1 sm:grid-cols-2 gap-2";
 
             fields.forEach(function(pair) {
-                if (!pair[1]) return;
-                var li = document.createElement("li");
-                var strong = document.createElement("strong");
-                strong.textContent = pair[0] + ": ";
-                li.append(strong, document.createTextNode(String(pair[1])));
-                list.appendChild(li);
+                if (
+                    pair[1] === null ||
+                    pair[1] === undefined ||
+                    String(pair[1]).trim() === ""
+                ) return;
+
+                var field = document.createElement("div");
+                field.className =
+                    "rounded-xl px-3 py-2 bg-gray-50 border border-gray-100 text-sm";
+
+                var label = document.createElement("span");
+                label.className = "font-bold text-emerald-800";
+                label.textContent = pair[0] + ": ";
+
+                var value = document.createElement("span");
+                value.className = "text-gray-700";
+                value.textContent = String(pair[1]);
+
+                field.append(label, value);
+                list.appendChild(field);
             });
 
-            content.appendChild(list);
+            card.appendChild(list);
 
+            // زر طلب الترشيح
             var link = document.createElement("a");
             link.href = waHref;
             link.target = "_blank";
             link.rel = "noopener noreferrer";
             link.className =
-                "w-full bg-emerald-900 hover:bg-emerald-950 text-white font-bold text-xs sm:text-sm py-3 px-4 rounded-xl text-center shadow transition block";
+                "w-full bg-emerald-800 hover:bg-emerald-950 text-white font-bold text-sm py-3.5 px-4 rounded-2xl text-center shadow-sm transition block";
             link.textContent = "طلب ترشيح هذا الكود عبر الإدارة";
 
-            card.append(content, link);
+            card.appendChild(link);
             container.appendChild(card);
         });
 
     } catch (err) {
         console.error("Public approved profiles error:", err);
         container.textContent =
-            "تعذر تحميل الحالات المعتمدة: " + (err.message || "خطأ غير معروف");
+            "تعذر تحميل الحالات المعتمدة: " +
+            (err.message || "خطأ غير معروف");
     }
 }
 
