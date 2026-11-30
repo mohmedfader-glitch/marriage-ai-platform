@@ -352,7 +352,65 @@ window.enableVisitorNotifications = enableVisitorNotifications;
         overflow-x: hidden;
     }
 }
-</style>
+
+/* ===== قسمتنا | عرض كامل لشاشة الموبايل ===== */
+@media (max-width: 640px) {
+
+    html, body {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow-x: hidden !important;
+    }
+
+    main, header, section, footer {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    main .max-w-7xl,
+    main .max-w-5xl,
+    main .max-w-4xl,
+    main .max-w-3xl,
+    main .max-w-2xl,
+    main .max-w-xl,
+    main .max-w-lg,
+    main .max-w-md {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    #public-approved-grid {
+        width: 100% !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 12px !important;
+    }
+
+    #public-approved-grid > div {
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+    }
+
+    #visitor-account-panel,
+    #visitor-welcome-panel,
+    #form-anchor,
+    #visitor-form {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    #visitor-account-panel > div {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+}
+
+    </style>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
