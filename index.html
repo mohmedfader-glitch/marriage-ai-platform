@@ -3,8 +3,74 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-     <link rel="manifest" href="manifest.json">
+    <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#c2185b">
+    <title>منصة قسمتنا | التوافق والزواج الشرعي بإشراف الإدارة</title>
+    <!-- تحميل Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        emerald: {
+                            850: '#064e3b',
+                            900: '#064e3b',
+                            950: '#022c22',
+                        },
+                        gold: {
+                            100: '#fef3c7',
+                            400: '#fbbf24',
+                            500: '#d97706',
+                            600: '#b45309',
+                        },
+                        cream: {
+                            50: '#fdfbf7',
+                            100: '#f7f3eb',
+                            200: '#ede5d5',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* خطوط عربية أصيلة مع بدائل نظامية فورية لضمان سرعة التحميل */
+        @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700;800&display=swap');
 
+        body {
+            font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+            background-color: #fdfbf7;
+            color: #1f2937;
+            margin: 0;
+            padding: 0;
+        }
+
+        .font-quran {
+            font-family: 'Amiri', Georgia, serif;
+        }
+
+        /* زخرفة هندسية خفيفة للخلفية */
+        .hero-pattern {
+            background-color: #fdfbf7;
+            background-image: radial-gradient(#d97706 0.6px, transparent 0.6px), radial-gradient(#064e3b 0.6px, #fdfbf7 0.6px);
+            background-size: 28px 28px;
+            background-position: 0 0, 14px 14px;
+        }
+
+        /* حركات انتقالية سلسة */
+        .fade-in {
+            animation: fadeIn 0.35s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 async function enableVisitorNotifications() {
     if (!("serviceWorker" in navigator) || !("PushManager" in window)) {
@@ -26,7 +92,7 @@ async function enableVisitorNotifications() {
         }
 
         var publicKey =
-            "BF7SOwKTAvFk1wVlUkY-M4PvfpuOPi1vZCDtiB_N1c-J_w_m3bKcuSW-Dpda5NImNNQ763Su2yi8AavPKCtcq34";
+            "BAv8Y38qJd9EU1V9jJSYFh0sQtL02Y9ayTRyGNO0rm8BJdp2QWdv4EVntPQuHCIsl419r2AOPekLRKKAVVU2Eb4";
 
         function urlBase64ToUint8Array(base64String) {
             var padding = "=".repeat((4 - base64String.length % 4) % 4);
@@ -99,93 +165,18 @@ async function enableVisitorNotifications() {
             throw result.error;
         }
 
-        alert("تم تفعيل إشعارات الجهاز وحفظ الاشتراك بنجاح 🌹");
+        alert("تم تفعيل إشعارات الجهاز بنجاح.");
 
-    } catch (error) {
-        console.error("Notification error:", {
-            message: error.message,
-            code: error.code,
-            details: error.details,
-            hint: error.hint
-        });
-
-        alert("تعذر تفعيل الإشعارات: " + error.message);
+    } catch (err) {
+        console.error("Visitor notification error:", err);
+        alert("تعذر تفعيل الإشعارات: " + (err.message || err));
     }
 }
 
+window.enableVisitorNotifications = enableVisitorNotifications;
 </script>
-
-  <link rel="apple-touch-icon" href="icon-192.png">
-<meta name="theme-color" content="#c2185b">
-    <title>منصة قسمتنا | التوافق والزواج الشرعي بإشراف الإدارة</title>
-    <!-- تحميل Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        emerald: {
-                            850: '#064e3b',
-                            900: '#064e3b',
-                            950: '#022c22',
-                        },
-                        gold: {
-                            100: '#fef3c7',
-                            400: '#fbbf24',
-                            500: '#d97706',
-                            600: '#b45309',
-                        },
-                        cream: {
-                            50: '#fdfbf7',
-                            100: '#f7f3eb',
-                            200: '#ede5d5',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        /* خطوط عربية أصيلة مع بدائل نظامية فورية لضمان سرعة التحميل */
-        @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700;800&display=swap');
-
-        body {
-            font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
-            background-color: #fdfbf7;
-            color: #1f2937;
-            margin: 0;
-            padding: 0;
-        }
-
-        .font-quran {
-            font-family: 'Amiri', Georgia, serif;
-        }
-
-        /* زخرفة هندسية خفيفة للخلفية */
-        .hero-pattern {
-            background-color: #fdfbf7;
-            background-image: radial-gradient(#d97706 0.6px, transparent 0.6px), radial-gradient(#064e3b 0.6px, #fdfbf7 0.6px);
-            background-size: 28px 28px;
-            background-position: 0 0, 14px 14px;
-        }
-
-        /* حركات انتقالية سلسة */
-        .fade-in {
-            animation: fadeIn 0.35s ease-in-out;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(8px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-    </style>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 </head>
 <body class="min-h-screen flex flex-col justify-between selection:bg-amber-200 selection:text-emerald-950">
-
     <!-- ===================================================================== -->
     <!-- الشريط العلوي للتنبيه والتبديل السريع بين الزوار ولوحة الإدارة -->
     <!-- ===================================================================== -->
@@ -408,37 +399,18 @@ async function enableVisitorNotifications() {
 <div class="space-y-3 text-right">
 
     <div>
-   
-<div>
-    <label for="visitor-display-name" class="block text-sm font-bold text-emerald-950 mb-1">
-        الاسم الحقيقي (للإدارة فقط)
-    </label>
-    <input
-        id="visitor-display-name"
-        type="text"
-        autocomplete="name"
-        placeholder="اكتب اسمك الحقيقي بالكامل"
-        class="w-full p-3 rounded-xl border border-gray-300 bg-white">
-    <p class="text-xs text-gray-500 mt-1">
-        🔒 اسمك الحقيقي لا يظهر للزوار
-    </p>
-</div>
+        <label for="visitor-display-name" class="block text-sm font-bold text-emerald-950 mb-1">
+            الاسم بالكامل
+        </label>
+        <input
+            id="visitor-display-name"
+            type="text"
+            autocomplete="name"
+            placeholder="اكتب اسمك"
+            class="w-full p-3 rounded-xl border border-gray-300 bg-white">
+    </div>
 
-<div>
-    <label for="visitor-nickname" class="block text-sm font-bold text-emerald-950 mb-1">
-        الاسم المستعار (يظهر للزوار)
-    </label>
-    <input
-        id="visitor-nickname"
-        type="text"
-        placeholder="اختر اسمًا مستعارًا"
-        class="w-full p-3 rounded-xl border border-gray-300 bg-white">
-    <p class="text-xs text-emerald-700 mt-1">
-        💚 هذا الاسم هو الذي سيظهر على صفحتك
-    </p>
-</div>
-
-        <div>
+    <div>
         <label for="visitor-role" class="block text-sm font-bold text-emerald-950 mb-1">
             نوع الحساب
         </label>
@@ -915,32 +887,26 @@ async function enableVisitorNotifications() {
                 });
 
 // إنشاء حساب مجاني للزائر
-
-// إنشاء حساب مجاني للزائر
 async function visitorSignUp() {
     const nameInput = document.getElementById("visitor-display-name");
-    const nicknameInput = document.getElementById("visitor-nickname");
     const roleInput = document.getElementById("visitor-role");
     const emailInput = document.getElementById("visitor-email");
     const passwordInput = document.getElementById("visitor-password");
     const confirmInput = document.getElementById("visitor-password-confirm");
     const message = document.getElementById("visitor-account-message");
 
-    if (!nameInput || !nicknameInput || !roleInput || !emailInput ||
-        !passwordInput || !confirmInput || !message) {
+    if (!nameInput || !roleInput || !emailInput || !passwordInput || !confirmInput || !message) {
         alert("بعض حقول التسجيل غير موجودة في الصفحة.");
         return;
     }
 
     const name = nameInput.value.trim();
-    const nickname = nicknameInput.value.trim();
     const role = roleInput.value;
     const email = emailInput.value.trim().toLowerCase();
     const password = passwordInput.value;
     const confirmPassword = confirmInput.value;
 
-    if (!name || !nickname || !role || !email ||
-        !password || !confirmPassword) {
+    if (!name || !role || !email || !password || !confirmPassword) {
         message.textContent = "من فضلك أكمل جميع البيانات.";
         message.style.color = "#dc2626";
         return;
@@ -982,19 +948,19 @@ async function visitorSignUp() {
     message.textContent = "جارٍ إنشاء الحساب...";
     message.style.color = "#047857";
 
-   try {
-    const { data, error } = await supabaseClient.auth.signUp({
-        email: email,
-        password: password,
-        options: {
-            data: {
-                display_name: name,
-                nickname: nickname,
-                role: role
-            },
-            emailRedirectTo: window.location.origin + window.location.pathname
-        }
-    });
+    try {
+        const { data, error } = await supabaseClient.auth.signUp({
+            email: email,
+            password: password,
+            options: {
+                data: {
+                    display_name: name,
+                    role: role
+                },
+                emailRedirectTo: window.location.origin + window.location.pathname
+            }
+        });
+
         if (error) throw error;
 
         if (data && data.session) {
@@ -1007,37 +973,34 @@ async function visitorSignUp() {
             }
 
             const accountPanel = document.getElementById("visitor-account-panel");
-            const formPanel = document.getElementById("visitor-form-panel");
-            const welcomePanel = document.getElementById("visitor-welcome-panel");
-            const welcomeName = document.getElementById("visitor-welcome-name");
+const formPanel = document.getElementById("visitor-form-panel");
+const welcomePanel = document.getElementById("visitor-welcome-panel");
+const welcomeName = document.getElementById("visitor-welcome-name");
 
-            if (welcomeName) {
-                welcomeName.textContent = nickname || "ضيفنا العزيز";
-            }
+if (welcomeName) {
+    welcomeName.textContent = name || "ضيفنا العزيز";
+}
 
-            if (accountPanel) accountPanel.classList.add("hidden");
-            if (formPanel) formPanel.classList.add("hidden");
+if (accountPanel) accountPanel.classList.add("hidden");
+if (formPanel) formPanel.classList.add("hidden");
 
-            if (welcomePanel) {
-                welcomePanel.classList.remove("hidden");
-                welcomePanel.scrollIntoView({
-                    behavior: "smooth",
-                    block: "start"
-                });
-            }
+if (welcomePanel) {
+    welcomePanel.classList.remove("hidden");
+    welcomePanel.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
 
         } else {
-            message.textContent =
-                "تم إنشاء الحساب. افتح بريدك الإلكتروني واضغط رابط التأكيد، ثم ارجع وسجّل الدخول.";
+            message.textContent = "تم إنشاء الحساب. افتح بريدك الإلكتروني واضغط رابط التأكيد، ثم ارجع وسجّل الدخول.";
             message.style.color = "#047857";
         }
 
     } catch (error) {
         console.error("Visitor sign-up error:", error);
-        message.textContent =
-            "تعذر إنشاء الحساب: " + (error.message || "حدث خطأ غير معروف.");
+        message.textContent = "تعذر إنشاء الحساب: " + (error.message || "حدث خطأ غير معروف.");
         message.style.color = "#dc2626";
-
     } finally {
         if (button) {
             button.disabled = false;
@@ -1106,12 +1069,7 @@ setTimeout(async function() {
     const welcomePanel = document.getElementById("visitor-welcome-panel");
     const welcomeName = document.getElementById("visitor-welcome-name");
 
-   const userMetadata = data.session.user.user_metadata || {};
-
-const accountName =
-    userMetadata.nickname ||
-    userMetadata.display_name ||
-    "ضيفنا العزيز";
+    const accountName = data.session.user.user_metadata?.display_name;
 
     if (welcomeName) {
         welcomeName.textContent = accountName || "ضيفنا العزيز";
@@ -1817,15 +1775,29 @@ try {
     }
 
     var gender = document.getElementById("v-gender").value;
-                if (!phone) {
-                    throw new Error("من فضلك أدخل رقم الواتساب الشخصي.");
-                }
-                if (gender === "female" && !guardianPhone) {
-                    throw new Error("رقم ولي الأمر مطلوب لتسجيل الفتاة.");
-                }
+    var phone = document.getElementById("v-phone").value.trim();
+    var guardianPhone = document.getElementById("v-guardian-phone").value.trim();
 
-                var name = document.getElementById("v-name").value.trim();
-                var governorate = document.getElementById("v-city").value;
+    if (!phone) {
+        throw new Error("من فضلك أدخل رقم الواتساب الشخصي.");
+    }
+
+    if (gender === "female" && !guardianPhone) {
+        throw new Error("رقم ولي الأمر مطلوب لتسجيل الفتاة.");
+    }
+
+    var name = document.getElementById("v-name").value.trim();
+    var age = parseInt(document.getElementById("v-age").value, 10);
+
+    if (!Number.isFinite(age) || age < 18 || age > 75) {
+        throw new Error("من فضلك أدخل سنًا صحيحًا من 18 إلى 75 سنة.");
+    }
+
+    var codePrefix = gender === "male" ? "MW-1" : "MW-2";
+    var generatedCode = codePrefix + Date.now().toString().slice(-8)
+        + Math.floor(100 + Math.random() * 900);
+
+    var governorate = document.getElementById("v-city").value;
                 var educationWork = document.getElementById("v-work").value.trim();
                 var jobField = document.getElementById("v-job");
                 var job = jobField ? jobField.value.trim() : "";
@@ -2040,7 +2012,7 @@ var guestRecords = (result.data || []).map(function(item) {
     var specsText = item.specs || "";
     return {
         code: item.profile_code,
-  nickname: item.nickname || "",
+        displayName: item.display_name || "",
         gender: item.gender,
         age: item.age,
         city: item.city || item.governorate || "",
@@ -2241,7 +2213,9 @@ async function enableAdminNotifications() {
         notifyUser("تعذر تفعيل الإشعارات. تحقق من إعدادات المتصفح");
     }
 }
+window.enableAdminNotifications = enableAdminNotifications;
 
+// عرض إشعار الإدارة
 async function showAdminBrowserNotification(title, body) {
     if (!adminNotificationsEnabled || !isAdminLogged || Notification.permission !== "granted") return;
     try {
