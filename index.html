@@ -408,18 +408,37 @@ async function enableVisitorNotifications() {
 <div class="space-y-3 text-right">
 
     <div>
-        <label for="visitor-display-name" class="block text-sm font-bold text-emerald-950 mb-1">
-            الاسم بالكامل
-        </label>
-        <input
-            id="visitor-display-name"
-            type="text"
-            autocomplete="name"
-            placeholder="اكتب اسمك"
-            class="w-full p-3 rounded-xl border border-gray-300 bg-white">
-    </div>
+   
+<div>
+    <label for="visitor-display-name" class="block text-sm font-bold text-emerald-950 mb-1">
+        الاسم الحقيقي (للإدارة فقط)
+    </label>
+    <input
+        id="visitor-display-name"
+        type="text"
+        autocomplete="name"
+        placeholder="اكتب اسمك الحقيقي بالكامل"
+        class="w-full p-3 rounded-xl border border-gray-300 bg-white">
+    <p class="text-xs text-gray-500 mt-1">
+        🔒 اسمك الحقيقي لا يظهر للزوار
+    </p>
+</div>
 
-    <div>
+<div>
+    <label for="visitor-nickname" class="block text-sm font-bold text-emerald-950 mb-1">
+        الاسم المستعار (يظهر للزوار)
+    </label>
+    <input
+        id="visitor-nickname"
+        type="text"
+        placeholder="اختر اسمًا مستعارًا"
+        class="w-full p-3 rounded-xl border border-gray-300 bg-white">
+    <p class="text-xs text-emerald-700 mt-1">
+        💚 هذا الاسم هو الذي سيظهر على صفحتك
+    </p>
+</div>
+
+        <div>
         <label for="visitor-role" class="block text-sm font-bold text-emerald-950 mb-1">
             نوع الحساب
         </label>
