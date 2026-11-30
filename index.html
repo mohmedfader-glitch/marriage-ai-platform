@@ -1,9 +1,128 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="manifest" href="manifest.json">
+</head>
+<body>
+
+<script>
+async function enableVisitorNotifications() {
+    if (!("serviceWorker" in navigator) || !("PushManager" in window)) {
+        alert("متصفحك لا يدعم إشعارات الجهاز.");
+        return;
+    }
+
+    try {
+        if (typeof supabaseClient === "undefined") {
+            throw new Error("Supabase client is not initialized");
+        }
+
+        if (Notification.permission !== "granted") {
+            var permission = await Notification.requestPermission();
+
+            if (permission !== "granted") {
+                throw new Error("لم يتم السماح بإشعارات الجهاز.");
+            }
+        }
+
+        var publicKey =
+            "BAv8Y38qJd9EU1V9jJSYFh0sQtL02Y9ayTRyGNO0rm8BJdp2QWdv4EVntPQuHCIsl419r2AOPekLRKKAVVU2Eb4";
+
+        function urlBase64ToUint8Array(base64String) {
+            var padding = "=".repeat((4 - base64String.length % 4) % 4);
+            var base64 = (base64String + padding)
+                .replace(/-/g, "+")
+                .replace(/_/g, "/");
+
+            var rawData = window.atob(base64);
+            var output = new Uint8Array(rawData.length);
+
+            for (var i = 0; i < rawData.length; ++i) {
+                output[i] = rawData.charCodeAt(i);
+            }
+
+            return output;
+        }
+
+        var applicationServerKey =
+            urlBase64ToUint8Array(publicKey);
+
+        if (applicationServerKey.length !== 65) {
+            throw new Error("المفتاح العام غير صالح.");
+        }
+
+        var registration = await navigator.serviceWorker.register(
+            "./service-worker.js",
+            { updateViaCache: "none" }
+        );
+
+        await registration.update();
+        await navigator.serviceWorker.ready;
+
+        var oldSubscription =
+            await registration.pushManager.getSubscription();
+
+        if (oldSubscription) {
+            await oldSubscription.unsubscribe();
+        }
+
+        var subscription =
+            await registration.pushManager.subscribe({
+                userVisibleOnly: true,
+                applicationServerKey: applicationServerKey
+            });
+
+        var subscriptionData = subscription.toJSON();
+
+        if (
+            !subscriptionData.endpoint ||
+            !subscriptionData.keys ||
+            !subscriptionData.keys.p256dh ||
+            !subscriptionData.keys.auth
+        ) {
+            throw new Error("بيانات اشتراك الإشعارات غير مكتملة.");
+        }
+
+        var result = await supabaseClient
+            .from("visitor_push_subscriptions")
+            .upsert({
+                endpoint: subscriptionData.endpoint,
+                p256dh: subscriptionData.keys.p256dh,
+                auth: subscriptionData.keys.auth,
+                user_agent: navigator.userAgent
+            }, {
+                onConflict: "endpoint"
+            });
+
+        if (result.error) {
+            await subscription.unsubscribe();
+            throw result.error;
+        }
+
+        alert("تم تفعيل إشعارات الجهاز بنجاح.");
+
+    } catch (err) {
+        console.error("Visitor notification error:", err);
+        alert("تعذر تفعيل الإشعارات: " + (err.message || err));
+    }
+}
+
+window.enableVisitorNotifications = enableVisitorNotifications;
+</script>
+
+</body>
+</html>
+
+
+        alert("تعذر تفعيل الإشعارات: " + error.message);
+    }
+}
+
+</script>
+
   <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="theme-color" content="#c2185b">
     <title>منصة قسمتنا | التوافق والزواج الشرعي بإشراف الإدارة</title>
@@ -280,23 +399,6 @@
             </div>
         </section>
 
-
-<section id="member-private-chat" class="py-8 bg-emerald-50 border-y border-emerald-100">
-  <div class="max-w-5xl mx-auto px-4">
-    <div class="bg-white rounded-2xl border border-emerald-200 shadow-sm p-5">
-      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-        <div><h2 class="text-xl font-extrabold text-emerald-950">محادثاتي الخاصة</h2><p class="text-sm text-gray-600">تظهر المحادثات التي أنشأتها الإدارة لك فقط.</p></div>
-        <button type="button" onclick="loadMyPrivateChats()" class="rounded-xl bg-emerald-800 text-white px-4 py-2 font-bold">تحديث</button>
-      </div>
-      <div id="my-private-chat-list" class="text-sm text-gray-600">سجّل الدخول لعرض محادثاتك الخاصة.</div>
-      <div id="member-chat-box" class="hidden mt-4 border-t pt-4">
-        <div id="member-chat-messages" class="max-h-72 overflow-y-auto space-y-2 bg-gray-50 rounded-xl p-3"></div>
-        <div class="flex gap-2 mt-3"><input id="member-chat-input" maxlength="3000" class="flex-1 min-w-0 border rounded-xl p-3" placeholder="اكتب رسالتك..."/><button type="button" onclick="sendMemberChatMessage()" class="bg-emerald-800 text-white rounded-xl px-4 font-bold">إرسال</button></div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- قسم الحساب المجاني للزوار: يظهر محتوى الحساب عند الضغط على الزر -->
 <section id="visitor-account" class="py-8 bg-white border-b border-emerald-100">
     <div class="max-w-2xl mx-auto px-4 sm:px-6">
@@ -323,6 +425,19 @@
             autocomplete="name"
             placeholder="اكتب اسمك"
             class="w-full p-3 rounded-xl border border-gray-300 bg-white">
+    </div>
+
+    <div>
+        <label for="visitor-nickname" class="block text-sm font-bold text-emerald-950 mb-1">
+            الاسم المستعار (يظهر للزوار)
+        </label>
+        <input
+            id="visitor-nickname"
+            type="text"
+            autocomplete="nickname"
+            placeholder="اختر اسمًا مستعارًا"
+            class="w-full p-3 rounded-xl border border-gray-300 bg-white">
+        <p class="text-xs text-emerald-700 mt-1">هذا الاسم هو الذي سيظهر على صفحتك بدلًا من اسمك الحقيقي.</p>
     </div>
 
     <div>
@@ -648,7 +763,17 @@
                                        class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-emerald-900 outline-none text-sm text-right">
                             </div>
                         </div>
-<!-- مواصفات شريك الحياة -->
+
+                        <!-- رقم واتساب ولي الأمر (مطلوب للفتاة واختياري للشاب) -->
+                        <div id="guardian-phone-wrapper" class="bg-gold-100/60 p-4 rounded-2xl border border-gold-500/30">
+                            <label for="v-guardian-phone" class="block text-sm font-bold text-emerald-950 mb-1">
+                                رقم واتساب ولي الأمر <span id="guardian-badge" class="text-xs text-gray-600 font-normal">(اختياري للشاب - ومطلوب للفتاة لضمان التواصل الشرعي)</span>
+                            </label>
+                            <input type="tel" id="v-guardian-phone" dir="ltr" placeholder="01xxxxxxxxx (رقم الأب أو الأخ الأكبر)" 
+                                   class="w-full px-4 py-3 rounded-xl border border-gray-300 bg-white focus:border-emerald-900 outline-none text-sm text-right">
+                        </div>
+
+                        <!-- مواصفات شريك الحياة -->
                         <div>
                             <label for="v-specs" class="block text-sm font-bold text-gray-700 mb-1.5">نبذة عنك ومواصفات شريك الحياة المطلوب <span class="text-red-600">*</span></label>
                             <textarea id="v-specs" rows="3" required placeholder="اذكر ظروفك باختصار وأهم الصفات التي تتمناها في شريك حياتك..." 
@@ -794,24 +919,26 @@
 // إنشاء حساب مجاني للزائر
 async function visitorSignUp() {
     const nameInput = document.getElementById("visitor-display-name");
+    const nicknameInput = document.getElementById("visitor-nickname");
     const roleInput = document.getElementById("visitor-role");
     const emailInput = document.getElementById("visitor-email");
     const passwordInput = document.getElementById("visitor-password");
     const confirmInput = document.getElementById("visitor-password-confirm");
     const message = document.getElementById("visitor-account-message");
 
-    if (!nameInput || !roleInput || !emailInput || !passwordInput || !confirmInput || !message) {
+    if (!nameInput || !nicknameInput || !roleInput || !emailInput || !passwordInput || !confirmInput || !message) {
         alert("بعض حقول التسجيل غير موجودة في الصفحة.");
         return;
     }
 
     const name = nameInput.value.trim();
+    const nickname = nicknameInput.value.trim();
     const role = roleInput.value;
     const email = emailInput.value.trim().toLowerCase();
     const password = passwordInput.value;
     const confirmPassword = confirmInput.value;
 
-    if (!name || !role || !email || !password || !confirmPassword) {
+    if (!name || !nickname || !role || !email || !password || !confirmPassword) {
         message.textContent = "من فضلك أكمل جميع البيانات.";
         message.style.color = "#dc2626";
         return;
@@ -860,6 +987,7 @@ async function visitorSignUp() {
             options: {
                 data: {
                     display_name: name,
+                    nickname: nickname,
                     role: role
                 },
                 emailRedirectTo: window.location.origin + window.location.pathname
@@ -883,7 +1011,7 @@ const welcomePanel = document.getElementById("visitor-welcome-panel");
 const welcomeName = document.getElementById("visitor-welcome-name");
 
 if (welcomeName) {
-    welcomeName.textContent = name || "ضيفنا العزيز";
+    welcomeName.textContent = nickname || "ضيفنا العزيز";
 }
 
 if (accountPanel) accountPanel.classList.add("hidden");
@@ -974,7 +1102,7 @@ setTimeout(async function() {
     const welcomePanel = document.getElementById("visitor-welcome-panel");
     const welcomeName = document.getElementById("visitor-welcome-name");
 
-    const accountName = data.session.user.user_metadata?.display_name;
+    const accountName = data.session.user.user_metadata?.nickname;
 
     if (welcomeName) {
         welcomeName.textContent = accountName || "ضيفنا العزيز";
@@ -1222,19 +1350,6 @@ setTimeout(async function() {
 
                 </div>
                 <!-- نهاية إحصائيات منصة قسمتنا -->
-
-<div class="bg-white rounded-3xl shadow-lg border border-emerald-200 p-6">
- <h2 class="text-lg font-extrabold text-emerald-950 mb-2">إدارة المحادثات الخاصة</h2>
- <p class="text-sm text-gray-600 mb-4">لا تنشئ محادثة إلا بعد التأكد من موافقة الطرفين. أدخل معرّفي حسابيهما (UUID) كما يظهران في بيانات الطلب.</p>
- <div class="grid grid-cols-1 sm:grid-cols-2 gap-3"><input id="chat-user-one" dir="ltr" class="border rounded-xl p-3" placeholder="معرّف حساب الطرف الأول (UUID)"/><input id="chat-user-two" dir="ltr" class="border rounded-xl p-3" placeholder="معرّف حساب الطرف الثاني (UUID)"/></div>
- <label class="flex items-start gap-2 mt-3 text-sm"><input id="chat-consent-confirm" type="checkbox" class="mt-1"/><span>أؤكد أن الطرفين وافقا صراحةً على فتح المحادثة الخاصة.</span></label>
- <button type="button" onclick="adminCreatePrivateChat()" class="mt-3 bg-emerald-800 text-white rounded-xl px-5 py-3 font-bold">إنشاء محادثة خاصة</button>
- <div id="admin-private-chat-message" class="text-sm font-bold mt-3" role="status"></div>
- <div class="flex items-center justify-between mt-6 mb-3"><h3 class="font-bold text-emerald-950">المحادثات الحالية</h3><button type="button" onclick="loadAdminPrivateChats()" class="text-emerald-800 underline font-bold">تحديث القائمة</button></div>
- <div id="admin-private-chat-list" class="space-y-2 text-sm text-gray-600">اضغط تحديث القائمة لعرض المحادثات.</div>
- <div id="admin-chat-box" class="hidden mt-4 border-t pt-4"><div id="admin-chat-messages" class="max-h-72 overflow-y-auto space-y-2 bg-gray-50 rounded-xl p-3"></div><div class="flex gap-2 mt-3"><input id="admin-chat-input" maxlength="3000" class="flex-1 min-w-0 border rounded-xl p-3" placeholder="اكتب رسالة بصفتك الإدارة..."/><button type="button" onclick="sendAdminChatMessage()" class="bg-emerald-800 text-white rounded-xl px-4 font-bold">إرسال</button></div></div>
-</div>
-
      <!-- طلبات التسجيل الجديدة المحفوظة في Supabase -->
                 <div class="bg-white rounded-3xl shadow-lg border border-cream-200 overflow-hidden">
                     <div class="bg-emerald-950 px-6 py-4 text-white flex flex-wrap items-center justify-between gap-3">
@@ -1323,6 +1438,10 @@ setTimeout(async function() {
                     <div>
                         <label class="block font-bold text-gray-700 mb-1">الواتساب الشخصي *</label>
                         <input type="tel" id="a-phone" dir="ltr" required placeholder="010xxxxxxxx" class="w-full px-3 py-2.5 rounded-xl border border-gray-300 outline-none text-right">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-gray-700 mb-1">واتساب ولي الأمر (للفتاة)</label>
+                        <input type="tel" id="a-guardian" dir="ltr" placeholder="010xxxxxxxx" class="w-full px-3 py-2.5 rounded-xl border border-gray-300 outline-none text-right">
                     </div>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -1524,10 +1643,22 @@ setTimeout(async function() {
             });
             if (options.indexOf(previous) !== -1) select.value = previous;
         }
-        // تحديث خيارات الحالة الاجتماعية حسب النوع.
+
+        // تحديث حقل ولي الأمر والحالة الاجتماعية حسب النوع.
         function toggleGuardianField() {
             var gender = document.getElementById("v-gender").value;
+            var guardianInput = document.getElementById("v-guardian-phone");
+            var badge = document.getElementById("guardian-badge");
             setMaritalStatusOptions("v-status", gender);
+            if (gender === "female") {
+                guardianInput.required = true;
+                badge.textContent = "(مطلوب للفتاة لضمان التواصل الشرعي الرسمي) *";
+                badge.className = "text-xs text-red-700 font-bold";
+            } else {
+                guardianInput.required = false;
+                badge.textContent = "(اختياري للشاب)";
+                badge.className = "text-xs text-gray-600 font-normal";
+            }
         }
 
         // مزامنة خيارات الحالة الاجتماعية في نموذج الإضافة اليدوية للإدارة.
@@ -1579,12 +1710,6 @@ function toggleVisitorNotifications() {
 }
 
 
-
-// زر بدء رحلة التوافق بعد إنشاء الحساب أو تسجيل الدخول
-// يفتح استمارة طلب التوافق مباشرة بعد التأكد من وجود جلسة دخول.
-async function startCompatibilityJourney() {
-    await showVisitorForm();
-}
 
 // فتح استمارة الزواج للمستخدم المسجل دخوله فقط
 async function showVisitorForm() {
@@ -1683,9 +1808,11 @@ try {
     }
 
     var gender = document.getElementById("v-gender").value;
-                var phone = document.getElementById("v-phone").value.trim();
                 if (!phone) {
                     throw new Error("من فضلك أدخل رقم الواتساب الشخصي.");
+                }
+                if (gender === "female" && !guardianPhone) {
+                    throw new Error("رقم ولي الأمر مطلوب لتسجيل الفتاة.");
                 }
 
                 var name = document.getElementById("v-name").value.trim();
@@ -1726,6 +1853,7 @@ try {
 // ربط الطلب بحساب صاحبه بشكل إلزامي
 user_id: currentUser.id,
     display_name: name,
+    nickname: currentUser.user_metadata?.nickname || null,
                 gender: gender,
     age: age,
     governorate: governorate,
@@ -1733,7 +1861,7 @@ user_id: currentUser.id,
     marital_status: maritalStatus,
     religion: religion,
     phone: phone,
-    guardian_phone: "",
+    guardian_phone: guardianPhone || null,
     specs: fullSpecs,
 
     // البيانات الإضافية في أعمدتها الصحيحة
@@ -1759,6 +1887,7 @@ if (error) throw error;
                     maritalStatus: maritalStatus,
                     religion: religion,
                     phone: phone,
+                    guardianPhone: guardianPhone,
                     specs: fullSpecs,
                     status: "pending"
                 };
@@ -1903,7 +2032,7 @@ var guestRecords = (result.data || []).map(function(item) {
     var specsText = item.specs || "";
     return {
         code: item.profile_code,
-       nickname: item.nickname || "",
+        displayName: item.display_name || "",
         gender: item.gender,
         age: item.age,
         city: item.city || item.governorate || "",
@@ -2321,6 +2450,7 @@ grid.innerHTML = "";
                 ["عدد الأولاد", req.children_count],
                 ["الالتزام", req.religion],
                 ["رقم الهاتف", req.phone],
+                ["رقم ولي الأمر", req.guardian_phone],
                 ["المواصفات والتفاصيل", req.specs]
             ];
 
@@ -2560,6 +2690,7 @@ grid.innerHTML = "";
             document.getElementById("cmp-g-city").textContent = groom.city;
             document.getElementById("cmp-g-work").textContent = groom.work;
             document.getElementById("cmp-g-religion").textContent = groom.religion;
+            document.getElementById("cmp-g-guardian").textContent = groom.guardianPhone || "لا يوجد";
             document.getElementById("cmp-g-specs").textContent = groom.specs;
 
             // تعبئة بطاقة العروس
@@ -2570,10 +2701,11 @@ grid.innerHTML = "";
             document.getElementById("cmp-b-city").textContent = bride.city;
             document.getElementById("cmp-b-work").textContent = bride.work;
             document.getElementById("cmp-b-religion").textContent = bride.religion;
+            document.getElementById("cmp-b-guardian").textContent = bride.guardianPhone || bride.phone;
             document.getElementById("cmp-b-specs").textContent = bride.specs;
 
             // تحديد رقم التواصل المعتمد للعروس (رقم ولي الأمر إن وجد، وإلا رقمها)
-            var brideContactNumber = bride.phone;
+            var brideContactNumber = bride.guardianPhone ? bride.guardianPhone : bride.phone;
 
             // زر 1: إرسال بيانات العروس (وولي الأمر) إلى واتساب العريس
             var msgToGroom = "السلام عليكم ورحمة الله وبركاته أستاذ *" + groom.name + "*،\n" +
@@ -2779,6 +2911,7 @@ if (requestsCounter) {
             addField(details, "المؤهل والعمل", rec.work);
             addField(details, "الالتزام", rec.religion);
             addField(details, "واتساب العضو", rec.phone);
+            addField(details, "واتساب ولي الأمر", rec.guardian_phone);
 addField(details, "الطول", rec.height ? rec.height + " سم" : "");
 addField(details, "الوزن", rec.weight ? rec.weight + " كجم" : "");
 addField(details, "لون البشرة", rec.skin_tone);
@@ -2981,7 +3114,7 @@ document.getElementById("form-admin-add").addEventListener("submit", async funct
             p_marital_status: document.getElementById("a-status").value.trim(),
             p_religion: document.getElementById("a-religion").value.trim(),
             p_phone: document.getElementById("a-phone").value.trim(),
-            p_guardian_phone: "",
+            p_guardian_phone: document.getElementById("a-guardian").value.trim(),
             p_specs: document.getElementById("a-specs").value.trim(),
             p_height: document.getElementById("a-height").value,
             p_weight: document.getElementById("a-weight").value,
@@ -3119,114 +3252,6 @@ if ("serviceWorker" in navigator) {
 }
 </script>
 
-
-<script>
-let activeMemberChatRoom = null;
-let activeAdminChatRoom = null;
-async function getSignedInUser() {
-  const { data, error } = await supabaseClient.auth.getUser();
-  if (error) throw error;
-  if (!data.user) throw new Error("سجّل الدخول أولاً.");
-  return data.user;
-}
-function renderChatMessages(targetId, rows, currentUserId) {
-  const box = document.getElementById(targetId); box.innerHTML = "";
-  (rows || []).forEach(row => {
-    const item = document.createElement("div");
-    item.className = "max-w-[85%] rounded-xl p-3 text-sm " + (row.sender_id === currentUserId ? "mr-auto bg-emerald-100" : "ml-auto bg-white border");
-    const body = document.createElement("div"); body.textContent = row.message_text || "";
-    const time = document.createElement("div"); time.className = "text-[10px] text-gray-500 mt-1"; time.textContent = row.created_at ? new Date(row.created_at).toLocaleString("ar-EG") : "";
-    item.append(body,time); box.appendChild(item);
-  });
-  box.scrollTop = box.scrollHeight;
-}
-async function loadRoomMessages(roomId, targetId) {
-  const user = await getSignedInUser();
-  const { data, error } = await supabaseClient.rpc("get_private_chat_messages", {p_room_id: roomId});
-  if (error) throw error;
-  renderChatMessages(targetId, data, user.id);
-}
-async function loadMyPrivateChats() {
-  const list = document.getElementById("my-private-chat-list");
-  list.textContent = "جارٍ تحميل محادثاتك...";
-  try {
-    const user = await getSignedInUser();
-    const { data, error } = await supabaseClient.from("chat_members").select("room_id, chat_rooms!inner(id,is_active,created_at)").eq("user_id", user.id).order("joined_at", {ascending:false});
-    if (error) throw error;
-    const rooms = (data || []).filter(x => x.chat_rooms && x.chat_rooms.is_active);
-    list.innerHTML = "";
-    if (!rooms.length) { list.textContent = "لا توجد محادثات خاصة مفتوحة لحسابك حالياً."; return; }
-    rooms.forEach(x => {
-      const b = document.createElement("button"); b.type="button"; b.className="block w-full text-right border rounded-xl p-3 mb-2 hover:bg-emerald-50";
-      b.textContent = "محادثة خاصة — " + new Date(x.chat_rooms.created_at).toLocaleDateString("ar-EG");
-      b.onclick = async () => { activeMemberChatRoom=x.room_id; document.getElementById("member-chat-box").classList.remove("hidden"); try { await loadRoomMessages(x.room_id,"member-chat-messages"); } catch(e) { alert(e.message); } };
-      list.appendChild(b);
-    });
-  } catch(e) { list.textContent = e.message || "تعذر تحميل المحادثات."; }
-}
-async function sendMemberChatMessage() {
-  const input=document.getElementById("member-chat-input"), message=input.value.trim();
-  if (!activeMemberChatRoom || !message) return;
-  const {error}=await supabaseClient.rpc("send_private_chat_message",{p_room_id:activeMemberChatRoom,p_message_text:message});
-  if(error){alert(error.message);return;} input.value=""; await loadRoomMessages(activeMemberChatRoom,"member-chat-messages");
-}
-async function adminCreatePrivateChat() {
-  const out=document.getElementById("admin-private-chat-message");
-  try {
-    if (!isAdminLogged) throw new Error("دخول الإدارة مطلوب.");
-    const a=document.getElementById("chat-user-one").value.trim(), b=document.getElementById("chat-user-two").value.trim();
-    if (!a || !b || a===b) throw new Error("أدخل معرّفي حسابين مختلفين.");
-    if (!document.getElementById("chat-consent-confirm").checked) throw new Error("أكد موافقة الطرفين أولاً.");
-    const {data,error}=await supabaseClient.rpc("admin_create_private_chat",{p_user_one:a,p_user_two:b});
-    if(error) throw error;
-    out.textContent="تم إنشاء المحادثة. معرّفها: "+data; out.className="text-sm font-bold mt-3 text-green-700";
-    document.getElementById("chat-consent-confirm").checked=false; await loadAdminPrivateChats();
-  } catch(e) { out.textContent=e.message || "تعذر إنشاء المحادثة."; out.className="text-sm font-bold mt-3 text-red-700"; }
-}
-async function loadAdminPrivateChats() {
-  const list=document.getElementById("admin-private-chat-list"); list.textContent="جارٍ تحميل المحادثات...";
-  try {
-    if (!isAdminLogged) throw new Error("دخول الإدارة مطلوب.");
-    const {data,error}=await supabaseClient.rpc("admin_get_private_chats"); if(error) throw error;
-    list.innerHTML="";
-    if(!data || !data.length){list.textContent="لا توجد محادثات حالياً.";return;}
-    data.forEach(room=>{
-      const row=document.createElement("div"); row.className="border rounded-xl p-3 flex flex-wrap items-center justify-between gap-2";
-      const info=document.createElement("span"); info.textContent="محادثة "+room.room_id+" — "+(room.is_active?"مفتوحة":"مغلقة"); row.appendChild(info);
-      const actions=document.createElement("div"); actions.className="flex gap-2";
-      const open=document.createElement("button"); open.type="button"; open.className="text-emerald-800 underline font-bold"; open.textContent="فتح"; open.onclick=async()=>{activeAdminChatRoom=room.room_id;document.getElementById("admin-chat-box").classList.remove("hidden");try{await loadRoomMessages(room.room_id,"admin-chat-messages");}catch(e){alert(e.message);}}; actions.appendChild(open);
-      if(room.is_active){const close=document.createElement("button");close.type="button";close.className="text-red-700 underline font-bold";close.textContent="إغلاق";close.onclick=async()=>{if(!confirm("هل تريد إغلاق هذه المحادثة؟"))return;const {error}=await supabaseClient.rpc("admin_close_private_chat",{p_room_id:room.room_id});if(error){alert(error.message);return;}await loadAdminPrivateChats();};actions.appendChild(close);}
-      row.appendChild(actions);list.appendChild(row);
-    });
-  } catch(e) { list.textContent=e.message || "تعذر تحميل المحادثات."; }
-}
-async function sendAdminChatMessage(){const input=document.getElementById("admin-chat-input"),message=input.value.trim();if(!activeAdminChatRoom||!message)return;const {error}=await supabaseClient.rpc("send_private_chat_message",{p_room_id:activeAdminChatRoom,p_message_text:message});if(error){alert(error.message);return;}input.value="";await loadRoomMessages(activeAdminChatRoom,"admin-chat-messages");}
-window.loadMyPrivateChats=loadMyPrivateChats; window.loadAdminPrivateChats=loadAdminPrivateChats; window.adminCreatePrivateChat=adminCreatePrivateChat;
-</script>
-
-<script>
-async function enableVisitorNotifications() {
-  try {
-    if (!("serviceWorker" in navigator) || !("PushManager" in window)) throw new Error("متصفحك لا يدعم إشعارات الجهاز.");
-    const { data: sessionData } = await supabaseClient.auth.getSession();
-    if (!sessionData.session) throw new Error("سجّل الدخول أولاً لتفعيل الإشعارات.");
-    if (Notification.permission !== "granted" && await Notification.requestPermission() !== "granted") throw new Error("لم يتم السماح بالإشعارات.");
-    const publicKey = "BAv8Y38qJd9EU1V9jJSYFh0sQtL02Y9ayTRyGNO0rm8BJdp2QWdv4EVntPQuHCIsl419r2AOPekLRKKAVVU2Eb4";
-    const padding = "=".repeat((4 - publicKey.length % 4) % 4);
-    const raw = atob((publicKey + padding).replace(/-/g, "+").replace(/_/g, "/"));
-    const key = Uint8Array.from(raw, c => c.charCodeAt(0));
-    const registration = await navigator.serviceWorker.register("./service-worker.js", {updateViaCache:"none"});
-    await navigator.serviceWorker.ready;
-    let subscription = await registration.pushManager.getSubscription();
-    if (!subscription) subscription = await registration.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:key});
-    const sub = subscription.toJSON();
-    const {error} = await supabaseClient.from("visitor_push_subscriptions").upsert({endpoint:sub.endpoint,p256dh:sub.keys.p256dh,auth:sub.keys.auth,user_agent:navigator.userAgent},{onConflict:"endpoint"});
-    if (error) throw error;
-    alert("تم تفعيل إشعارات الجهاز بنجاح.");
-  } catch (error) { console.error(error); alert("تعذر تفعيل الإشعارات: " + (error.message || error)); }
-}
-window.enableVisitorNotifications = enableVisitorNotifications;
-</script>
 
 </body>
 </html>
