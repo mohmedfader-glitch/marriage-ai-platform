@@ -1811,7 +1811,7 @@ user_id: currentUser.id,
     marital_status: maritalStatus,
     religion: religion,
     phone: phone,
-    guardian_phone: guardianPhone || null,
+
       
     specs: fullSpecs,
 
@@ -2641,7 +2641,7 @@ grid.innerHTML = "";
             document.getElementById("cmp-g-city").textContent = groom.city;
             document.getElementById("cmp-g-work").textContent = groom.work;
             document.getElementById("cmp-g-religion").textContent = groom.religion;
-            document.getElementById("cmp-g-guardian").textContent = groom.guardianPhone || "لا يوجد";
+          || "لا يوجد";
             document.getElementById("cmp-g-specs").textContent = groom.specs;
 
             // تعبئة بطاقة العروس
@@ -2652,11 +2652,11 @@ grid.innerHTML = "";
             document.getElementById("cmp-b-city").textContent = bride.city;
             document.getElementById("cmp-b-work").textContent = bride.work;
             document.getElementById("cmp-b-religion").textContent = bride.religion;
-            document.getElementById("cmp-b-guardian").textContent = bride.guardianPhone || bride.phone;
+          
             document.getElementById("cmp-b-specs").textContent = bride.specs;
 
             // تحديد رقم التواصل المعتمد للعروس (رقم ولي الأمر إن وجد، وإلا رقمها)
-            var brideContactNumber = bride.guardianPhone ? bride.guardianPhone : bride.phone;
+           
 
             // زر 1: إرسال بيانات العروس (وولي الأمر) إلى واتساب العريس
             var msgToGroom = "السلام عليكم ورحمة الله وبركاته أستاذ *" + groom.name + "*،\n" +
