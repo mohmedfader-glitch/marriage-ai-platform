@@ -1,12 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="manifest" href="manifest.json">
-</head>
-<body>
 
 <script>
 async function enableVisitorNotifications() {
@@ -113,15 +110,7 @@ async function enableVisitorNotifications() {
 window.enableVisitorNotifications = enableVisitorNotifications;
 </script>
 
-</body>
-</html>
 
-
-        alert("تعذر تفعيل الإشعارات: " + error.message);
-    }
-}
-
-</script>
 
   <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="theme-color" content="#c2185b">
@@ -2258,10 +2247,19 @@ async function showAdminBrowserNotification(title, body) {
 }
 
 // إرسال إشعار إلى الزوار المشتركين
+// استخدام fetch مباشرة لإرسال ترويسات واضحة للدالة وتسهيل قراءة ردّ الخطأ.
 async function sendVisitorNotification() {
     var resultBox = document.getElementById("visitor-push-result");
-    var title = document.getElementById("visitor-push-title").value.trim();
-    var message = document.getElementById("visitor-push-message").value.trim();
+    var titleInput = document.getElementById("visitor-push-title");
+    var messageInput = document.getElementById("visitor-push-message");
+
+    if (!resultBox || !titleInput || !messageInput) {
+        console.error("Notification form elements are missing");
+        return;
+    }
+
+    var title = titleInput.value.trim();
+    var message = messageInput.value.trim();
 
     if (!isAdminLogged) {
         resultBox.textContent = "يجب تسجيل دخول الإدارة أولاً.";
@@ -2273,45 +2271,90 @@ async function sendVisitorNotification() {
         return;
     }
 
+    if (!supabaseClient || !SUPABASE_URL || !SUPABASE_ANON_KEY) {
+        resultBox.textContent = "إعدادات الاتصال بخدمة الإشعارات غير متاحة.";
+        return;
+    }
+
+    var sendButton = document.querySelector('button[onclick="sendVisitorNotification()"]');
+    var oldButtonText = sendButton ? sendButton.textContent : "";
+
     try {
+        if (sendButton) {
+            sendButton.disabled = true;
+            sendButton.textContent = "جارٍ الإرسال...";
+        }
         resultBox.textContent = "جارٍ إرسال الإشعار...";
 
         var sessionResult = await supabaseClient.auth.getSession();
+        if (sessionResult.error) throw sessionResult.error;
 
-        if (sessionResult.error || !sessionResult.data.session) {
+        var session = sessionResult.data && sessionResult.data.session;
+        if (!session || !session.access_token) {
             throw new Error("انتهت جلسة الإدارة. سجّل الدخول مرة أخرى.");
         }
 
-        var response = await supabaseClient.functions.invoke(
-            "send-visitor-notifications",
-            {
-                body: {
+        var functionUrl = SUPABASE_URL.replace(/\/$/, "") +
+            "/functions/v1/send-visitor-notifications";
+
+        var httpResponse;
+        try {
+            httpResponse = await fetch(functionUrl, {
+                method: "POST",
+                headers: {
+                    "Authorization": "Bearer " + session.access_token,
+                    "apikey": SUPABASE_ANON_KEY,
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
                     title: title,
                     body: message,
                     url: "/marriage-ai-platform/"
-                },
-                headers: {
-                    Authorization: "Bearer " +
-                        sessionResult.data.session.access_token
-                }
-            }
-        );
-
-        if (response.error) throw response.error;
-        if (response.data && response.data.error) {
-            throw new Error(response.data.error);
+                })
+            });
+        } catch (networkError) {
+            console.error("Notification network/CORS error:", networkError);
+            throw new Error(
+                "تعذر الاتصال بدالة الإشعارات. راجع إعدادات CORS ثم أعد المحاولة."
+            );
         }
 
-        var data = response.data || {};
+        var responseData = {};
+        var responseText = await httpResponse.text();
+        if (responseText) {
+            try {
+                responseData = JSON.parse(responseText);
+            } catch (parseError) {
+                console.error("Invalid notification response:", responseText);
+                throw new Error("ردّ خادم الإشعارات غير مفهوم (HTTP " + httpResponse.status + ").");
+            }
+        }
+
+        if (!httpResponse.ok || responseData.error) {
+            var serverMessage = responseData.error ||
+                ("فشل طلب الإشعار (HTTP " + httpResponse.status + ").");
+            if (responseData.code) serverMessage += " [" + responseData.code + "]";
+            throw new Error(serverMessage);
+        }
 
         resultBox.textContent =
-            "تم الإرسال: " + data.sent +
-            " | فشل: " + data.failed +
-            " | إجمالي الأجهزة: " + data.total;
+            "تم الإرسال: " + (responseData.sent || 0) +
+            " | فشل: " + (responseData.failed || 0) +
+            " | إجمالي الأجهزة: " + (responseData.total || 0);
+
+        if (responseData.message && Number(responseData.total || 0) === 0) {
+            resultBox.textContent = responseData.message;
+        }
 
     } catch (error) {
         console.error("Send visitor notification error:", error);
-        resultBox.textContent = "تعذر الإرسال: " + error.message;
+        resultBox.textContent = "تعذر الإرسال: " +
+            (error && error.message ? error.message : "حدث خطأ غير معروف.");
+    } finally {
+        if (sendButton) {
+            sendButton.disabled = false;
+            sendButton.textContent = oldButtonText || "إرسال الإشعار الآن 🔔";
+        }
     }
 }
 window.sendVisitorNotification = sendVisitorNotification;
