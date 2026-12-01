@@ -1,12 +1,12 @@
 
-const CACHE_NAME = "qesmetna-v2";
+const CACHE_NAME = "qesmetna-v3";
+const SITE_URL = "https://mohmedfader-glitch.github.io";
+const APP_PATH = "/marriage-ai-platform/";
 
-// تثبيت خدمة المنصة
 self.addEventListener("install", function(event) {
     self.skipWaiting();
 });
 
-// تفعيل الخدمة وتنظيف التخزين القديم
 self.addEventListener("activate", function(event) {
     event.waitUntil(
         (async function() {
@@ -27,26 +27,35 @@ self.addEventListener("activate", function(event) {
     );
 });
 
-// التعامل مع طلبات الموقع
 self.addEventListener("fetch", function(event) {
-    if (event.request.method !== "GET") return;
+    if (event.request.method !== "GET") {
+        return;
+    }
 
     const url = new URL(event.request.url);
 
-    if (url.origin !== self.location.origin) return;
+    if (url.origin !== self.location.origin) {
+        return;
+    }
 
     event.respondWith(
         fetch(event.request, {
             cache: "no-store"
-        }).catch(function() {
-            return caches.match(event.request);
+        }).catch(async function() {
+            const cached = await caches.match(event.request);
+
+            if (cached) {
+                return cached;
+            }
+
+            throw new Error("Network unavailable");
         })
     );
 });
 
-// استقبال إشعارات الجهاز
+// استقبال إشعارات الزوار وعرضها
 self.addEventListener("push", function(event) {
-    var data = {};
+    let data = {};
 
     if (event.data) {
         try {
@@ -58,14 +67,16 @@ self.addEventListener("push", function(event) {
         }
     }
 
-    var title = data.title || "قسمتنا 🌹";
+    const title = data.title || "قسمتنا 🌹";
 
-    var options = {
+    const options = {
         body: data.body || "لديك إشعار جديد من منصة قسمتنا",
-        icon: "./icon-192.png",
-        badge: "./icon-192.png",
+        icon: SITE_URL + APP_PATH + "icon-192.png",
+        badge: SITE_URL + APP_PATH + "icon-192.png",
+        tag: "qesmetna-notification",
+        renotify: true,
         data: {
-            url: data.url || "./"
+            url: data.url || (SITE_URL + APP_PATH)
         }
     };
 
@@ -78,18 +89,21 @@ self.addEventListener("push", function(event) {
 self.addEventListener("notificationclick", function(event) {
     event.notification.close();
 
-    var targetUrl = new URL(
-        event.notification.data.url || "./",
-        self.location.origin
+    const targetUrl = new URL(
+        event.notification.data.url || APP_PATH,
+        SITE_URL
     ).href;
 
     event.waitUntil(
         self.clients.matchAll({
             type: "window",
             includeUncontrolled: true
-        }).then(function(clientList) {
-            for (var client of clientList) {
-                if (client.url === targetUrl && "focus" in client) {
+        }).then(async function(clientList) {
+            for (const client of clientList) {
+                if (
+                    client.url === targetUrl &&
+                    "focus" in client
+                ) {
                     return client.focus();
                 }
             }
