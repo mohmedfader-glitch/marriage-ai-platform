@@ -98,8 +98,13 @@ async function enableVisitorNotifications() {
             await subscription.unsubscribe();
             throw result.error;
         }
+var enableButton = document.getElementById("visitor-enable-notifications");
+var successMessage = document.getElementById("visitor-notification-success");
+var helpText = document.querySelector("#visitor-notification-area p");
 
-        alert("تم تفعيل إشعارات الجهاز بنجاح.");
+if (enableButton) enableButton.classList.add("hidden");
+if (successMessage) successMessage.classList.remove("hidden");
+if (helpText) helpText.classList.add("hidden");
 
     } catch (err) {
         console.error("Visitor notification error:", err);
@@ -289,15 +294,24 @@ window.enableVisitorNotifications = enableVisitorNotifications;
         </p>
     </div>
 
+<div id="visitor-notification-area">
+
     <button
+        id="visitor-enable-notifications"
         type="button"
         onclick="enableVisitorNotifications()"
         class="w-full bg-emerald-900 hover:bg-emerald-950 text-white font-bold py-3 px-3 rounded-xl shadow transition">
         🔔 تفعيل إشعارات الجهاز
     </button>
 
-    <p class="text-[11px] text-gray-500 text-center">
+    <p class="text-[11px] text-gray-500 text-center mt-2">
         فعّل الإشعارات لتصلك أخبار منصة قسمتنا على جهازك.
+    </p>
+
+    <p id="visitor-notification-success"
+       class="hidden text-center text-emerald-700 font-bold py-3">
+        ✅ تم تفعيل الإشعارات بنجاح
+
     </p>
 
 </div>
