@@ -2010,6 +2010,31 @@ function renderMatchedCandidatesForVisitor(userEntry, candidates) {
             });
         }
 
+function setPublicFilter(filter) {
+    if (filter !== "all" && filter !== "male" && filter !== "female") return;
+
+    currentPublicFilter = filter;
+
+    var filters = [
+        { id: "flt-all", value: "all" },
+        { id: "flt-male", value: "male" },
+        { id: "flt-female", value: "female" }
+    ];
+
+    filters.forEach(function(item) {
+        var button = document.getElementById(item.id);
+        if (!button) return;
+
+        if (item.value === currentPublicFilter) {
+            button.className = "px-4 py-1.5 rounded-lg text-xs font-bold bg-emerald-900 text-white";
+        } else {
+            button.className = "px-4 py-1.5 rounded-lg text-xs font-bold text-gray-700";
+        }
+    });
+
+    renderPublicApprovedList();
+}
+
 async function renderPublicApprovedList() {
     var container = document.getElementById("public-approved-grid");
     if (!container) return;
