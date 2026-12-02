@@ -2016,6 +2016,30 @@ function renderMatchedCandidatesForVisitor(userEntry, candidates) {
             });
         }
 
+        // تصفية الحالات المعتمدة المعروضة للزوار (الكل / عرسان / عرائس)
+        function setPublicFilter(filterType) {
+            currentPublicFilter = filterType || "all";
+            var buttons = {
+                all: document.getElementById("flt-all"),
+                male: document.getElementById("flt-male"),
+                female: document.getElementById("flt-female")
+            };
+
+            Object.keys(buttons).forEach(function(key) {
+                var btn = buttons[key];
+                if (!btn) return;
+                if (key === currentPublicFilter) {
+                    btn.classList.add("bg-emerald-900", "text-white");
+                    btn.classList.remove("text-gray-700");
+                } else {
+                    btn.classList.remove("bg-emerald-900", "text-white");
+                    btn.classList.add("text-gray-700");
+                }
+            });
+
+            renderPublicApprovedList();
+        }
+
 async function renderPublicApprovedList() {
     var container = document.getElementById("public-approved-grid");
     if (!container) return;
