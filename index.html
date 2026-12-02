@@ -196,8 +196,105 @@ window.enableVisitorNotifications = enableVisitorNotifications;
             <div class="flex items-center gap-2">
                 <span class="text-cream-200">إدارة المنصة:</span>
                 <a href="https://wa.me/201095383936" target="_blank" rel="noopener noreferrer" dir="ltr" class="font-bold text-gold-400 hover:underline">01095383936</a>
+          
             </div>
+<!-- زر إدارة المنصة: مخفي افتراضياً ولا يظهر إلا لحسابك الإداري -->
+<button
+  id="adminPanelBtn"
+  type="button"
+  hidden
+  style="display: none;"
+  onclick="guardedOpenAdminPanel()"
+>
+  إدارة المنصة
+</button>
 
+<script>
+(function () {
+  const ADMIN_USER_ID = 'bada3c07-87c1-40f0-8be8-b9beb6aeeae4';
+  const ADMIN_EMAIL = 'mohmed.fader@yahoo.com';
+
+  function getAuthClient() {
+    return window.supabaseClient || window.supabase || null;
+  }
+
+  function setAdminButtonVisibility(isAdmin) {
+    const btn = document.getElementById('adminPanelBtn');
+    if (!btn) return;
+    btn.hidden = !isAdmin;
+    btn.style.display = isAdmin ? '' : 'none';
+  }
+
+  async function isCurrentUserAdmin() {
+    try {
+      const client = getAuthClient();
+      if (!client || !client.auth) return false;
+      const { data, error } = await client.auth.getUser();
+      if (error || !data || !data.user) return false;
+
+      const sameId = data.user.id === ADMIN_USER_ID;
+      const sameEmail =
+        (data.user.email || '').trim().toLowerCase() === ADMIN_EMAIL.trim().toLowerCase();
+
+      return sameId && sameEmail;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  async function syncAdminUI() {
+    const allowed = await isCurrentUserAdmin();
+    setAdminButtonVisibility(allowed);
+  }
+
+  // حماية فتح لوحة الإدارة من الاستدعاء المباشر عبر Console
+  window.guardedOpenAdminPanel = async function () {
+    const allowed = await isCurrentUserAdmin();
+    if (!allowed) {
+      console.warn('غير مصرح بالوصول إلى لوحة الإدارة.');
+      return;
+    }
+    if (typeof window.openAdminPanel === 'function') {
+      window.openAdminPanel();
+    }
+  };
+
+  // تسجيل دخول المشرف (استدعاؤها من Console عند الحاجة: loginAsAdmin('mohmed.fader@yahoo.com', 'كلمة_المرور'))
+  window.loginAsAdmin = async function (email, password) {
+    const client = getAuthClient();
+    if (!client || !client.auth) {
+      alert('عميل المصادقة غير جاهز.');
+      return;
+    }
+    const { error } = await client.auth.signInWithPassword({ email, password });
+    if (error) {
+      alert('فشل تسجيل الدخول: ' + error.message);
+      return;
+    }
+    await syncAdminUI();
+  };
+
+  // تسجيل خروج المشرف وإخفاء الزر فوراً
+  window.logoutAdmin = async function () {
+    const client = getAuthClient();
+    if (!client || !client.auth) return;
+    await client.auth.signOut();
+    await syncAdminUI();
+  };
+
+  document.addEventListener('DOMContentLoaded', () => {
+    setAdminButtonVisibility(false);
+    syncAdminUI();
+
+    const client = getAuthClient();
+    if (client && client.auth && typeof client.auth.onAuthStateChange === 'function') {
+      client.auth.onAuthStateChange(() => {
+        syncAdminUI();
+      });
+    }
+  });
+})();
+</script>
             <!-- أزرار التبديل الفوري بين الواجهتين -->
             <div class="flex items-center gap-1.5 bg-emerald-900 p-1 rounded-xl border border-gold-500/30">
                 <button type="button" id="btn-mode-visitor" onclick="switchMode('visitor')" 
