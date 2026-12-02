@@ -2086,7 +2086,38 @@ body {
                 alert("تم إرسال رابط تغيير كلمة المرور إلى بريدك الإلكتروني");
             }
         }
+async function logoutAdmin() {
+    try {
+        if (typeof supabaseClient !== "undefined" && supabaseClient.auth) {
+            await supabaseClient.auth.signOut();
+        }
+    } catch (e) {
+        console.error(e);
+    }
 
+    isAdminLogged = false;
+
+    var passwordInput = document.getElementById("adminPassword");
+    var toggleBtn = document.getElementById("toggleAdminPasswordBtn");
+    if (passwordInput) {
+        passwordInput.value = "";
+        passwordInput.type = "password";
+    }
+    if (toggleBtn) {
+        toggleBtn.textContent = "إظهار";
+    }
+
+    var errorBox = document.getElementById("admin-auth-err");
+    if (errorBox) {
+        errorBox.textContent = "كلمة المرور غير صحيحة!";
+        errorBox.classList.add("hidden");
+    }
+
+    var adminPanel = document.getElementById("admin-panel");
+    var authBox = document.getElementById("admin-auth-box");
+    if (adminPanel) adminPanel.classList.add("hidden");
+    if (authBox) authBox.classList.remove("hidden");
+}
         async function logoutAdmin() {
             try {
                 await supabaseClient.auth.signOut();
