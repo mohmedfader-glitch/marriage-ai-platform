@@ -864,13 +864,19 @@ window.enableVisitorNotifications = enableVisitorNotifications;
                 <form id="admin-login-form" onsubmit="event.preventDefault(); loginAdmin();" class="space-y-4">
                     <div class="text-center">
                         <h2 class="text-xl font-extrabold text-emerald-950">دخول الإدارة</h2>
-                        <p class="text-sm text-gray-600 mt-2">أدخل كلمة مرور المدير للمتابعة</p>
+                        <p class="text-sm text-gray-600 mt-2">أدخل البريد الإلكتروني وكلمة المرور للمتابعة</p>
+                    </div>
+                    <div>
+                        <label for="adminEmail" class="block text-sm font-bold mb-2">البريد الإلكتروني</label>
+                        <input id="adminEmail" type="email" autocomplete="username"
+                               placeholder="أدخل البريد الإلكتروني"
+                               class="w-full px-4 py-3 rounded-xl border border-gray-300" required>
                     </div>
                     <div>
                         <label for="adminPassword" class="block text-sm font-bold mb-2">كلمة مرور الإدارة</label>
                         <input id="adminPassword" type="password" autocomplete="current-password"
                                placeholder="أدخل كلمة المرور"
-                               class="w-full px-4 py-3 rounded-xl border border-gray-300">
+                               class="w-full px-4 py-3 rounded-xl border border-gray-300" required>
                     </div>
                     <p id="admin-auth-err" class="hidden text-xs text-red-600 font-bold text-center">كلمة المرور غير صحيحة!</p>
                     <button type="submit" class="w-full bg-emerald-900 hover:bg-emerald-950 text-white font-bold py-3.5 rounded-xl shadow transition">
@@ -1186,73 +1192,92 @@ setTimeout(async function() {
                 }
 
                 async function loginAdmin() {
-                    const email = "mohmed.fader@gmail.com";
-                    const password = document.getElementById("adminPassword").value;
+                    const emailInput = document.getElementById("adminEmail");
+                    const passwordInput = document.getElementById("adminPassword");
+                    const errorBox = document.getElementById("admin-auth-err");
+                    const email = emailInput ? emailInput.value.trim().toLowerCase() : "";
+                    const password = passwordInput ? passwordInput.value : "";
 
-                    if (!password) {
-                        alert("من فضلك أدخل كلمة المرور");
-                        return;
-                    }
-
-                    const { error } = await supabaseClient.auth.signInWithPassword({
-                        email: email,
-                        password: password
-                    });
-
-                    if (error) {
-                        const errorBox = document.getElementById("admin-auth-err");
+                    if (!email || !password) {
                         if (errorBox) {
-                            errorBox.textContent = "تعذر تسجيل الدخول: " + error.message;
+                            errorBox.textContent = "من فضلك أدخل البريد الإلكتروني وكلمة المرور.";
                             errorBox.classList.remove("hidden");
-                        } else {
-                            alert("تعذر تسجيل الدخول: " + error.message);
                         }
                         return;
                     }
 
-                    const { data: isAdmin, error: adminError } =
-                        await supabaseClient.rpc("is_main_admin");
+                    if (errorBox) errorBox.classList.add("hidden");
 
-                    if (adminError || isAdmin !== true) {
-                        await supabaseClient.auth.signOut();
-                        alert("هذا الحساب ليس لديه صلاحية المدير الرئيسي");
-                        return;
+                    try {
+                        const { data, error } = await supabaseClient.auth.signInWithPassword({
+                            email: email,
+                            password: password
+                        });
+
+                        if (error) throw error;
+                        if (!data || !data.session) {
+                            throw new Error("لم تكتمل عملية تسجيل الدخول.");
+                        }
+
+                        const { data: isAdmin, error: adminError } =
+                            await supabaseClient.rpc("is_main_admin");
+
+                        if (adminError || isAdmin !== true) {
+                            await supabaseClient.auth.signOut();
+                            throw new Error("هذا الحساب ليس لديه صلاحية المدير الرئيسي.");
+                        }
+
+                        isAdminLogged = true;
+                        try { sessionStorage.setItem("qesm_admin_session", "1"); } catch (storageError) {}
+                        document.getElementById("admin-auth-box").classList.add("hidden");
+                        document.getElementById("admin-panel").classList.remove("hidden");
+                        refreshAdminUI();
+
+                        if ("Notification" in window && Notification.permission === "granted") {
+                            adminNotificationsEnabled = true;
+                            var notificationStatus = document.getElementById("admin-notification-status");
+                            var notificationButton = document.getElementById("enable-admin-notifications-btn");
+                            if (notificationStatus) notificationStatus.textContent = "الإشعارات مفعّلة للطلبات الجديدة";
+                            if (notificationButton) notificationButton.textContent = "🔔 الإشعارات مفعّلة";
+                            checkForNewAdminRequests(true).then(startAdminNotificationPolling);
+                        }
+
+                        alert("تم تسجيل دخول المدير بنجاح");
+                    } catch (error) {
+                        isAdminLogged = false;
+                        if (errorBox) {
+                            errorBox.textContent = "تعذر تسجيل الدخول: " + (error.message || "تحقق من البيانات");
+                            errorBox.classList.remove("hidden");
+                        } else {
+                            alert("تعذر تسجيل الدخول: " + (error.message || "تحقق من البيانات"));
+                        }
                     }
-                    isAdminLogged = true;
-                    document.getElementById("admin-auth-err").classList.add("hidden");
-                    document.getElementById("admin-auth-box").classList.add("hidden");
-                    document.getElementById("admin-panel").classList.remove("hidden");
-                    refreshAdminUI();
-                    if ("Notification" in window && Notification.permission === "granted") {
-                        adminNotificationsEnabled = true;
-                        var notificationStatus = document.getElementById("admin-notification-status");
-                        var notificationButton = document.getElementById("enable-admin-notifications-btn");
-                        if (notificationStatus) notificationStatus.textContent = "الإشعارات مفعّلة للطلبات الجديدة";
-                        if (notificationButton) notificationButton.textContent = "🔔 الإشعارات مفعّلة";
-                        checkForNewAdminRequests(true).then(startAdminNotificationPolling);
-                    }
-                    alert("تم تسجيل دخول المدير بنجاح");
                 }
 
                 async function forgotPassword() {
-                    const email = prompt("أدخل البريد الإلكتروني للمدير:");
+                    const emailInput = document.getElementById("adminEmail");
+                    const email = emailInput ? emailInput.value.trim().toLowerCase() : "";
+                    const errorBox = document.getElementById("admin-auth-err");
 
-                    if (!email || !email.trim()) {
-                        alert("يرجى إدخال البريد الإلكتروني");
+                    if (!email) {
+                        if (errorBox) {
+                            errorBox.textContent = "اكتب البريد الإلكتروني أولاً ثم اضغط هل نسيت كلمة السر؟";
+                            errorBox.classList.remove("hidden");
+                        } else {
+                            alert("اكتب البريد الإلكتروني أولاً.");
+                        }
+                        if (emailInput) emailInput.focus();
                         return;
                     }
 
-                    const { error } = await supabaseClient.auth.resetPasswordForEmail(
-                        email.trim(),
-                        {
+                    try {
+                        const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
                             redirectTo: "https://mohmedfader-glitch.github.io/marriage-ai-platform/"
-                        }
-                    );
-
-                    if (error) {
-                        alert("خطأ: " + error.message);
-                    } else {
-                        alert("تم إرسال رابط تغيير كلمة المرور إلى بريدك الإلكتروني");
+                        });
+                        if (error) throw error;
+                        alert("تم إرسال رابط تغيير كلمة المرور إلى البريد الإلكتروني إذا كان مسجلاً لدينا.");
+                    } catch (error) {
+                        alert("تعذر إرسال رابط استعادة كلمة المرور: " + (error.message || "حدث خطأ غير معروف"));
                     }
                 }
             </script>
@@ -2201,6 +2226,7 @@ var fields = [
         // لا توجد كلمة مرور ثابتة داخل ملف الموقع.
 
         async function logoutAdmin() {
+            try { sessionStorage.removeItem("qesm_admin_session"); } catch (storageError) {}
             try {
                 await supabaseClient.auth.signOut();
             } catch (err) {
@@ -3226,10 +3252,27 @@ alert("كود العضو الجديد هو: " + code);
 });
 
         // تهيئة التشغيل عند تحميل الصفحة
-        window.onload = function() {
+        window.onload = async function() {
+            // إذا كانت آخر جلسة هي جلسة الإدارة، ننهيها عند إعادة التحميل.
+            try {
+                if (sessionStorage.getItem("qesm_admin_session") === "1") {
+                    await supabaseClient.auth.signOut();
+                    sessionStorage.removeItem("qesm_admin_session");
+                }
+            } catch (sessionError) {
+                console.warn("تعذر إنهاء جلسة الإدارة عند إعادة التحميل:", sessionError);
+            }
+
+            isAdminLogged = false;
+            stopAdminNotificationPolling();
+            var adminPanel = document.getElementById("admin-panel");
+            var adminAuthBox = document.getElementById("admin-auth-box");
+            if (adminPanel) adminPanel.classList.add("hidden");
+            if (adminAuthBox) adminAuthBox.classList.remove("hidden");
+
             loadRecords();
             toggleGuardianField();
-            renderPublicApprovedList();
+            switchMode("visitor");
         };
     </script>
 
