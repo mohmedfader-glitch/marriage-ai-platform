@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <link rel="manifest" href="manifest.json">
     <link rel="apple-touch-icon" href="icon-192.png">
     <meta name="theme-color" content="#c2185b">
@@ -69,7 +69,57 @@
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(8px); }
             to { opacity: 1; transform: translateY(0); }
-        }
+             }
+ /* تحسين القراءة والوضوح على الهاتف والكمبيوتر */
+html {
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    font-size: 1rem;
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+/* تكبير واضح لعناصر التحكم والنصوص على شاشات الموبايل */
+@media (max-width: 640px) {
+    html {
+        font-size: 17px;
+    }
+
+    h1 {
+        font-size: 1.5rem !important;
+        line-height: 1.35 !important;
+    }
+
+    h2 {
+        font-size: 1.25rem !important;
+        line-height: 1.4 !important;
+    }
+
+    p, label, span, div, li {
+        font-size: 1rem;
+    }
+
+    input, select, textarea, button, a.btn-touch {
+        font-size: 1rem !important;
+        min-height: 46px;
+    }
+
+    input, select, textarea {
+        padding-top: 0.75rem !important;
+        padding-bottom: 0.75rem !important;
+    }
+
+    .text-xs {
+        font-size: 0.875rem !important;
+    }
+
+    .text-sm {
+        font-size: 1rem !important;
+    }
+}
     </style>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
