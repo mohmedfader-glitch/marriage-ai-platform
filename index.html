@@ -3264,7 +3264,91 @@ if ("serviceWorker" in navigator) {
     });
 }
 </script>
+<script>
+(function () {
+  const ADMIN_USER_ID = 'bada3c07-87c1-40f0-8be8-b9beb6aeeae4';
+  const ADMIN_EMAIL = 'mohmed.fader@yahoo.com';
 
+  function getAuthClient() {
+    return window.supabaseClient || window.supabase || null;
+  }
+
+  async function checkIsAdmin() {
+    try {
+      const client = getAuthClient();
+      if (!client || !client.auth || typeof client.auth.getUser !== 'function') return false;
+      const { data, error } = await client.auth.getUser();
+      if (error || !data || !data.user) return false;
+
+      const sameId = data.user.id === ADMIN_USER_ID;
+      const sameEmail =
+        (data.user.email || '').trim().toLowerCase() === ADMIN_EMAIL.trim().toLowerCase();
+
+      return sameId && sameEmail;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function hideLoginFormBox(box) {
+    if (!box) return;
+    box.hidden = true;
+    box.classList.add('hidden');
+    box.style.setProperty('display', 'none', 'important');
+  }
+
+  function showLoginFormBox(box) {
+    if (!box) return;
+    box.hidden = false;
+    box.classList.remove('hidden');
+    box.style.removeProperty('display');
+  }
+
+  async function enforceAdminLoginLock() {
+    const loginForm = document.getElementById('admin-login-form');
+    if (!loginForm) return;
+
+    const container =
+      loginForm.closest('[id="admin-login-section"], [id="admin-auth-box"], .admin-login-wrapper') ||
+      loginForm.parentElement ||
+      loginForm;
+
+    const allowed = await checkIsAdmin();
+    if (!allowed) {
+      hideLoginFormBox(loginForm);
+      if (container !== loginForm && container.id !== 'visitor-section') {
+        hideLoginFormBox(container);
+      }
+    } else {
+      hideLoginFormBox(loginForm);
+    }
+  }
+
+  window.unlockAdminLoginFormForAdmin = async function () {
+    const allowed = await checkIsAdmin();
+    const loginForm = document.getElementById('admin-login-form');
+    if (!allowed) {
+      hideLoginFormBox(loginForm);
+      return;
+    }
+    showLoginFormBox(loginForm);
+  };
+
+  document.addEventListener('DOMContentLoaded', () => {
+    enforceAdminLoginLock();
+    const client = getAuthClient();
+    if (client && client.auth && typeof client.auth.onAuthStateChange === 'function') {
+      client.auth.onAuthStateChange(() => {
+        enforceAdminLoginLock();
+      });
+    }
+  });
+
+  window.addEventListener('load', enforceAdminLoginLock);
+  setTimeout(enforceAdminLoginLock, 300);
+  setTimeout(enforceAdminLoginLock, 1200);
+})();
+</script>
 
 </body>
 </html>
