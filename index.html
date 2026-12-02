@@ -3251,20 +3251,22 @@ document.getElementById("form-admin-add").addEventListener("submit", async funct
 alert("كود العضو الجديد هو: " + code);
 });
 
-        // تهيئة التشغيل عند تحميل الصفحة
-        window.onload = async function() {
-            // إذا كانت آخر جلسة هي جلسة الإدارة، ننهيها عند إعادة التحميل.
+        // تهيئة التشغيل عند تحميل الصفحة: العودة لواجهة الزوار فوراً بعد أي إعادة تحميل.
+        window.addEventListener("load", async function() {
+            var hadAdminSession = false;
+
+            // نقرأ علامة جلسة الإدارة ثم نمسحها فوراً حتى لا تتكرر.
             try {
-                if (sessionStorage.getItem("qesm_admin_session") === "1") {
-                    await supabaseClient.auth.signOut();
-                    sessionStorage.removeItem("qesm_admin_session");
-                }
+                hadAdminSession = sessionStorage.getItem("qesm_admin_session") === "1";
+                sessionStorage.removeItem("qesm_admin_session");
             } catch (sessionError) {
-                console.warn("تعذر إنهاء جلسة الإدارة عند إعادة التحميل:", sessionError);
+                console.warn("تعذر قراءة علامة جلسة الإدارة:", sessionError);
             }
 
+            // إظهار واجهة الزوار وإخفاء لوحة الإدارة قبل أي اتصال بالشبكة.
             isAdminLogged = false;
             stopAdminNotificationPolling();
+
             var adminPanel = document.getElementById("admin-panel");
             var adminAuthBox = document.getElementById("admin-auth-box");
             if (adminPanel) adminPanel.classList.add("hidden");
@@ -3273,7 +3275,17 @@ alert("كود العضو الجديد هو: " + code);
             loadRecords();
             toggleGuardianField();
             switchMode("visitor");
-        };
+
+            // إنهاء جلسة المدير في Supabase بعد تأمين إظهار واجهة الزوار.
+            // لا نسجل خروجاً من حساب الزائر إذا لم تكن هناك جلسة إدارة معلّمة.
+            if (hadAdminSession && typeof supabaseClient !== "undefined" && supabaseClient) {
+                try {
+                    await supabaseClient.auth.signOut();
+                } catch (sessionError) {
+                    console.warn("تعذر إنهاء جلسة الإدارة بعد إعادة التحميل:", sessionError);
+                }
+            }
+        }, { once: true });
     </script>
 
 <!-- صفحة تغيير كلمة مرور المدير -->
