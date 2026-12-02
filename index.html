@@ -842,7 +842,7 @@ window.enableVisitorNotifications = enableVisitorNotifications;
 
             <!-- نموذج دخول الإدارة -->
             <div id="admin-auth-box" class="bg-white rounded-3xl shadow-lg border border-cream-200 max-w-md mx-auto p-6 sm:p-8">
-                <form id="admin-login-form" onsubmit="event.preventDefault(); loginAdmin();" class="space-y-4">
+               <form id="admin-login-form" hidden style="display: none;" onsubmit="event.preventDefault(); handleAdminLoginSubmit(event);" class="space-y-4">
                     <div class="text-center">
                         <h2 class="text-xl font-extrabold text-emerald-950">دخول الإدارة</h2>
                         <p class="text-sm text-gray-600 mt-2">أدخل كلمة مرور المدير للمتابعة</p>
