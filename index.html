@@ -1466,6 +1466,39 @@ setTimeout(async function() {
         <span id="toast-msg">تم الحفظ بنجاح</span>
     </div>
 
+    <!-- قسم موقع المكتب -->
+    <section id="office-location" class="py-12 sm:py-14 bg-cream-50 border-t border-cream-200">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <div class="bg-white rounded-3xl shadow-md border border-cream-200 p-6 sm:p-8 space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-cream-200 pb-4">
+                    <div>
+                        <span class="bg-gold-100 text-emerald-950 border border-gold-500/40 text-xs font-bold px-3 py-1 rounded-full">العنوان والموقع الجغرافي</span>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-emerald-950 mt-2">موقع المكتب</h2>
+                        <p id="office-address-text" class="text-sm text-gray-600 mt-1">مصر — محافظة أسيوط، قسم ثان أسيوط، تقسيم الحقوقيين (يُرجى إضافة رقم العمارة أو الشارع الداخلي إن وُجد).</p>
+                    </div>
+                    <a id="office-map-link"
+                       href="https://maps.google.com/?q=تقسيم الحقوقيين، قسم ثان أسيوط، محافظة أسيوط، مصر"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="bg-emerald-900 hover:bg-emerald-950 text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-xl shadow transition text-center whitespace-nowrap">
+                        فتح الموقع على خرائط Google
+                    </a>
+                </div>
+
+                <div class="rounded-2xl overflow-hidden border border-cream-200 bg-cream-100">
+                    <iframe
+                        id="office-map-iframe"
+                        title="خريطة موقع المكتب"
+                        src="https://www.google.com/maps?q=تقسيم الحقوقيين، قسم ثان أسيوط، محافظة أسيوط، مصر&output=embed"
+                        class="w-full h-64 sm:h-72 border-0"
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- التذييل (Footer) -->
     <footer class="bg-emerald-950 text-cream-100 py-8 border-t-4 border-gold-500 text-center text-xs sm:text-sm">
         <div class="max-w-7xl mx-auto px-4 space-y-2">
