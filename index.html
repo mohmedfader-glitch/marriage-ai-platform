@@ -1725,75 +1725,30 @@ function toggleVisitorNotifications() {
 
 
 
-// فتح استمارة الزواج للمستخدم المسجل دخوله فقط
-async function showVisitorForm() {
+// فتح استمارة طلب التوافق والزواج الشرعي مباشرة عند الضغط على "ابدأ التقديم الآن"
+function showVisitorForm() {
     const panel = document.getElementById("visitor-form-panel");
-    const openButton = document.getElementById("open-visitor-form-btn");
-    const accountPanel = document.getElementById("visitor-account-panel");
-    const accountMessage = document.getElementById("visitor-account-message");
+    const welcomePanel = document.getElementById("visitor-welcome-panel");
 
     if (!panel) {
         console.error("visitor-form-panel غير موجود");
         return;
     }
 
-    try {
-        const { data, error } = await supabaseClient.auth.getSession();
-
-        if (error) throw error;
-
-        if (!data || !data.session || !data.session.user) {
-            if (accountPanel) {
-                accountPanel.classList.remove("hidden");
-                accountPanel.scrollIntoView({
-                    behavior: "smooth",
-                    block: "center"
-                });
-            }
-
-            panel.classList.add("hidden");
-
-            if (openButton) {
-                openButton.classList.remove("hidden");
-            }
-
-            if (accountMessage) {
-                accountMessage.textContent =
-                    "للتقديم، أنشئ حسابًا مجانيًا أو سجّل الدخول أولاً.";
-                accountMessage.style.color = "#dc2626";
-            }
-            return;
-        }
-
-        // إخفاء لوحة الحساب بعد نجاح تسجيل الدخول
-        if (accountPanel) {
-            accountPanel.classList.add("hidden");
-        }
-
-        // إظهار استمارة الزواج
-        panel.classList.remove("hidden");
-
-        if (openButton) {
-            openButton.classList.add("hidden");
-        }
-
-        // ملء الاسم من بيانات الحساب إن كان الحقل فارغاً
-        const nameInput = document.getElementById("v-name");
-        const accountName = data.session.user.user_metadata?.display_name;
-
-        if (nameInput && !nameInput.value.trim() && accountName) {
-            nameInput.value = accountName;
-        }
-
-        panel.scrollIntoView({
-            behavior: "smooth",
-            block: "start"
-        });
-
-    } catch (error) {
-        console.error("Session check error:", error);
-        alert("تعذر التحقق من تسجيل الدخول. حدّث الصفحة وحاول مرة أخرى.");
+    if (welcomePanel) {
+        welcomePanel.classList.add("hidden");
     }
+
+    panel.classList.remove("hidden");
+
+    if (typeof toggleGuardianField === "function") {
+        toggleGuardianField();
+    }
+
+    panel.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
 }
 
         // إرسال استمارة الزائر إلى جدول registration_requests في Supabase
