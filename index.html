@@ -744,20 +744,30 @@
                         <h2 class="text-xl font-extrabold text-emerald-950">دخول الإدارة</h2>
                         <p class="text-sm text-gray-600 mt-2">أدخل كلمة مرور المدير للمتابعة</p>
                     </div>
-                    <div>
-                        <label for="adminPassword" class="block text-sm font-bold mb-2">كلمة مرور الإدارة</label>
-                        <input id="adminPassword" type="password" autocomplete="current-password"
-                               placeholder="أدخل كلمة المرور"
-                               class="w-full px-4 py-3 rounded-xl border border-gray-300">
-                    </div>
-                    <p id="admin-auth-err" class="hidden text-xs text-red-600 font-bold text-center">كلمة المرور غير صحيحة!</p>
-                    <button type="submit" class="w-full bg-emerald-900 hover:bg-emerald-950 text-white font-bold py-3.5 rounded-xl shadow transition">
-                        دخول إلى لوحة الإدارة
-                    </button>
-                    <a href="#" onclick="forgotPassword(); return false;"
-                       class="block mt-3 text-sm text-emerald-700 text-center hover:underline">
-                        هل نسيت كلمة السر؟
-                    </a>
+           <div>
+    <label for="adminPassword" class="block text-sm font-bold mb-2">كلمة مرور الإدارة</label>
+    <div class="relative flex items-center">
+        <input id="adminPassword" type="password" autocomplete="current-password"
+               placeholder="أدخل كلمة المرور"
+               class="w-full pl-20 pr-4 py-3 rounded-xl border border-gray-300 text-left"
+               dir="ltr">
+        <button type="button"
+                id="toggleAdminPasswordBtn"
+                onclick="togglePasswordVisibility('adminPassword', 'toggleAdminPasswordBtn')"
+                aria-label="إظهار أو إخفاء كلمة المرور"
+                class="absolute left-2.5 px-2.5 py-1 text-xs font-bold text-emerald-900 bg-cream-100 hover:bg-cream-200 rounded-lg border border-cream-200 transition">
+            إظهار
+        </button>
+    </div>
+</div>
+<p id="admin-auth-err" class="hidden text-xs text-red-600 font-bold text-center">كلمة المرور غير صحيحة!</p>
+<button type="submit" class="w-full bg-emerald-900 hover:bg-emerald-950 text-white font-bold py-3.5 rounded-xl shadow transition">
+    دخول إلى لوحة الإدارة
+</button>
+<a href="#" onclick="forgotPassword(); return false;"
+   class="block mt-3 text-sm text-emerald-700 text-center hover:underline">
+    هل نسيت كلمة السر؟
+</a>
                 </form>
             </div>
 
@@ -782,7 +792,6 @@
                         </button>
                     </div>
                 </div>
-
                 <!-- إرسال إشعارات الزوار -->
                 <div class="bg-white rounded-3xl shadow-lg border border-emerald-200 p-6">
                     <h2 class="text-lg font-extrabold text-emerald-950 mb-2">
