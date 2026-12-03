@@ -426,8 +426,26 @@ body {
                                     type="button"
                                     onclick="visitorSignIn()"
                                     class="w-full bg-emerald-800 hover:bg-emerald-900 text-white font-extrabold py-4 px-4 rounded-xl shadow-md transition">
-                                    تسجيل الدخول
+                                    تسجيل الدخول بالبريد الإلكتروني
                                 </button>
+
+                                <button
+                                    type="button"
+                                    id="visitor-google-signin-btn"
+                                    onclick="visitorGoogleSignIn()"
+                                    class="w-full mt-3 bg-white hover:bg-gray-50 text-gray-800 font-extrabold py-3.5 px-4 rounded-xl shadow-sm border border-gray-300 transition flex items-center justify-center gap-3">
+                                    <svg aria-hidden="true" class="w-5 h-5" viewBox="0 0 48 48">
+                                        <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+                                        <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.25 5.48-4.72 7.18l7.62 5.91c4.45-4.11 7.14-10.17 7.14-17.56z"/>
+                                        <path fill="#FBBC05" d="M10.54 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.88.93 7.55 2.56 10.78l7.98-6.19z"/>
+                                        <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.9-5.89l-7.62-5.91c-2.12 1.42-4.84 2.27-8.28 2.27-6.26 0-11.57-4.22-13.46-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+                                    </svg>
+                                    المتابعة باستخدام Google
+                                </button>
+
+                                <p class="text-xs text-gray-500 text-center mt-2">
+                                    قبل المتابعة بجوجل، اكتب اسمك والاسم المستعار واختر نوع الحساب بالأعلى.
+                                </p>
 
                                 <div class="flex items-center justify-center gap-6 text-sm font-bold">
                                     <button
@@ -1751,7 +1769,123 @@ body {
                     showPasswordRecoveryPanel();
                 }
             }
+
+            // إكمال إعداد حساب Google بعد الرجوع من صفحة Google.
+            if ((event === "SIGNED_IN" || event === "INITIAL_SESSION") &&
+                session && sessionStorage.getItem("qesmtona_google_pending") === "1") {
+                setTimeout(async function () {
+                    const rawProfile = sessionStorage.getItem("qesmtona_google_profile");
+                    let profile = {};
+                    try {
+                        profile = rawProfile ? JSON.parse(rawProfile) : {};
+                    } catch (e) {
+                        profile = {};
+                    }
+
+                    sessionStorage.removeItem("qesmtona_google_pending");
+                    sessionStorage.removeItem("qesmtona_google_profile");
+
+                    const user = session.user;
+                    const existing = user.user_metadata || {};
+                    const displayName = profile.display_name || existing.display_name ||
+                        existing.full_name || existing.name || "";
+                    const nickname = profile.nickname || existing.nickname || displayName || "ضيفنا العزيز";
+                    const role = profile.role || existing.role || "";
+
+                    if (displayName && nickname && ["bride", "groom"].includes(role)) {
+                        const updateResult = await supabaseClient.auth.updateUser({
+                            data: {
+                                display_name: displayName,
+                                nickname: nickname,
+                                role: role
+                            }
+                        });
+
+                        const message = document.getElementById("visitor-account-message");
+                        if (updateResult.error && message) {
+                            message.textContent = "تم الدخول بجوجل، لكن تعذر حفظ بيانات الملف الشخصي: " + updateResult.error.message;
+                            message.style.color = "#b45309";
+                        }
+
+                        const visitorNameField = document.getElementById("v-name");
+                        const welcomeName = document.getElementById("visitor-welcome-name");
+                        const accountPanel = document.getElementById("visitor-account-panel");
+                        const formPanel = document.getElementById("visitor-form-panel");
+                        const welcomePanel = document.getElementById("visitor-welcome-panel");
+
+                        if (visitorNameField) visitorNameField.value = displayName;
+                        if (welcomeName) welcomeName.textContent = nickname;
+                        if (accountPanel) accountPanel.classList.add("hidden");
+                        if (formPanel) formPanel.classList.add("hidden");
+                        if (welcomePanel) {
+                            welcomePanel.classList.remove("hidden");
+                            welcomePanel.scrollIntoView({ behavior: "smooth", block: "start" });
+                        }
+                    } else {
+                        const message = document.getElementById("visitor-account-message");
+                        if (message) {
+                            message.textContent = "تم تسجيل الدخول بجوجل. أكمل بيانات الاسم والاسم المستعار ونوع الحساب، ثم تواصل مع الإدارة إذا احتجت تحديثها.";
+                            message.style.color = "#047857";
+                        }
+                        const accountPanel = document.getElementById("visitor-account-panel");
+                        if (accountPanel) accountPanel.classList.remove("hidden");
+                    }
+                }, 0);
+            }
         });
+
+        // تسجيل الدخول أو إنشاء جلسة للزائر باستخدام Google.
+        async function visitorGoogleSignIn() {
+            const name = document.getElementById("visitor-display-name")?.value.trim() || "";
+            const nickname = document.getElementById("visitor-nickname")?.value.trim() || "";
+            const role = document.getElementById("visitor-role")?.value || "";
+            const message = document.getElementById("visitor-account-message");
+            const button = document.getElementById("visitor-google-signin-btn");
+
+            if (!name || !nickname || !["bride", "groom"].includes(role)) {
+                if (message) {
+                    message.textContent = "اكتب الاسم بالكامل والاسم المستعار، واختر نوع الحساب قبل المتابعة بجوجل.";
+                    message.style.color = "#dc2626";
+                }
+                return;
+            }
+
+            if (button) {
+                button.disabled = true;
+                button.textContent = "جارٍ التحويل إلى Google...";
+            }
+            if (message) {
+                message.textContent = "سيتم فتح Google لإتمام تسجيل الدخول بأمان...";
+                message.style.color = "#047857";
+            }
+
+            sessionStorage.setItem("qesmtona_google_pending", "1");
+            sessionStorage.setItem("qesmtona_google_profile", JSON.stringify({
+                display_name: name,
+                nickname: nickname,
+                role: role
+            }));
+
+            const { error } = await supabaseClient.auth.signInWithOAuth({
+                provider: "google",
+                options: {
+                    redirectTo: window.location.origin + window.location.pathname
+                }
+            });
+
+            if (error) {
+                sessionStorage.removeItem("qesmtona_google_pending");
+                sessionStorage.removeItem("qesmtona_google_profile");
+                if (message) {
+                    message.textContent = "تعذر بدء تسجيل الدخول باستخدام Google: " + error.message;
+                    message.style.color = "#dc2626";
+                }
+                if (button) {
+                    button.disabled = false;
+                    button.innerHTML = '<span>المتابعة باستخدام Google</span>';
+                }
+            }
+        }
 
         // إنشاء حساب مجاني للزائر
         async function visitorSignUp() {
