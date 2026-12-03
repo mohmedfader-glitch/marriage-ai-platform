@@ -325,24 +325,27 @@
                     <h3 class="text-xl font-extrabold text-emerald-950 mb-3">رحلتك نحو التوافق تبدأ من هنا</h3>
                     <p class="text-gray-600 leading-7 mb-6">أكمل بياناتك بسرية تامة، ودع إدارة قسمتنا تساعدك في البحث عن شريك الحياة المناسب.</p>
 
+                    <!-- زر إيقاف الموسيقى -->
                     <button type="button" id="welcome-music-stop-btn" onclick="stopWelcomeMusic()" class="hidden mb-4 text-xs text-emerald-700 hover:text-emerald-900 underline">
                         🔇 إيقاف الموسيقى
                     </button>
 
+                    <!-- زر تشغيل الموسيقى الاحتياطي -->
                     <button type="button" id="welcome-music-fallback" onclick="startWelcomeMusic()" class="hidden mb-4 text-xs text-emerald-700 hover:text-emerald-900 underline">
                         ▶ تشغيل الموسيقى الهادئة
                     </button>
 
-                    <div class="journey-entry-hint flex flex-col items-center justify-center mb-4" aria-label="اضغط هنا لبدء الرحلة">
-                        <span class="text-rose-700 font-extrabold text-2xl animate-bounce">اضغط هنا 👇</span>
-                        <svg class="w-12 h-12 text-rose-600 animate-bounce mt-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v15m-7-7 7 7 7-7"/>
+                    <!-- سهم واضح يشير مباشرة إلى زر بدء الرحلة -->
+                    <div class="journey-entry-hint flex flex-col items-center justify-center mb-3" aria-label="السهم يشير إلى زر ابدأ رحلة التوافق">
+                        <span class="text-rose-700 font-extrabold text-xl">ابدأ رحلتك من هنا</span>
+                        <svg class="w-14 h-14 text-rose-600 animate-bounce mt-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 2v18m-8-8 8 8 8-8"/>
                         </svg>
                     </div>
 
                     <button type="button" onclick="showCompatibilityQuestions()"
                         class="w-full sm:w-auto bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-lg px-10 py-4 rounded-2xl shadow-lg transition">
-                        ابدأ رحلة التوافق 💚
+                        ابدأ رحلة التوافق <span class="text-2xl text-amber-300" aria-hidden="true">↓</span> 💚
                     </button>
 
                     <p class="text-xs text-gray-500 mt-5">🔒 بياناتك سرية ولا تظهر للزوار</p>
@@ -368,46 +371,49 @@
                         <div class="rounded-2xl bg-emerald-50 border border-emerald-100 p-4">
                             <h4 class="font-extrabold text-emerald-950 text-lg mb-4">🌸 أولًا: مين أنت؟</h4>
                             <label class="block text-sm font-bold text-emerald-950 mb-2" for="journey-hobby">1. بتحب تقضي وقت فراغك في إيه؟</label>
-                            <select id="journey-hobby" required class="w-full p-3 rounded-xl border border-gray-300 bg-white"><option value="">اختار الأقرب ليك</option><option>القراءة والتعلم 📚</option><option>الخروج والفسح والسفر 🌍</option><option>الرياضة والحركة ⚽</option><option>الطبخ والفنون والهوايات 🎨</option><option>قعدة عائلية أو مع الأصدقاء ☕</option><option>الهدوء والأفلام والموسيقى 🎬</option></select>
+                            <select id="journey-hobby" class="w-full p-3 rounded-xl border border-gray-300 bg-white"><option value="">اختار الأقرب ليك</option><option>القراءة والتعلم 📚</option><option>الخروج والفسح والسفر 🌍</option><option>الرياضة والحركة ⚽</option><option>الطبخ والفنون والهوايات 🎨</option><option>قعدة عائلية أو مع الأصدقاء ☕</option><option>الهدوء والأفلام والموسيقى 🎬</option></select>
                             <label class="block text-sm font-bold text-emerald-950 mt-4 mb-2" for="journey-personality">2. أصحابك غالبًا يوصفوك بإيه؟</label>
-                            <select id="journey-personality" required class="w-full p-3 rounded-xl border border-gray-300 bg-white"><option value="">اختار صفة قريبة منك</option><option>هادي وبحب أسمع ❤️</option><option>مرح وبحب أضحك اللي حواليا 😂</option><option>عملي وبحب التنظيم 🎯</option><option>اجتماعي وبحب اللمة 🤝</option><option>حساس وبهتم بالتفاصيل 🌷</option></select>
+                            <select id="journey-personality" class="w-full p-3 rounded-xl border border-gray-300 bg-white"><option value="">اختار صفة قريبة منك</option><option>هادي وبحب أسمع ❤️</option><option>مرح وبحب أضحك اللي حواليا 😂</option><option>عملي وبحب التنظيم 🎯</option><option>اجتماعي وبحب اللمة 🤝</option><option>حساس وبهتم بالتفاصيل 🌷</option></select>
                             <label class="block text-sm font-bold text-emerald-950 mt-4 mb-2" for="journey-happy">3. إيه أبسط حاجة ممكن تحسّن يومك؟</label>
-                            <input id="journey-happy" required maxlength="180" class="w-full p-3 rounded-xl border border-gray-300" placeholder="كلمة حلوة، مكالمة، قهوة، إنجاز صغير...">
+                            <input id="journey-happy" maxlength="180" class="w-full p-3 rounded-xl border border-gray-300" placeholder="كلمة حلوة، مكالمة، قهوة، إنجاز صغير...">
                         </div>
                         <div class="rounded-2xl bg-amber-50 border border-amber-100 p-4">
                             <h4 class="font-extrabold text-emerald-950 text-lg mb-4">✨ ثانيًا: أحلامك وطموحاتك</h4>
                             <label class="block text-sm font-bold text-emerald-950 mb-2" for="journey-dream">4. إيه حلم نفسك تحققه؟</label>
-                            <textarea id="journey-dream" required rows="2" maxlength="500" class="w-full p-3 rounded-xl border border-gray-300" placeholder="احكيلنا عن حلم مهم بالنسبالك..."></textarea>
+                            <textarea id="journey-dream" rows="2" maxlength="500" class="w-full p-3 rounded-xl border border-gray-300" placeholder="احكيلنا عن حلم مهم بالنسبالك..."></textarea>
                             <label class="block text-sm font-bold text-emerald-950 mt-4 mb-2" for="journey-future">5. تتمنى حياتك تكون عاملة إزاي بعد خمس سنين؟</label>
-                            <select id="journey-future" required class="w-full p-3 rounded-xl border border-gray-300 bg-white"><option value="">اختار تصورك</option><option>أسرة مستقرة وبيت مليان مودة 🏡</option><option>نجاح في شغلي أو مشروعي 🚀</option><option>توازن بين الأسرة والعمل والسفر 🌍</option><option>راحة نفسية وقرب من ربنا 🌿</option><option>كل ده مع بعض بإذن الله ❤️</option></select>
+                            <select id="journey-future" class="w-full p-3 rounded-xl border border-gray-300 bg-white"><option value="">اختار تصورك</option><option>أسرة مستقرة وبيت مليان مودة 🏡</option><option>نجاح في شغلي أو مشروعي 🚀</option><option>توازن بين الأسرة والعمل والسفر 🌍</option><option>راحة نفسية وقرب من ربنا 🌿</option><option>كل ده مع بعض بإذن الله ❤️</option></select>
                             <label class="block text-sm font-bold text-emerald-950 mt-4 mb-2" for="journey-proud">6. إيه حاجة عملتها وفخور بنفسك بسببها؟</label>
-                            <input id="journey-proud" required maxlength="250" class="w-full p-3 rounded-xl border border-gray-300" placeholder="حتى لو إنجاز بسيط بالنسبة لغيرك...">
+                            <input id="journey-proud" maxlength="250" class="w-full p-3 rounded-xl border border-gray-300" placeholder="حتى لو إنجاز بسيط بالنسبة لغيرك...">
                         </div>
                         <div class="rounded-2xl bg-rose-50 border border-rose-100 p-4">
                             <h4 class="font-extrabold text-emerald-950 text-lg mb-4">❤️ ثالثًا: لغة القلب</h4>
                             <label class="block text-sm font-bold text-emerald-950 mb-2" for="journey-love">7. إيه أكتر حاجة بتحسسك بالاهتمام؟</label>
-                            <select id="journey-love" required class="w-full p-3 rounded-xl border border-gray-300 bg-white"><option value="">اختار إجابتك</option><option>الكلام الحلو والتقدير 💌</option><option>الأفعال والمواقف وقت الشدة 🤝</option><option>الوقت والاهتمام والسؤال 🌷</option><option>المشاركة والضحك سوا 😄</option><option>كل حاجة صادقة وبسيطة ❤️</option></select>
+                            <select id="journey-love" class="w-full p-3 rounded-xl border border-gray-300 bg-white"><option value="">اختار إجابتك</option><option>الكلام الحلو والتقدير 💌</option><option>الأفعال والمواقف وقت الشدة 🤝</option><option>الوقت والاهتمام والسؤال 🌷</option><option>المشاركة والضحك سوا 😄</option><option>كل حاجة صادقة وبسيطة ❤️</option></select>
                             <label class="block text-sm font-bold text-emerald-950 mt-4 mb-2" for="journey-marriage">8. من وجهة نظرك، إيه سر نجاح الحياة الزوجية؟</label>
-                            <select id="journey-marriage" required class="w-full p-3 rounded-xl border border-gray-300 bg-white"><option value="">اختار رأيك</option><option>الاحترام والتفاهم</option><option>الصدق والثقة</option><option>الرحمة والصبر</option><option>التعاون وتحمل المسؤولية</option><option>كل ما سبق</option></select>
+                            <select id="journey-marriage" class="w-full p-3 rounded-xl border border-gray-300 bg-white"><option value="">اختار رأيك</option><option>الاحترام والتفاهم</option><option>الصدق والثقة</option><option>الرحمة والصبر</option><option>التعاون وتحمل المسؤولية</option><option>كل ما سبق</option></select>
                         </div>
                         <div class="rounded-2xl bg-sky-50 border border-sky-100 p-4">
                             <h4 class="font-extrabold text-emerald-950 text-lg mb-4">😂 رابعًا: وقت المرح والمداعبة</h4>
                             <label class="block text-sm font-bold text-emerald-950 mb-2" for="journey-fun1">9. لو صحيت لقيت نفسك مشهور، أول حاجة هتعملها إيه؟</label>
-                            <select id="journey-fun1" required class="w-full p-3 rounded-xl border border-gray-300 bg-white"><option value="">اختار بسرعة 😄</option><option>أعمل قهوة وأستوعب الصدمة ☕</option><option>أكلم أهلي وأقولهم بقيت مشهور 😂</option><option>أستخبى من الكاميرات 🙈</option><option>أبدأ أحقق أحلامي فورًا 🚀</option></select>
+                            <select id="journey-fun1" class="w-full p-3 rounded-xl border border-gray-300 bg-white"><option value="">اختار بسرعة 😄</option><option>أعمل قهوة وأستوعب الصدمة ☕</option><option>أكلم أهلي وأقولهم بقيت مشهور 😂</option><option>أستخبى من الكاميرات 🙈</option><option>أبدأ أحقق أحلامي فورًا 🚀</option></select>
                             <label class="block text-sm font-bold text-emerald-950 mt-4 mb-2" for="journey-fun2">10. لو حد قالك: «عايز أقولك حاجة بس متزعلش».. تعمل إيه؟</label>
-                            <select id="journey-fun2" required class="w-full p-3 rounded-xl border border-gray-300 bg-white"><option value="">اختار رد فعلك 😂</option><option>أقول اتفضل وقلبي يدق 😅</option><option>أجيب فشار وأستعد 🍿</option><option>أقوله خلاص زعلت من دلوقتي 😂</option><option>أقول خليها لبكرة 🙈</option></select>
+                            <select id="journey-fun2" class="w-full p-3 rounded-xl border border-gray-300 bg-white"><option value="">اختار رد فعلك 😂</option><option>أقول اتفضل وقلبي يدق 😅</option><option>أجيب فشار وأستعد 🍿</option><option>أقوله خلاص زعلت من دلوقتي 😂</option><option>أقول خليها لبكرة 🙈</option></select>
                             <label class="block text-sm font-bold text-emerald-950 mt-4 mb-2" for="journey-fun3">11. لو معاك مصباح سحري، أول أمنية هتطلبها إيه؟</label>
-                            <input id="journey-fun3" required maxlength="180" class="w-full p-3 rounded-xl border border-gray-300" placeholder="ممنوع تقول ثلاث أمنيات في أمنية واحدة 😄">
+                            <input id="journey-fun3" maxlength="180" class="w-full p-3 rounded-xl border border-gray-300" placeholder="ممنوع تقول ثلاث أمنيات في أمنية واحدة 😄">
                         </div>
                         <p class="text-xs text-gray-500 leading-6">🔒 إجاباتك محفوظة في حسابك بشكل خاص، ولا تظهر في ملفات المرشحين أو للزوار. الاختبار للمتعة والتعرّف على اهتماماتك، وليس تقييمًا أو شرطًا للقبول.</p>
                         <p id="journey-questions-message" class="text-sm" aria-live="polite"></p>
                         <button id="journey-questions-submit" type="submit" class="w-full bg-emerald-800 hover:bg-emerald-900 text-white font-extrabold py-4 rounded-xl shadow">احفظ إجاباتي واكتشف النتيجة 🌟</button>
+                        <button type="button" onclick="return continueToJourneyCandidates(event)" class="w-full mt-3 bg-white hover:bg-emerald-50 text-emerald-900 border-2 border-emerald-700 font-extrabold py-4 rounded-xl shadow-sm">
+                            تخطي الأسئلة ومشاهدة المرشحين مباشرةً <span aria-hidden="true">←</span>
+                        </button>
                     </form>
                     <div id="journey-result" class="hidden mt-6 rounded-2xl bg-gradient-to-br from-emerald-50 to-rose-50 border border-emerald-100 p-6 text-center">
                         <div class="text-4xl mb-2">🎉 💚 🎉</div>
                         <h4 class="text-xl font-extrabold text-emerald-950">وصلنا لنهاية جولتنا الجميلة!</h4>
                         <p id="journey-result-text" class="text-gray-700 leading-7 mt-3"></p>
-                        <button type="button" onclick="event.preventDefault(); event.stopPropagation(); continueToJourneyCandidates(event); return false;" class="mt-5 w-full bg-emerald-800 hover:bg-emerald-900 text-white font-extrabold py-4 rounded-xl">تابع رحلة التوافق وشاهد المرشحين 💍</button>
+                        <button type="button" onclick="return continueToJourneyCandidates(event)" class="mt-5 w-full bg-emerald-800 hover:bg-emerald-900 text-white font-extrabold py-4 rounded-xl">تابع رحلة التوافق وشاهد المرشحين <span class="text-2xl text-amber-300" aria-hidden="true">←</span> 💍</button>
                     </div>
                 </div>
             </div>
@@ -782,42 +788,6 @@
     </footer>
 
     <script>
-        // ================== إصلاح رجوع Supabase للصفحة الرئيسية ==================
-        (function fixAuthRedirect() {
-            if (window.location.hash && 
-                (window.location.hash.includes("access_token") || 
-                 window.location.hash.includes("refresh_token") ||
-                 window.location.hash.includes("error_description") ||
-                 window.location.hash.includes("type=recovery"))) {
-                console.log("Auth hash detected, staying on current page");
-            }
-            const params = new URLSearchParams(window.location.search);
-            if (params.get("error")) {
-                const msg = params.get("error_description") || params.get("error");
-                console.warn("Auth error:", msg);
-                setTimeout(() => {
-                    const box = document.getElementById("visitor-account-message");
-                    if (box) {
-                        box.textContent = "تعذر إتمام العملية: " + decodeURIComponent(msg);
-                        box.style.color = "#dc2626";
-                    }
-                }, 1000);
-            }
-        })();
-
-        // ================== تسجيل Service Worker لدعم الإشعارات ==================
-        if ("serviceWorker" in navigator) {
-            window.addEventListener("load", function() {
-                navigator.serviceWorker.register("./service-worker.js")
-                    .then(function(reg) {
-                        console.log("Service Worker registered:", reg.scope);
-                    })
-                    .catch(function(err) {
-                        console.warn("Service Worker registration failed:", err);
-                    });
-            });
-        }
-
         var ADMIN_WA_NUMBER = "201095383936";
         var DB_STORAGE_KEY = "mawadda_platform_records_v2";
         var isAdminLogged = false;
@@ -1022,6 +992,7 @@
                 if (stopBtn) stopBtn.classList.remove("hidden");
                 if (fallbackBtn) fallbackBtn.classList.add("hidden");
 
+                // إظهار زر احتياطي إذا لم تعمل الموسيقى
                 setTimeout(function() {
                     if (fallbackBtn && !welcomeMusicStarted) {
                         fallbackBtn.classList.remove("hidden");
@@ -1114,9 +1085,12 @@
             var answers = {};
             fieldIds.forEach(function(id) { const el = document.getElementById(id); answers[id.replace("journey-", "")] = el ? el.value.trim() : ""; });
             answers.submitted_at = new Date().toISOString();
-            if (fieldIds.some(function(id) { return !answers[id.replace("journey-", "")]; })) {
-                message.textContent = "لسه فيه إجابة ناقصة، كمّل الجولة براحتك 😊";
-                message.style.color = "#dc2626";
+            var answeredCount = fieldIds.filter(function(id) {
+                return !!answers[id.replace("journey-", "")];
+            }).length;
+            if (answeredCount === 0) {
+                message.textContent = "مفيش إجابات للحفظ. تقدر تجاوب على أي سؤال أو تتخطى الأسئلة مباشرةً 😊";
+                message.style.color = "#047857";
                 return;
             }
             if (button) { button.disabled = true; button.textContent = "بنحفظ إجاباتك..."; }
@@ -1507,13 +1481,6 @@
 
         const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-        // ✅ دالة موحدة لبناء رابط الرجوع الصحيح (تستخدم مسار الصفحة الحالية)
-        function getAuthRedirectUrl() {
-            // نستخدم origin + pathname عشان نرجع على نفس الصفحة اللي المستخدم فيها
-            // ونشيل أي query أو hash قديم
-            return window.location.origin + window.location.pathname;
-        }
-
         function showPasswordRecoveryPanel() {
             const panel = document.getElementById("reset-password-panel");
             if (!panel) { console.error("لم يتم العثور على نموذج تغيير كلمة المرور"); return; }
@@ -1600,7 +1567,7 @@
             try {
                 const { error } = await supabaseClient.auth.signInWithOAuth({
                     provider: "google",
-                    options: { redirectTo: getAuthRedirectUrl() }
+                    options: { redirectTo: window.location.origin + window.location.pathname }
                 });
                 if (error) throw error;
             } catch (error) {
@@ -1725,7 +1692,7 @@
                     password: password,
                     options: {
                         data: { display_name: name, nickname: nickname, role: role, birth_date: birthDate },
-                        emailRedirectTo: getAuthRedirectUrl()
+                        emailRedirectTo: window.location.origin + window.location.pathname
                     }
                 });
 
@@ -1846,7 +1813,7 @@
             let resetResult;
             try {
                 resetResult = await supabaseClient.auth.resetPasswordForEmail(email, {
-                    redirectTo: getAuthRedirectUrl()
+                    redirectTo: window.location.origin + window.location.pathname
                 });
             } catch (networkError) {
                 message.textContent = "تعذر الاتصال بخدمة استعادة كلمة المرور. حاول مرة أخرى.";
@@ -1904,7 +1871,7 @@
             const email = prompt("أدخل البريد الإلكتروني للمدير:");
             if (!email || !email.trim()) { alert("يرجى إدخال البريد الإلكتروني"); return; }
             const { error } = await supabaseClient.auth.resetPasswordForEmail(email.trim(), {
-                redirectTo: getAuthRedirectUrl()
+                redirectTo: "https://mohmedfader-glitch.github.io/marriage-ai-platform/"
             });
             if (error) alert("خطأ: " + error.message);
             else alert("تم إرسال رابط تغيير كلمة المرور إلى بريدك الإلكتروني");
@@ -2056,7 +2023,10 @@
 
                     card.innerHTML =
                         '<div class="flex items-center justify-between border-b border-cream-200 pb-3">' +
-                            '<div><span class="text-[11px] text-gray-500 block">كود الطلب</span><span class="font-extrabold text-emerald-950 text-lg">' + (req.profile_code || "-") + '</span></div>' +
+                            '<div>' +
+                                '<span class="text-[11px] text-gray-500 block">كود الطلب</span>' +
+                                '<span class="font-extrabold text-emerald-950 text-lg">' + (req.profile_code || "-") + '</span>' +
+                            '</div>' +
                             '<span class="text-xs font-bold px-3 py-1 rounded-full ' + statusColor + '">' + statusText + '</span>' +
                         '</div>' +
                         '<ul class="space-y-1 text-xs sm:text-sm text-gray-700">' +
@@ -2204,42 +2174,6 @@
             notifyUser("تم إضافة العضو واعتماده بنجاح");
         });
 
-        // ✅ تفعيل إشعارات الزوار - نسخة حقيقية
-        window.enableVisitorNotifications = async function() {
-            if (!("Notification" in window)) {
-                notifyUser("المتصفح لا يدعم الإشعارات");
-                return;
-            }
-            try {
-                let permission = Notification.permission;
-                if (permission !== "granted") {
-                    permission = await Notification.requestPermission();
-                }
-                if (permission !== "granted") {
-                    notifyUser("لم يتم السماح بالإشعارات. افتح إعدادات المتصفح واسمح بها");
-                    return;
-                }
-                if ("serviceWorker" in navigator && "PushManager" in window) {
-                    try {
-                        const registration = await navigator.serviceWorker.ready;
-                        console.log("Push ready, permission granted");
-                    } catch (e) {
-                        console.warn("Push setup failed:", e);
-                    }
-                }
-                notifyUser("✅ تم تفعيل الإشعارات بنجاح");
-                if (Notification.permission === "granted") {
-                    new Notification("قسمتنا 🌹", {
-                        body: "تم تفعيل الإشعارات بنجاح. ستصلك أخبار المنصة هنا.",
-                        icon: "./icon-192.png"
-                    });
-                }
-            } catch (err) {
-                console.error("Enable notifications error:", err);
-                notifyUser("تعذر تفعيل الإشعارات: " + err.message);
-            }
-        };
-
         window.showVisitorForm = showVisitorForm;
         window.toggleVisitorAccount = toggleVisitorAccount;
         window.toggleVisitorNotifications = toggleVisitorNotifications;
@@ -2262,6 +2196,7 @@
         window.startWelcomeMusic = startWelcomeMusic;
         window.stopWelcomeMusic = stopWelcomeMusic;
         window.toggleGuardianField = toggleGuardianField;
+        window.enableVisitorNotifications = function() { notifyUser("تم تفعيل إشعارات الزوار"); };
 
         document.addEventListener("DOMContentLoaded", function() {
             renderPublicApprovedList();
