@@ -1350,46 +1350,34 @@
             var container = document.getElementById(targetContainerId || "public-approved-grid");
             var activeFilter = filterOverride || currentPublicFilter;
             if (!container) return;
+
             container.innerHTML = '<div class="col-span-full text-center py-6 text-gray-500">جارٍ تحميل الحالات المعتمدة...</div>';
 
             try {
-                var result = await supabaseClient.rpc("get_public_approved_guest_profiles");
+                // استخدام الدالة الآمنة التي لا تُرجع التفاصيل الشخصية الإضافية.
+                var result = await supabaseClient.rpc("get_public_approved_guest_profiles_safe");
                 if (result.error) throw result.error;
 
-                function getSpecValue(specs, label) {
-                    if (!specs) return "";
-                    var escaped = label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-                    var pattern = new RegExp("(?:^|\\n|\\r)\\s*" + escaped + "\\s*[:：-]\\s*([^\\n\\r]+)", "i");
-                    var match = String(specs).match(pattern);
-                    return match ? match[1].trim() : "";
-                }
-
+                // لا نحتفظ في بطاقات الزوار إلا بالبيانات الأساسية المسموح بعرضها.
                 var guestRecords = (result.data || []).map(function(item) {
-                    var specsText = item.specs || "";
                     return {
                         code: item.profile_code,
-                        displayName: item.display_name || "",
                         gender: item.gender,
                         age: item.age,
                         city: item.city || item.governorate || "",
                         work: item.work || "",
-                        maritalStatus: item.marital_status || "",
-                        religion: item.religion || "",
-                        specs: specsText,
-                        height: item.height || getSpecValue(specsText, "الطول"),
-                        weight: item.weight || getSpecValue(specsText, "الوزن"),
-                        skinTone: item.skin_tone || getSpecValue(specsText, "لون البشرة"),
-                        job: item.job || getSpecValue(specsText, "الوظيفة"),
-                        country: item.country || getSpecValue(specsText, "البلد"),
-                        area: item.area || getSpecValue(specsText, "المنطقة"),
-                        fatherJob: item.father_job || getSpecValue(specsText, "وظيفة الوالد"),
-                        motherJob: item.mother_job || getSpecValue(specsText, "وظيفة الوالدة"),
-                        childrenCount: item.children_count || getSpecValue(specsText, "عدد الأولاد")
+                        maritalStatus: item.marital_status || ""
                     };
                 });
 
-                guestRecords.forEach(function(item) { item.city = item.city || item.governorate || ""; });
-                var localRecords = loadRecords().filter(function(item) { return item.status === "approved"; });
+                guestRecords.forEach(function(item) {
+                    item.city = item.city || item.governorate || "";
+                });
+
+                // الاحتفاظ بالحالات المعتمدة القديمة من السجل المحلي، مع عرض الحقول الأساسية فقط.
+                var localRecords = loadRecords().filter(function(item) {
+                    return item.status === "approved";
+                });
                 var allRecords = guestRecords.concat(localRecords);
 
                 var seen = {};
@@ -1408,7 +1396,8 @@
 
                 filtered.forEach(function(item) {
                     var isMale = item.gender === "male";
-                    var msg = "السلام عليكم ورحمة الله إدارة منصة قسمتنا،\n" +
+                    var msg = "السلام عليكم ورحمة الله إدارة منصة قسمتنا،
+" +
                         "أرغب في طلب ترشيح وتواصل شرعي بخصوص الحالة صاحبة الكود السري: *" + item.code + "*.";
                     var waHref = "https://wa.me/" + ADMIN_WA_NUMBER + "?text=" + encodeURIComponent(msg);
 
@@ -1421,7 +1410,7 @@
 
                     var code = document.createElement("span");
                     code.className = "font-extrabold text-emerald-950 text-base";
-                    code.textContent = "الكود السري: " + item.code;
+                    code.textContent = "الكود السري: " + (item.code || "");
 
                     var gender = document.createElement("span");
                     gender.className = "text-xs font-bold px-3 py-1 rounded-full " + (isMale ? "bg-emerald-900 text-white" : "bg-gold-500 text-white");
@@ -1434,18 +1423,8 @@
                     list.className = "space-y-1.5 text-xs sm:text-sm text-gray-700 mb-3";
                     var fields = [
                         ["السن والحالة", (item.age || "") + " سنة (" + (item.maritalStatus || "") + ")"],
-                        ["المحافظة", item.city],
-                        ["المنطقة", item.area],
-                        ["المؤهل", item.work],
-                        ["الوظيفة", item.job],
-                        ["الالتزام", item.religion],
-                        ["الطول", item.height ? item.height + " سم" : ""],
-                        ["الوزن", item.weight ? item.weight + " كجم" : ""],
-                        ["لون البشرة", item.skinTone],
-                        ["البلد", item.country],
-                        ["وظيفة الوالد", item.fatherJob],
-                        ["وظيفة الوالدة", item.motherJob],
-                        ["عدد الأولاد", item.childrenCount]
+                        ["المحافظة", item.city || ""],
+                        ["المؤهل / العمل", item.work || ""]
                     ];
 
                     fields.forEach(function(pair) {
