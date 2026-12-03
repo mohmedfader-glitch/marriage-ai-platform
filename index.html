@@ -151,16 +151,10 @@
 
                     <div id="visitor-notifications-panel" class="hidden absolute top-full right-0 mt-3 w-72 sm:w-80 bg-white border border-emerald-100 rounded-2xl shadow-xl z-50 p-4 text-right">
                         <h3 class="font-extrabold text-emerald-950 text-base mb-3">إشعاراتك 🔔</h3>
-                        <div id="visitor-notifications-list" class="text-sm text-gray-600 space-y-3">
-                            <div class="bg-emerald-50 border border-emerald-100 rounded-xl p-3">
-                                <p class="font-extrabold text-emerald-900 mb-1">أهلاً بك في منصة قسمتنا 🌹</p>
-                                <p class="text-xs text-gray-600">نسعد بانضمامك إلينا، ونتمنى لك رحلة موفقة في التوافق والزواج الشرعي.</p>
-                                <p class="text-[10px] text-gray-400 mt-2">رسالة ترحيبية</p>
+                        <div id="visitor-notifications-list" class="text-sm text-gray-600 space-y-3" aria-live="polite">
+                            <div class="bg-emerald-50 border border-emerald-100 rounded-xl p-3 text-center">
+                                جارٍ تحميل إشعاراتك...
                             </div>
-                            <button type="button" onclick="enableVisitorNotifications()" class="w-full bg-emerald-900 hover:bg-emerald-950 text-white font-bold py-3 px-3 rounded-xl shadow transition">
-                                🔔 تفعيل إشعارات الجهاز
-                            </button>
-                            <p class="text-[11px] text-gray-500 text-center">فعّل الإشعارات لتصلك أخبار منصة قسمتنا على جهازك.</p>
                         </div>
                     </div>
                 </div>
@@ -932,15 +926,143 @@
             }, 50);
         }
 
-        function toggleVisitorNotifications() {
+        function updateVisitorNotificationCount(number) {
+            var badge = document.getElementById("visitor-notifications-count");
+            if (!badge) return;
+            var total = Number(number) || 0;
+            badge.textContent = total > 99 ? "99+" : String(total);
+            badge.classList.toggle("hidden", total === 0);
+        }
+
+        function showVisitorNotificationMessage(message, isError) {
+            var list = document.getElementById("visitor-notifications-list");
+            if (!list) return;
+            list.replaceChildren();
+            var item = document.createElement("div");
+            item.className = "rounded-xl border p-3 text-center " +
+                (isError ? "border-red-200 bg-red-50 text-red-700" : "border-emerald-100 bg-emerald-50 text-gray-600");
+            item.textContent = message;
+            list.appendChild(item);
+        }
+
+        async function loadVisitorNotifications(markAsRead) {
+            var list = document.getElementById("visitor-notifications-list");
+            if (!list) return;
+
+            if (!supabaseClient) {
+                showVisitorNotificationMessage("خدمة الإشعارات غير متاحة حاليًا.", true);
+                return;
+            }
+
+            try {
+                var userResult = await supabaseClient.auth.getUser();
+                if (userResult.error) throw userResult.error;
+                var user = userResult.data && userResult.data.user;
+
+                if (!user) {
+                    updateVisitorNotificationCount(0);
+                    list.replaceChildren();
+                    var guestMessage = document.createElement("div");
+                    guestMessage.className = "rounded-xl border border-emerald-100 bg-emerald-50 p-3 text-center";
+                    guestMessage.textContent = "سجّل الدخول إلى حسابك لمتابعة إشعاراتك الخاصة.";
+                    list.appendChild(guestMessage);
+                    var loginButton = document.createElement("button");
+                    loginButton.type = "button";
+                    loginButton.className = "w-full rounded-xl bg-emerald-900 px-3 py-3 font-bold text-white";
+                    loginButton.textContent = "تسجيل الدخول";
+                    loginButton.addEventListener("click", function () {
+                        var panel = document.getElementById("visitor-notifications-panel");
+                        if (panel) panel.classList.add("hidden");
+                        var bell = document.getElementById("visitor-notifications-btn");
+                        if (bell) bell.setAttribute("aria-expanded", "false");
+                        toggleVisitorAccount();
+                    });
+                    list.appendChild(loginButton);
+                    return;
+                }
+
+                var result = await supabaseClient
+                    .from("notifications")
+                    .select("id,title,message,notification_type,is_read,created_at")
+                    .eq("user_id", user.id)
+                    .order("created_at", { ascending: false })
+                    .limit(50);
+
+                if (result.error) throw result.error;
+
+                var notifications = result.data || [];
+                var unread = notifications.filter(function (item) { return !item.is_read; });
+                updateVisitorNotificationCount(unread.length);
+                list.replaceChildren();
+
+                if (!notifications.length) {
+                    var empty = document.createElement("div");
+                    empty.className = "rounded-xl border border-emerald-100 bg-emerald-50 p-3 text-center";
+                    empty.textContent = "لا توجد إشعارات جديدة حتى الآن 🌷";
+                    list.appendChild(empty);
+                    return;
+                }
+
+                notifications.forEach(function (notification) {
+                    var card = document.createElement("div");
+                    card.className = "rounded-xl border p-3 " +
+                        (notification.is_read ? "border-gray-100 bg-gray-50" : "border-emerald-200 bg-emerald-50");
+
+                    var title = document.createElement("p");
+                    title.className = "mb-1 font-extrabold text-emerald-950";
+                    title.textContent = notification.title || "إشعار من قسمتنا";
+
+                    var message = document.createElement("p");
+                    message.className = "text-sm leading-6 text-gray-700";
+                    message.textContent = notification.message || "";
+
+                    var date = document.createElement("p");
+                    date.className = "mt-2 text-xs text-gray-400";
+                    date.textContent = notification.created_at
+                        ? new Date(notification.created_at).toLocaleString("ar-EG")
+                        : "";
+
+                    card.appendChild(title);
+                    card.appendChild(message);
+                    card.appendChild(date);
+                    list.appendChild(card);
+                });
+
+                if (markAsRead && unread.length) {
+                    var unreadIds = unread.map(function (item) { return item.id; });
+                    var updateResult = await supabaseClient
+                        .from("notifications")
+                        .update({ is_read: true })
+                        .eq("user_id", user.id)
+                        .in("id", unreadIds);
+
+                    if (updateResult.error) throw updateResult.error;
+                    updateVisitorNotificationCount(0);
+                    notifications.forEach(function (item) { item.is_read = true; });
+                    Array.from(list.children).forEach(function (card) {
+                        card.classList.remove("border-emerald-200", "bg-emerald-50");
+                        card.classList.add("border-gray-100", "bg-gray-50");
+                    });
+                }
+            } catch (error) {
+                console.error("Visitor notifications error:", error);
+                showVisitorNotificationMessage("تعذر تحميل الإشعارات الآن. حاول مرة أخرى.", true);
+            }
+        }
+
+        async function toggleVisitorNotifications() {
             var panel = document.getElementById("visitor-notifications-panel");
             var button = document.getElementById("visitor-notifications-btn");
-            var count = document.getElementById("visitor-notifications-count");
             if (!panel || !button) return;
+
             var isOpening = panel.classList.contains("hidden");
             panel.classList.toggle("hidden");
             button.setAttribute("aria-expanded", isOpening ? "true" : "false");
-            if (isOpening && count) count.classList.add("hidden");
+
+            if (isOpening) {
+                showVisitorNotificationMessage("جارٍ تحميل إشعاراتك...");
+                await loadVisitorNotifications(true);
+            }
         }
 
         // ============ الموسيقى الهادئة بعد تسجيل الدخول ============
@@ -2174,10 +2296,9 @@
         window.startWelcomeMusic = startWelcomeMusic;
         window.stopWelcomeMusic = stopWelcomeMusic;
         window.toggleGuardianField = toggleGuardianField;
-        window.enableVisitorNotifications = function() { notifyUser("تم تفعيل إشعارات الزوار"); };
-
         document.addEventListener("DOMContentLoaded", function() {
             renderPublicApprovedList();
+            loadVisitorNotifications(false);
         });
     </script>
 </body>
