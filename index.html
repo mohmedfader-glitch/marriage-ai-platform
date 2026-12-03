@@ -340,6 +340,7 @@ body {
                     <div id="visitor-account-panel" class="hidden mt-5 text-right">
                         <div class="space-y-3 text-right">
 
+                            <div id="visitor-registration-fields" class="hidden space-y-3">
                             <div>
                                 <label for="visitor-display-name" class="block text-sm font-bold text-emerald-950 mb-1">
                                     الاسم بالكامل
@@ -379,6 +380,19 @@ body {
                             </div>
 
                             <div>
+                                <label for="visitor-birth-date" class="block text-sm font-bold text-emerald-950 mb-1">
+                                    تاريخ الميلاد
+                                </label>
+                                <input
+                                    id="visitor-birth-date"
+                                    type="date"
+                                    autocomplete="bday"
+                                    class="w-full p-3 rounded-xl border border-gray-300 bg-white text-left"
+                                    dir="ltr">
+                            </div>
+                            </div>
+
+                            <div>
                                 <label for="visitor-email" class="block text-sm font-bold text-emerald-950 mb-1">
                                     البريد الإلكتروني
                                 </label>
@@ -406,7 +420,7 @@ body {
                                     dir="ltr">
                             </div>
 
-                            <div>
+                            <div id="visitor-confirm-password-wrap" class="hidden">
                                 <label for="visitor-password-confirm" class="block text-sm font-bold text-emerald-950 mb-1">
                                     تأكيد كلمة المرور
                                 </label>
@@ -419,6 +433,7 @@ body {
                                     placeholder="أعد كتابة كلمة المرور"
                                     class="w-full p-3 rounded-xl border border-gray-300 bg-white text-left"
                                     dir="ltr">
+                            </div>
                             </div>
 
                             <div class="mt-5 space-y-4">
@@ -448,7 +463,8 @@ body {
                                 <div class="flex items-center justify-center gap-6 text-sm font-bold">
                                     <button
                                         type="button"
-                                        onclick="visitorSignUp()"
+                                        onclick="toggleRegistrationFields()"
+                                        id="visitor-signup-toggle-btn"
                                         class="text-emerald-800 hover:text-emerald-950 underline">
                                         إنشاء حساب جديد
                                     </button>
@@ -524,7 +540,7 @@ body {
 
                     <button
                         type="button"
-                        onclick="showVisitorForm()"
+                        onclick="showCompatibilityQuestions()"
                         class="w-full sm:w-auto bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-lg px-10 py-4 rounded-2xl shadow-lg transition">
                         ابدأ رحلة التوافق 💚
                     </button>
@@ -547,7 +563,76 @@ body {
                     <p class="text-xs sm:text-sm text-gray-600 mt-1">أدخل بياناتك بدقة؛ فور الإرسال ستحصل على كودك السري وتظهر لك الحالات المتوافقة المعتمدة من الإدارة.</p>
                 </div>
 
-                <div id="visitor-form-panel" class="hidden">
+                        <!-- رحلة قسمتنا الترفيهية والشخصية -->
+        <section id="visitor-journey-questions" class="hidden max-w-3xl mx-auto my-8 px-4">
+            <div class="bg-white rounded-3xl border border-emerald-100 shadow-xl overflow-hidden">
+                <div class="bg-gradient-to-br from-emerald-950 via-emerald-800 to-emerald-700 text-white text-center p-7 sm:p-9">
+                    <div class="text-5xl mb-3">🌿 💚 🌷</div>
+                    <p class="text-gold-300 font-bold text-sm">رحلة خاصة بك في قسمتنا</p>
+                    <h3 class="text-2xl sm:text-3xl font-extrabold mt-2">خلينا نتعرف عليك.. ونبتسم معاك!</h3>
+                    <p class="text-emerald-50 mt-3 leading-7">أسئلة خفيفة عن شخصيتك وهواياتك وأحلامك، ومعاها شوية مواقف مرحة. إجاباتك الشخصية سرية.</p>
+                </div>
+                <div class="p-5 sm:p-8">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+                        <span class="text-sm font-bold text-emerald-900">🎵 موسيقى رومانسية هادئة (اختياري)</span>
+                        <button type="button" id="journey-music-toggle" onclick="toggleJourneyMusic()" class="px-4 py-2 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-900 font-bold text-sm">▶ تشغيل الموسيقى</button>
+                    </div>
+                    <form id="visitor-journey-form" class="space-y-6" onsubmit="submitCompatibilityQuestions(event)">
+                        <div class="rounded-2xl bg-emerald-50 border border-emerald-100 p-4">
+                            <h4 class="font-extrabold text-emerald-950 text-lg mb-4">🌸 أولًا: مين أنت؟</h4>
+                            <label class="block text-sm font-bold text-emerald-950 mb-2" for="journey-hobby">1. بتحب تقضي وقت فراغك في إيه؟</label>
+                            <select id="journey-hobby" required class="w-full p-3 rounded-xl border border-gray-300 bg-white"><option value="">اختار الأقرب ليك</option><option>القراءة والتعلم 📚</option><option>الخروج والفسح والسفر 🌍</option><option>الرياضة والحركة ⚽</option><option>الطبخ والفنون والهوايات 🎨</option><option>قعدة عائلية أو مع الأصدقاء ☕</option><option>الهدوء والأفلام والموسيقى 🎬</option></select>
+                            <label class="block text-sm font-bold text-emerald-950 mt-4 mb-2" for="journey-personality">2. أصحابك غالبًا يوصفوك بإيه؟</label>
+                            <select id="journey-personality" required class="w-full p-3 rounded-xl border border-gray-300 bg-white"><option value="">اختار صفة قريبة منك</option><option>هادي وبحب أسمع ❤️</option><option>مرح وبحب أضحك اللي حواليا 😂</option><option>عملي وبحب التنظيم 🎯</option><option>اجتماعي وبحب اللمة 🤝</option><option>حساس وبهتم بالتفاصيل 🌷</option></select>
+                            <label class="block text-sm font-bold text-emerald-950 mt-4 mb-2" for="journey-happy">3. إيه أبسط حاجة ممكن تحسّن يومك؟</label>
+                            <input id="journey-happy" required maxlength="180" class="w-full p-3 rounded-xl border border-gray-300" placeholder="كلمة حلوة، مكالمة، قهوة، إنجاز صغير...">
+                        </div>
+                        <div class="rounded-2xl bg-amber-50 border border-amber-100 p-4">
+                            <h4 class="font-extrabold text-emerald-950 text-lg mb-4">✨ ثانيًا: أحلامك وطموحاتك</h4>
+                            <label class="block text-sm font-bold text-emerald-950 mb-2" for="journey-dream">4. إيه حلم نفسك تحققه؟</label>
+                            <textarea id="journey-dream" required rows="2" maxlength="500" class="w-full p-3 rounded-xl border border-gray-300" placeholder="احكيلنا عن حلم مهم بالنسبالك..."></textarea>
+                            <label class="block text-sm font-bold text-emerald-950 mt-4 mb-2" for="journey-future">5. تتمنى حياتك تكون عاملة إزاي بعد خمس سنين؟</label>
+                            <select id="journey-future" required class="w-full p-3 rounded-xl border border-gray-300 bg-white"><option value="">اختار تصورك</option><option>أسرة مستقرة وبيت مليان مودة 🏡</option><option>نجاح في شغلي أو مشروعي 🚀</option><option>توازن بين الأسرة والعمل والسفر 🌍</option><option>راحة نفسية وقرب من ربنا 🌿</option><option>كل ده مع بعض بإذن الله ❤️</option></select>
+                            <label class="block text-sm font-bold text-emerald-950 mt-4 mb-2" for="journey-proud">6. إيه حاجة عملتها وفخور بنفسك بسببها؟</label>
+                            <input id="journey-proud" required maxlength="250" class="w-full p-3 rounded-xl border border-gray-300" placeholder="حتى لو إنجاز بسيط بالنسبة لغيرك...">
+                        </div>
+                        <div class="rounded-2xl bg-rose-50 border border-rose-100 p-4">
+                            <h4 class="font-extrabold text-emerald-950 text-lg mb-4">❤️ ثالثًا: لغة القلب</h4>
+                            <label class="block text-sm font-bold text-emerald-950 mb-2" for="journey-love">7. إيه أكتر حاجة بتحسسك بالاهتمام؟</label>
+                            <select id="journey-love" required class="w-full p-3 rounded-xl border border-gray-300 bg-white"><option value="">اختار إجابتك</option><option>الكلام الحلو والتقدير 💌</option><option>الأفعال والمواقف وقت الشدة 🤝</option><option>الوقت والاهتمام والسؤال 🌷</option><option>المشاركة والضحك سوا 😄</option><option>كل حاجة صادقة وبسيطة ❤️</option></select>
+                            <label class="block text-sm font-bold text-emerald-950 mt-4 mb-2" for="journey-marriage">8. من وجهة نظرك، إيه سر نجاح الحياة الزوجية؟</label>
+                            <select id="journey-marriage" required class="w-full p-3 rounded-xl border border-gray-300 bg-white"><option value="">اختار رأيك</option><option>الاحترام والتفاهم</option><option>الصدق والثقة</option><option>الرحمة والصبر</option><option>التعاون وتحمل المسؤولية</option><option>كل ما سبق</option></select>
+                        </div>
+                        <div class="rounded-2xl bg-sky-50 border border-sky-100 p-4">
+                            <h4 class="font-extrabold text-emerald-950 text-lg mb-4">😂 رابعًا: وقت المرح والمداعبة</h4>
+                            <label class="block text-sm font-bold text-emerald-950 mb-2" for="journey-fun1">9. لو صحيت لقيت نفسك مشهور، أول حاجة هتعملها إيه؟</label>
+                            <select id="journey-fun1" required class="w-full p-3 rounded-xl border border-gray-300 bg-white"><option value="">اختار بسرعة 😄</option><option>أعمل قهوة وأستوعب الصدمة ☕</option><option>أكلم أهلي وأقولهم بقيت مشهور 😂</option><option>أستخبى من الكاميرات 🙈</option><option>أبدأ أحقق أحلامي فورًا 🚀</option></select>
+                            <label class="block text-sm font-bold text-emerald-950 mt-4 mb-2" for="journey-fun2">10. لو حد قالك: «عايز أقولك حاجة بس متزعلش».. تعمل إيه؟</label>
+                            <select id="journey-fun2" required class="w-full p-3 rounded-xl border border-gray-300 bg-white"><option value="">اختار رد فعلك 😂</option><option>أقول اتفضل وقلبي يدق 😅</option><option>أجيب فشار وأستعد 🍿</option><option>أقوله خلاص زعلت من دلوقتي 😂</option><option>أقول خليها لبكرة 🙈</option></select>
+                            <label class="block text-sm font-bold text-emerald-950 mt-4 mb-2" for="journey-fun3">11. لو معاك مصباح سحري، أول أمنية هتطلبها إيه؟</label>
+                            <input id="journey-fun3" required maxlength="180" class="w-full p-3 rounded-xl border border-gray-300" placeholder="ممنوع تقول ثلاث أمنيات في أمنية واحدة 😄">
+                        </div>
+                        <p class="text-xs text-gray-500 leading-6">🔒 إجاباتك محفوظة في حسابك بشكل خاص، ولا تظهر في ملفات المرشحين أو للزوار. الاختبار للمتعة والتعرّف على اهتماماتك، وليس تقييمًا أو شرطًا للقبول.</p>
+                        <p id="journey-questions-message" class="text-sm" aria-live="polite"></p>
+                        <button id="journey-questions-submit" type="submit" class="w-full bg-emerald-800 hover:bg-emerald-900 text-white font-extrabold py-4 rounded-xl shadow">احفظ إجاباتي واكتشف النتيجة 🌟</button>
+                    </form>
+                    <div id="journey-result" class="hidden mt-6 rounded-2xl bg-gradient-to-br from-emerald-50 to-rose-50 border border-emerald-100 p-6 text-center">
+                        <div class="text-4xl mb-2">🎉 💚 🎉</div>
+                        <h4 class="text-xl font-extrabold text-emerald-950">وصلنا لنهاية جولتنا الجميلة!</h4>
+                        <p id="journey-result-text" class="text-gray-700 leading-7 mt-3"></p>
+                        <button type="button" onclick="return continueToJourneyCandidates(event)" class="mt-5 w-full bg-emerald-800 hover:bg-emerald-900 text-white font-extrabold py-4 rounded-xl">تابع رحلة التوافق وشاهد المرشحين 💍</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="visitor-journey-candidates" class="hidden max-w-7xl mx-auto my-8 px-4">
+            <div class="bg-white rounded-3xl border border-emerald-100 shadow-lg p-6 sm:p-8">
+                <div class="text-center mb-6"><h3 class="text-2xl font-extrabold text-emerald-950">المرشحون المعتمدون لك</h3><p class="text-sm text-gray-600 mt-2">نعرض لك ملفات الجنس الآخر المعتمدة فقط، دون أسماء حقيقية أو أرقام هواتف.</p></div>
+                <div id="journey-approved-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            </div>
+        </section>
+
+<div id="visitor-form-panel" class="hidden">
                     <div class="bg-white rounded-3xl shadow-xl border border-cream-200 overflow-hidden">
 
                         <div class="bg-emerald-900 px-6 py-4 text-white flex items-center justify-between">
@@ -1317,6 +1402,133 @@ body {
             }
         }
 
+        // موسيقى رومانسية أصلية مولدة داخل المتصفح؛ لا تحتاج ملفًا خارجيًا.
+        let journeyAudioContext = null;
+        let journeyMusicTimer = null;
+        let journeyMusicStep = 0;
+        function toggleJourneyMusic() {
+            const button = document.getElementById("journey-music-toggle");
+            if (journeyMusicTimer) {
+                clearInterval(journeyMusicTimer);
+                journeyMusicTimer = null;
+                if (button) button.textContent = "▶ تشغيل الموسيقى";
+                return;
+            }
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) throw new Error("المتصفح لا يدعم تشغيل الموسيقى.");
+                journeyAudioContext = journeyAudioContext || new AudioCtx();
+                journeyAudioContext.resume();
+                const notes = [261.63, 329.63, 392.00, 329.63, 293.66, 349.23, 440.00, 349.23];
+                const playNote = () => {
+                    if (!journeyAudioContext) return;
+                    const now = journeyAudioContext.currentTime;
+                    const osc = journeyAudioContext.createOscillator();
+                    const gain = journeyAudioContext.createGain();
+                    osc.type = "sine";
+                    osc.frequency.value = notes[journeyMusicStep % notes.length];
+                    gain.gain.setValueAtTime(0.0001, now);
+                    gain.gain.exponentialRampToValueAtTime(0.035, now + 0.08);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.85);
+                    osc.connect(gain); gain.connect(journeyAudioContext.destination);
+                    osc.start(now); osc.stop(now + 0.9);
+                    journeyMusicStep++;
+                };
+                playNote();
+                journeyMusicTimer = setInterval(playNote, 650);
+                if (button) button.textContent = "⏸ إيقاف الموسيقى";
+            } catch (error) {
+                alert(error.message || "تعذر تشغيل الموسيقى على هذا المتصفح.");
+            }
+        }
+
+        // عرض الرحلة الترفيهية للعضو المسجل فقط.
+        function showCompatibilityQuestions() {
+            supabaseClient.auth.getUser().then(function(result) {
+                if (result.error || !result.data.user) {
+                    alert("سجل الدخول أولاً لبدء رحلتك.");
+                    toggleVisitorAccount();
+                    return;
+                }
+                var welcome = document.getElementById("visitor-welcome-panel");
+                var questions = document.getElementById("visitor-journey-questions");
+                var candidates = document.getElementById("visitor-journey-candidates");
+                var resultBox = document.getElementById("journey-result");
+                if (welcome) welcome.classList.add("hidden");
+                if (candidates) candidates.classList.add("hidden");
+                if (resultBox) resultBox.classList.add("hidden");
+                if (questions) {
+                    questions.classList.remove("hidden");
+                    questions.scrollIntoView({ behavior: "smooth", block: "start" });
+                }
+            }).catch(function(error) { console.error("Journey start error:", error); alert("تعذر بدء الرحلة. حاول تسجيل الدخول مرة أخرى."); });
+        }
+
+        async function submitCompatibilityQuestions(event) {
+            event.preventDefault();
+            var message = document.getElementById("journey-questions-message");
+            var button = document.getElementById("journey-questions-submit");
+            const fieldIds = ["journey-hobby", "journey-personality", "journey-happy", "journey-dream", "journey-future", "journey-proud", "journey-love", "journey-marriage", "journey-fun1", "journey-fun2", "journey-fun3"];
+            var answers = {};
+            fieldIds.forEach(function(id) { const el = document.getElementById(id); answers[id.replace("journey-", "")] = el ? el.value.trim() : ""; });
+            answers.submitted_at = new Date().toISOString();
+            if (fieldIds.some(function(id) { return !answers[id.replace("journey-", "")]; })) {
+                message.textContent = "لسه فيه إجابة ناقصة، كمّل الجولة براحتك 😊";
+                message.style.color = "#dc2626";
+                return;
+            }
+            if (button) { button.disabled = true; button.textContent = "بنحفظ إجاباتك..."; }
+            try {
+                var authResult = await supabaseClient.auth.getUser();
+                if (authResult.error) throw authResult.error;
+                var user = authResult.data.user;
+                if (!user) throw new Error("انتهت جلسة الدخول. سجل الدخول مرة أخرى.");
+                var role = user.user_metadata && user.user_metadata.role;
+                if (!["groom", "bride"].includes(role)) throw new Error("نوع الحساب غير محدد. أكمل بيانات حسابك أولاً.");
+                var update = await supabaseClient.auth.updateUser({ data: { journey_answers: answers } });
+                if (update.error) throw update.error;
+                const resultBox = document.getElementById("journey-result");
+                const resultText = document.getElementById("journey-result-text");
+                const personality = answers.personality || "صاحب شخصية مميزة";
+                const hobby = answers.hobby || "اهتمامات جميلة";
+                if (resultText) resultText.textContent = "واضح إنك " + personality + "، وبتحب " + hobby + ". أحلامك تستاهل السعي، وربنا يكتب لك الخير والونس والراحة في رحلتك القادمة. دي قراءة مرحة من اختياراتك وليست تقييمًا لشخصيتك. 🌷";
+                if (resultBox) { resultBox.classList.remove("hidden"); resultBox.scrollIntoView({ behavior: "smooth", block: "center" }); }
+                if (message) { message.textContent = "تم حفظ إجاباتك بسرية. استمتع بالنتيجة!"; message.style.color = "#047857"; }
+            } catch (error) {
+                message.textContent = "تعذر حفظ الإجابات: " + (error.message || "حدث خطأ غير معروف");
+                message.style.color = "#dc2626";
+            } finally {
+                if (button) { button.disabled = false; button.textContent = "احفظ إجاباتي واكتشف النتيجة 🌟"; }
+            }
+        }
+
+        async function continueToJourneyCandidates(event) {
+            // منع أي إرسال افتراضي أو إعادة تحميل للصفحة عند الضغط على زر المتابعة.
+            if (event) {
+                event.preventDefault();
+                event.stopPropagation();
+            }
+            try {
+                const authResult = await supabaseClient.auth.getUser();
+                if (authResult.error) throw authResult.error;
+                const user = authResult.data.user;
+                if (!user) throw new Error("سجل الدخول أولاً لمتابعة الرحلة.");
+                const role = user.user_metadata && user.user_metadata.role;
+                if (!["groom", "bride"].includes(role)) throw new Error("نوع الحساب غير مكتمل. راجع بيانات حسابك.");
+                const oppositeGender = role === "groom" ? "female" : "male";
+                const questions = document.getElementById("visitor-journey-questions");
+                const candidates = document.getElementById("visitor-journey-candidates");
+                if (questions) questions.classList.add("hidden");
+                if (candidates) {
+                    candidates.classList.remove("hidden");
+                    candidates.scrollIntoView({ behavior: "smooth", block: "start" });
+                }
+                await renderPublicApprovedList(oppositeGender, "journey-approved-grid");
+            } catch (error) {
+                alert(error.message || "تعذر عرض المرشحين الآن.");
+            }
+        }
+
         // فتح استمارة طلب التوافق والزواج الشرعي مباشرة عند الضغط على "ابدأ التقديم الآن"
         function showVisitorForm() {
             const panel = document.getElementById("visitor-form-panel");
@@ -1587,8 +1799,9 @@ body {
             renderPublicApprovedList();
         }
 
-        async function renderPublicApprovedList() {
-            var container = document.getElementById("public-approved-grid");
+        async function renderPublicApprovedList(filterOverride, targetContainerId) {
+            var container = document.getElementById(targetContainerId || "public-approved-grid");
+            var activeFilter = filterOverride || currentPublicFilter;
             if (!container) return;
 
             container.innerHTML =
@@ -1647,8 +1860,8 @@ body {
                     if (seen[key]) return false;
                     seen[key] = true;
 
-                    return currentPublicFilter === "all" ||
-                        item.gender === currentPublicFilter;
+                    return activeFilter === "all" ||
+                        item.gender === activeFilter;
                 });
 
                 container.innerHTML = "";
@@ -1791,20 +2004,23 @@ body {
                     const displayName = profile.display_name || existing.display_name || existing.full_name || existing.name || "";
                     const nickname = profile.nickname || existing.nickname || "";
                     const role = profile.role || existing.role || "";
+                    const birthDate = profile.birth_date || existing.birth_date || "";
 
                     const nameInput = document.getElementById("visitor-display-name");
                     const nicknameInput = document.getElementById("visitor-nickname");
                     const roleInput = document.getElementById("visitor-role");
+                    const birthDateInput = document.getElementById("visitor-birth-date");
                     const emailInput = document.getElementById("visitor-email");
                     if (nameInput && displayName) nameInput.value = displayName;
                     if (nicknameInput && nickname) nicknameInput.value = nickname;
                     if (roleInput) roleInput.value = ["bride", "groom"].includes(role) ? role : "";
+                    if (birthDateInput && birthDate) birthDateInput.value = birthDate;
                     if (emailInput && user.email) emailInput.value = user.email;
 
                     const accountPanel = document.getElementById("visitor-account-panel");
                     const saveButton = document.getElementById("visitor-google-profile-save");
                     const message = document.getElementById("visitor-account-message");
-                    if (displayName && nickname && ["bride", "groom"].includes(role)) {
+                    if (displayName && nickname && ["bride", "groom"].includes(role) && birthDate) {
                         const visitorNameField = document.getElementById("v-name");
                         const welcomeName = document.getElementById("visitor-welcome-name");
                         const formPanel = document.getElementById("visitor-form-panel");
@@ -1819,9 +2035,11 @@ body {
                         }
                     } else {
                         if (accountPanel) accountPanel.classList.remove("hidden");
+                        const registrationFields = document.getElementById("visitor-registration-fields");
+                        if (registrationFields) registrationFields.classList.remove("hidden");
                         if (saveButton) saveButton.classList.remove("hidden");
                         if (message) {
-                            message.textContent = "تم الدخول بجوجل بنجاح. أكمل الاسم والاسم المستعار ونوع الحساب مرة واحدة لحفظ ملفك.";
+                            message.textContent = "أكمل بيانات ملفك لأول مرة: الاسم والاسم المستعار والنوع وتاريخ الميلاد.";
                             message.style.color = "#047857";
                         }
                     }
@@ -1867,10 +2085,11 @@ body {
             const name = document.getElementById("visitor-display-name")?.value.trim() || "";
             const nickname = document.getElementById("visitor-nickname")?.value.trim() || "";
             const role = document.getElementById("visitor-role")?.value || "";
+            const birthDate = document.getElementById("visitor-birth-date")?.value || "";
             const message = document.getElementById("visitor-account-message");
-            if (!name || !nickname || !["bride", "groom"].includes(role)) {
+            if (!name || !nickname || !["bride", "groom"].includes(role) || !birthDate) {
                 if (message) {
-                    message.textContent = "أكمل الاسم بالكامل والاسم المستعار واختر نوع الحساب.";
+                    message.textContent = "أكمل الاسم والاسم المستعار والنوع وتاريخ الميلاد.";
                     message.style.color = "#dc2626";
                 }
                 return;
@@ -1878,7 +2097,7 @@ body {
             const button = document.getElementById("visitor-google-profile-save");
             if (button) { button.disabled = true; button.textContent = "جارٍ حفظ البيانات..."; }
             const { error } = await supabaseClient.auth.updateUser({
-                data: { display_name: name, nickname: nickname, role: role }
+                data: { display_name: name, nickname: nickname, role: role, birth_date: birthDate }
             });
             if (error) {
                 if (message) { message.textContent = "تعذر حفظ البيانات: " + error.message; message.style.color = "#dc2626"; }
@@ -1897,17 +2116,36 @@ body {
             if (welcomePanel) { welcomePanel.classList.remove("hidden"); welcomePanel.scrollIntoView({ behavior: "smooth", block: "start" }); }
         }
 
+        // إظهار حقول إنشاء الحساب عند الضغط على «إنشاء حساب جديد».
+        function toggleRegistrationFields() {
+            const fields = document.getElementById("visitor-registration-fields");
+            const confirmWrap = document.getElementById("visitor-confirm-password-wrap");
+            const button = document.getElementById("visitor-signup-toggle-btn");
+            const message = document.getElementById("visitor-account-message");
+            if (!fields || !confirmWrap) return;
+            const opening = fields.classList.contains("hidden");
+            fields.classList.toggle("hidden", !opening);
+            confirmWrap.classList.toggle("hidden", !opening);
+            if (button) {
+                button.textContent = opening ? "تأكيد إنشاء الحساب" : "إنشاء حساب جديد";
+                button.setAttribute("onclick", opening ? "visitorSignUp()" : "toggleRegistrationFields()");
+            }
+            if (message) message.textContent = opening ? "أكمل بياناتك لإنشاء حساب جديد." : "";
+            if (opening) fields.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+
         // إنشاء حساب مجاني للزائر
         async function visitorSignUp() {
             const nameInput = document.getElementById("visitor-display-name");
             const nicknameInput = document.getElementById("visitor-nickname");
             const roleInput = document.getElementById("visitor-role");
+            const birthDateInput = document.getElementById("visitor-birth-date");
             const emailInput = document.getElementById("visitor-email");
             const passwordInput = document.getElementById("visitor-password");
             const confirmInput = document.getElementById("visitor-password-confirm");
             const message = document.getElementById("visitor-account-message");
 
-            if (!nameInput || !nicknameInput || !roleInput || !emailInput || !passwordInput || !confirmInput || !message) {
+            if (!nameInput || !nicknameInput || !roleInput || !birthDateInput || !emailInput || !passwordInput || !confirmInput || !message) {
                 alert("بعض حقول التسجيل غير موجودة في الصفحة.");
                 return;
             }
@@ -1915,12 +2153,13 @@ body {
             const name = nameInput.value.trim();
             const nickname = nicknameInput.value.trim();
             const role = roleInput.value;
+            const birthDate = birthDateInput.value;
             const email = emailInput.value.trim().toLowerCase();
             const password = passwordInput.value;
             const confirmPassword = confirmInput.value;
 
-            if (!name || !nickname || !role || !email || !password || !confirmPassword) {
-                message.textContent = "من فضلك أكمل جميع البيانات.";
+            if (!name || !nickname || !role || !birthDate || !email || !password || !confirmPassword) {
+                message.textContent = "من فضلك أكمل جميع البيانات، بما فيها تاريخ الميلاد.";
                 message.style.color = "#dc2626";
                 return;
             }
@@ -1969,7 +2208,8 @@ body {
                         data: {
                             display_name: name,
                             nickname: nickname,
-                            role: role
+                            role: role,
+                            birth_date: birthDate
                         },
                         emailRedirectTo: window.location.origin + window.location.pathname
                     }
