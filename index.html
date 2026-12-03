@@ -1211,7 +1211,7 @@
             }
         }
 
-        function showCompatibilityQuestions()     
+        function showCompatibilityQuestions() {
             if (!supabaseClient || !supabaseClient.auth) {
                 alert("خدمة الحسابات غير متاحة حاليًا.");
                 toggleVisitorAccount();
@@ -1235,7 +1235,6 @@
                     questions.scrollIntoView({ behavior: "smooth", block: "start" });
                 }
             }).catch(function(error) { console.error("Journey start error:", error); alert("تعذر بدء الرحلة. حاول تسجيل الدخول مرة أخرى."); });
-        }
         }
 
         async function submitCompatibilityQuestions(event) {
