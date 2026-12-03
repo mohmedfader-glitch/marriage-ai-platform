@@ -810,6 +810,12 @@
 
         var sampleRecords = [];
 
+        const SUPABASE_URL = "https://sgjbfycgelvhatwahxhq.supabase.co";
+        const SUPABASE_ANON_KEY = "sb_publishable_2VKHFXedPqNQXuhombNpSA_hOf1FNU2";
+        const supabaseClient = (window.supabase && typeof window.supabase.createClient === "function")
+            ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+            : null;
+
         function loadRecords() {
             try {
                 var raw = localStorage.getItem(DB_STORAGE_KEY);
@@ -832,6 +838,15 @@
                 console.error("تعذر قراءة الطلبات المحفوظة:", err);
                 return [];
             }
+        }
+
+        function escapeHtml(value) {
+            return String(value == null ? "" : value)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
         }
 
         function saveRecords(list) {
@@ -935,12 +950,14 @@
             var panel = document.getElementById("visitor-account-panel");
             var button = document.getElementById("open-visitor-account-btn");
             if (!panel || !button) return;
-            panel.classList.remove("hidden");
-            button.setAttribute("aria-expanded", "true");
-            button.innerHTML = 'إنشاء حساب أو تسجيل الدخول';
-            window.setTimeout(function() {
-                panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
-            }, 50);
+            var isOpening = panel.classList.contains("hidden");
+            panel.classList.toggle("hidden", !isOpening);
+            button.setAttribute("aria-expanded", isOpening ? "true" : "false");
+            if (isOpening) {
+                window.setTimeout(function() {
+                    panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+                }, 50);
+            }
         }
 
         function updateVisitorNotificationCount(number) {
@@ -1195,6 +1212,11 @@
         }
 
         function showCompatibilityQuestions() {
+            if (!supabaseClient || !supabaseClient.auth) {
+                alert("خدمة الحسابات غير متاحة حاليًا.");
+                toggleVisitorAccount();
+                return;
+            }
             supabaseClient.auth.getUser().then(function(result) {
                 if (result.error || !result.data.user) {
                     alert("سجل الدخول أولاً لبدء رحلتك.");
@@ -1213,6 +1235,7 @@
                     questions.scrollIntoView({ behavior: "smooth", block: "start" });
                 }
             }).catch(function(error) { console.error("Journey start error:", error); alert("تعذر بدء الرحلة. حاول تسجيل الدخول مرة أخرى."); });
+        }
         }
 
         async function submitCompatibilityQuestions(event) {
@@ -1492,6 +1515,9 @@
             container.innerHTML = '<div class="col-span-full text-center py-6 text-gray-500">جارٍ تحميل الحالات المعتمدة...</div>';
 
             try {
+                if (!supabaseClient || typeof supabaseClient.rpc !== "function") {
+                    throw new Error("خدمة قاعدة البيانات غير متاحة حاليًا.");
+                }
                 var result = await supabaseClient.rpc("get_public_approved_guest_profiles_safe");
                 if (result.error) throw result.error;
 
@@ -1589,10 +1615,7 @@
             }
         }
 
-        const SUPABASE_URL = "https://sgjbfycgelvhatwahxhq.supabase.co";
-        const SUPABASE_ANON_KEY = "sb_publishable_2VKHFXedPqNQXuhombNpSA_hOf1FNU2";
-
-        const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        // supabaseClient initialized at top of script
 
         function showPasswordRecoveryPanel() {
             const panel = document.getElementById("reset-password-panel");
@@ -1634,7 +1657,7 @@
             }
         }
 
-        supabaseClient.auth.onAuthStateChange((event, session) => {
+        if (supabaseClient && supabaseClient.auth) { supabaseClient.auth.onAuthStateChange((event, session) => {
             if (event === "PASSWORD_RECOVERY") {
                 if (document.readyState === "loading") {
                     document.addEventListener("DOMContentLoaded", showPasswordRecoveryPanel, { once: true });
@@ -1700,6 +1723,7 @@
                 }, 0);
             }
         });
+        }
 
         async function visitorGoogleSignIn() {
             const message = document.getElementById("visitor-account-message");
@@ -2169,19 +2193,19 @@
                         '<div class="flex items-center justify-between border-b border-cream-200 pb-3">' +
                             '<div>' +
                                 '<span class="text-[11px] text-gray-500 block">كود الطلب</span>' +
-                                '<span class="font-extrabold text-emerald-950 text-lg">' + (req.profile_code || "-") + '</span>' +
+                                '<span class="font-extrabold text-emerald-950 text-lg">' + escapeHtml(req.profile_code || "-") + '</span>' +
                             '</div>' +
-                            '<span class="text-xs font-bold px-3 py-1 rounded-full ' + statusColor + '">' + statusText + '</span>' +
+                            '<span class="text-xs font-bold px-3 py-1 rounded-full ' + statusColor + '">' + escapeHtml(statusText) + '</span>' +
                         '</div>' +
                         '<ul class="space-y-1 text-xs sm:text-sm text-gray-700">' +
-                            '<li><strong>الاسم:</strong> ' + (req.display_name || "-") + '</li>' +
+                            '<li><strong>الاسم:</strong> ' + escapeHtml(req.display_name || "-") + '</li>' +
                             '<li><strong>النوع:</strong> ' + (req.gender === "male" ? "عريس" : "عروس") + '</li>' +
-                            '<li><strong>السن:</strong> ' + (req.age || "-") + '</li>' +
-                            '<li><strong>المحافظة:</strong> ' + (req.governorate || "-") + '</li>' +
-                            '<li><strong>المؤهل/العمل:</strong> ' + (req.work || "-") + '</li>' +
-                            '<li><strong>الحالة:</strong> ' + (req.marital_status || "-") + '</li>' +
-                            '<li><strong>الالتزام:</strong> ' + (req.religion || "-") + '</li>' +
-                            '<li><strong>الهاتف:</strong> <span dir="ltr">' + (req.phone || "-") + '</span></li>' +
+                            '<li><strong>السن:</strong> ' + escapeHtml(req.age || "-") + '</li>' +
+                            '<li><strong>المحافظة:</strong> ' + escapeHtml(req.governorate || "-") + '</li>' +
+                            '<li><strong>المؤهل/العمل:</strong> ' + escapeHtml(req.work || "-") + '</li>' +
+                            '<li><strong>الحالة:</strong> ' + escapeHtml(req.marital_status || "-") + '</li>' +
+                            '<li><strong>الالتزام:</strong> ' + escapeHtml(req.religion || "-") + '</li>' +
+                            '<li><strong>الهاتف:</strong> <span dir="ltr">' + escapeHtml(req.phone || "-") + '</span></li>' +
                         '</ul>';
 
                     var actionsWrap = document.createElement("div");
@@ -2333,15 +2357,15 @@
                 card.className = "bg-white rounded-2xl border border-cream-200 shadow-sm p-5 space-y-3";
                 card.innerHTML =
                     '<div class="flex items-center justify-between border-b border-cream-200 pb-3">' +
-                        '<span class="font-extrabold text-emerald-950 text-lg">' + (r.code || "-") + '</span>' +
-                        '<span class="text-xs font-bold px-3 py-1 rounded-full bg-cream-100 text-emerald-900">' + (r.status || "pending") + '</span>' +
+                        '<span class="font-extrabold text-emerald-950 text-lg">' + escapeHtml(r.code || "-") + '</span>' +
+                        '<span class="text-xs font-bold px-3 py-1 rounded-full bg-cream-100 text-emerald-900">' + escapeHtml(r.status || "pending") + '</span>' +
                     '</div>' +
                     '<ul class="space-y-1 text-xs sm:text-sm text-gray-700">' +
-                        '<li><strong>الاسم:</strong> ' + (r.name || "-") + '</li>' +
+                        '<li><strong>الاسم:</strong> ' + escapeHtml(r.name || "-") + '</li>' +
                         '<li><strong>النوع:</strong> ' + (r.gender === "male" ? "عريس" : "عروس") + '</li>' +
-                        '<li><strong>السن:</strong> ' + (r.age || "-") + '</li>' +
-                        '<li><strong>المحافظة:</strong> ' + (r.city || "-") + '</li>' +
-                        '<li><strong>الهاتف:</strong> <span dir="ltr">' + (r.phone || "-") + '</span></li>' +
+                        '<li><strong>السن:</strong> ' + escapeHtml(r.age || "-") + '</li>' +
+                        '<li><strong>المحافظة:</strong> ' + escapeHtml(r.city || "-") + '</li>' +
+                        '<li><strong>الهاتف:</strong> <span dir="ltr">' + escapeHtml(r.phone || "-") + '</span></li>' +
                     '</ul>';
                 grid.appendChild(card);
             });
