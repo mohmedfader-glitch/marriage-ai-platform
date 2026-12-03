@@ -2141,8 +2141,8 @@
                         '</ul>' +
                         '<div class="flex flex-wrap gap-2 pt-2">' +
                             '<a href="https://wa.me/' + toEgyptianWhatsApp(req.phone) + '" target="_blank" rel="noopener noreferrer" class="bg-green-600 hover:bg-green-700 text-white text-xs font-bold px-3 py-2 rounded-xl">واتساب</a>' +
-                            '<button type="button" onclick="approveRegistrationRequest(' + req.id + ')" class="bg-emerald-900 hover:bg-emerald-950 text-white text-xs font-bold px-3 py-2 rounded-xl">اعتماد</button>' +
-                            '<button type="button" onclick="deleteRegistrationRequest(' + req.id + ')" class="bg-red-600 hover:bg-red-700 text-white text-xs font-bold px-3 py-2 rounded-xl">حذف</button>' +
+                            (req.status === "pending" ? '<button type="button" onclick="approveRegistrationRequest(' + JSON.stringify(req.id) + ')" class="bg-emerald-900 hover:bg-emerald-950 text-white text-xs font-bold px-3 py-2 rounded-xl">اعتماد</button>' : '') +
+                            '<button type="button" onclick="deleteRegistrationRequest(' + JSON.stringify(req.id) + ')" class="bg-red-600 hover:bg-red-700 text-white text-xs font-bold px-3 py-2 rounded-xl">حذف</button>' +
                         '</div>';
                     grid.appendChild(card);
                 });
@@ -2156,13 +2156,22 @@
         window.loadRegistrationRequests = loadRegistrationRequests;
 
         async function approveRegistrationRequest(id) {
+            if (!id) { alert("رقم الطلب غير صحيح"); return; }
             if (!confirm("هل تريد اعتماد هذا الطلب ونشره للزوار؟")) return;
             try {
-                var result = await supabaseClient.from("registration_requests").update({ status: "approved" }).eq("id", id);
+                var result = await supabaseClient.rpc("admin_approve_registration_request", {
+                    p_request_id: id
+                });
                 if (result.error) throw result.error;
-                notifyUser("تم اعتماد الطلب بنجاح");
-                loadRegistrationRequests();
-            } catch (err) { alert("تعذر اعتماد الطلب: " + err.message); }
+                notifyUser("تم اعتماد الطلب بنجاح ونشر الملف العام وإرسال إشعار للعضو");
+                await loadRegistrationRequests();
+                if (typeof renderPublicApprovedList === "function") {
+                    await renderPublicApprovedList();
+                }
+            } catch (err) {
+                console.error("Approve registration request error:", err);
+                alert("تعذر اعتماد الطلب: " + (err.message || "خطأ غير معروف"));
+            }
         }
         window.approveRegistrationRequest = approveRegistrationRequest;
 
