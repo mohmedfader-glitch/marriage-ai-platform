@@ -372,6 +372,7 @@ body {
                                 <select
                                     id="visitor-role"
                                     class="w-full p-3 rounded-xl border border-gray-300 bg-white">
+                                    <option value="" selected disabled>اختر نوع الحساب</option>
                                     <option value="groom">شاب / رجل</option>
                                     <option value="bride">فتاة / سيدة</option>
                                 </select>
@@ -443,9 +444,6 @@ body {
                                     المتابعة باستخدام Google
                                 </button>
 
-                                <p class="text-xs text-gray-500 text-center mt-2">
-                                    قبل المتابعة بجوجل، اكتب اسمك والاسم المستعار واختر نوع الحساب بالأعلى.
-                                </p>
 
                                 <div class="flex items-center justify-center gap-6 text-sm font-bold">
                                     <button
@@ -466,6 +464,14 @@ body {
                                 </div>
 
                             </div>
+
+                            <button
+                                type="button"
+                                id="visitor-google-profile-save"
+                                onclick="saveGoogleProfile()"
+                                class="hidden w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-3 px-4 rounded-xl">
+                                حفظ بيانات الحساب ومتابعة
+                            </button>
 
                             <p id="visitor-account-message"
                                class="text-sm font-bold mt-4"
@@ -1770,49 +1776,39 @@ body {
                 }
             }
 
-            // إكمال إعداد حساب Google بعد الرجوع من صفحة Google.
+            // إكمال تسجيل الدخول باستخدام Google بعد الرجوع إلى الموقع.
             if ((event === "SIGNED_IN" || event === "INITIAL_SESSION") &&
                 session && sessionStorage.getItem("qesmtona_google_pending") === "1") {
-                setTimeout(async function () {
+                setTimeout(function () {
                     const rawProfile = sessionStorage.getItem("qesmtona_google_profile");
                     let profile = {};
-                    try {
-                        profile = rawProfile ? JSON.parse(rawProfile) : {};
-                    } catch (e) {
-                        profile = {};
-                    }
-
+                    try { profile = rawProfile ? JSON.parse(rawProfile) : {}; } catch (e) { profile = {}; }
                     sessionStorage.removeItem("qesmtona_google_pending");
                     sessionStorage.removeItem("qesmtona_google_profile");
 
                     const user = session.user;
                     const existing = user.user_metadata || {};
-                    const displayName = profile.display_name || existing.display_name ||
-                        existing.full_name || existing.name || "";
-                    const nickname = profile.nickname || existing.nickname || displayName || "ضيفنا العزيز";
+                    const displayName = profile.display_name || existing.display_name || existing.full_name || existing.name || "";
+                    const nickname = profile.nickname || existing.nickname || "";
                     const role = profile.role || existing.role || "";
 
+                    const nameInput = document.getElementById("visitor-display-name");
+                    const nicknameInput = document.getElementById("visitor-nickname");
+                    const roleInput = document.getElementById("visitor-role");
+                    const emailInput = document.getElementById("visitor-email");
+                    if (nameInput && displayName) nameInput.value = displayName;
+                    if (nicknameInput && nickname) nicknameInput.value = nickname;
+                    if (roleInput) roleInput.value = ["bride", "groom"].includes(role) ? role : "";
+                    if (emailInput && user.email) emailInput.value = user.email;
+
+                    const accountPanel = document.getElementById("visitor-account-panel");
+                    const saveButton = document.getElementById("visitor-google-profile-save");
+                    const message = document.getElementById("visitor-account-message");
                     if (displayName && nickname && ["bride", "groom"].includes(role)) {
-                        const updateResult = await supabaseClient.auth.updateUser({
-                            data: {
-                                display_name: displayName,
-                                nickname: nickname,
-                                role: role
-                            }
-                        });
-
-                        const message = document.getElementById("visitor-account-message");
-                        if (updateResult.error && message) {
-                            message.textContent = "تم الدخول بجوجل، لكن تعذر حفظ بيانات الملف الشخصي: " + updateResult.error.message;
-                            message.style.color = "#b45309";
-                        }
-
                         const visitorNameField = document.getElementById("v-name");
                         const welcomeName = document.getElementById("visitor-welcome-name");
-                        const accountPanel = document.getElementById("visitor-account-panel");
                         const formPanel = document.getElementById("visitor-form-panel");
                         const welcomePanel = document.getElementById("visitor-welcome-panel");
-
                         if (visitorNameField) visitorNameField.value = displayName;
                         if (welcomeName) welcomeName.textContent = nickname;
                         if (accountPanel) accountPanel.classList.add("hidden");
@@ -1822,60 +1818,39 @@ body {
                             welcomePanel.scrollIntoView({ behavior: "smooth", block: "start" });
                         }
                     } else {
-                        const message = document.getElementById("visitor-account-message");
+                        if (accountPanel) accountPanel.classList.remove("hidden");
+                        if (saveButton) saveButton.classList.remove("hidden");
                         if (message) {
-                            message.textContent = "تم تسجيل الدخول بجوجل. أكمل بيانات الاسم والاسم المستعار ونوع الحساب، ثم تواصل مع الإدارة إذا احتجت تحديثها.";
+                            message.textContent = "تم الدخول بجوجل بنجاح. أكمل الاسم والاسم المستعار ونوع الحساب مرة واحدة لحفظ ملفك.";
                             message.style.color = "#047857";
                         }
-                        const accountPanel = document.getElementById("visitor-account-panel");
-                        if (accountPanel) accountPanel.classList.remove("hidden");
                     }
                 }, 0);
             }
         });
 
-        // تسجيل الدخول أو إنشاء جلسة للزائر باستخدام Google.
+        // تسجيل الدخول مباشرة باستخدام حساب Google دون طلب بيانات مسبقة.
         async function visitorGoogleSignIn() {
-            const name = document.getElementById("visitor-display-name")?.value.trim() || "";
-            const nickname = document.getElementById("visitor-nickname")?.value.trim() || "";
-            const role = document.getElementById("visitor-role")?.value || "";
             const message = document.getElementById("visitor-account-message");
             const button = document.getElementById("visitor-google-signin-btn");
-
-            if (!name || !nickname || !["bride", "groom"].includes(role)) {
-                if (message) {
-                    message.textContent = "اكتب الاسم بالكامل والاسم المستعار، واختر نوع الحساب قبل المتابعة بجوجل.";
-                    message.style.color = "#dc2626";
-                }
-                return;
-            }
-
             if (button) {
                 button.disabled = true;
-                button.textContent = "جارٍ التحويل إلى Google...";
+                button.textContent = "جارٍ فتح Google...";
             }
             if (message) {
-                message.textContent = "سيتم فتح Google لإتمام تسجيل الدخول بأمان...";
+                message.textContent = "جارٍ تحويلك إلى Google لإتمام تسجيل الدخول...";
                 message.style.color = "#047857";
             }
-
             sessionStorage.setItem("qesmtona_google_pending", "1");
-            sessionStorage.setItem("qesmtona_google_profile", JSON.stringify({
-                display_name: name,
-                nickname: nickname,
-                role: role
-            }));
-
-            const { error } = await supabaseClient.auth.signInWithOAuth({
-                provider: "google",
-                options: {
-                    redirectTo: window.location.origin + window.location.pathname
-                }
-            });
-
-            if (error) {
+            sessionStorage.removeItem("qesmtona_google_profile");
+            try {
+                const { error } = await supabaseClient.auth.signInWithOAuth({
+                    provider: "google",
+                    options: { redirectTo: window.location.origin + window.location.pathname }
+                });
+                if (error) throw error;
+            } catch (error) {
                 sessionStorage.removeItem("qesmtona_google_pending");
-                sessionStorage.removeItem("qesmtona_google_profile");
                 if (message) {
                     message.textContent = "تعذر بدء تسجيل الدخول باستخدام Google: " + error.message;
                     message.style.color = "#dc2626";
@@ -1885,6 +1860,41 @@ body {
                     button.innerHTML = '<span>المتابعة باستخدام Google</span>';
                 }
             }
+        }
+
+        // حفظ بيانات الملف الشخصي بعد أول دخول باستخدام Google.
+        async function saveGoogleProfile() {
+            const name = document.getElementById("visitor-display-name")?.value.trim() || "";
+            const nickname = document.getElementById("visitor-nickname")?.value.trim() || "";
+            const role = document.getElementById("visitor-role")?.value || "";
+            const message = document.getElementById("visitor-account-message");
+            if (!name || !nickname || !["bride", "groom"].includes(role)) {
+                if (message) {
+                    message.textContent = "أكمل الاسم بالكامل والاسم المستعار واختر نوع الحساب.";
+                    message.style.color = "#dc2626";
+                }
+                return;
+            }
+            const button = document.getElementById("visitor-google-profile-save");
+            if (button) { button.disabled = true; button.textContent = "جارٍ حفظ البيانات..."; }
+            const { error } = await supabaseClient.auth.updateUser({
+                data: { display_name: name, nickname: nickname, role: role }
+            });
+            if (error) {
+                if (message) { message.textContent = "تعذر حفظ البيانات: " + error.message; message.style.color = "#dc2626"; }
+                if (button) { button.disabled = false; button.textContent = "حفظ بيانات الحساب ومتابعة"; }
+                return;
+            }
+            const visitorNameField = document.getElementById("v-name");
+            const welcomeName = document.getElementById("visitor-welcome-name");
+            const accountPanel = document.getElementById("visitor-account-panel");
+            const formPanel = document.getElementById("visitor-form-panel");
+            const welcomePanel = document.getElementById("visitor-welcome-panel");
+            if (visitorNameField) visitorNameField.value = name;
+            if (welcomeName) welcomeName.textContent = nickname;
+            if (accountPanel) accountPanel.classList.add("hidden");
+            if (formPanel) formPanel.classList.add("hidden");
+            if (welcomePanel) { welcomePanel.classList.remove("hidden"); welcomePanel.scrollIntoView({ behavior: "smooth", block: "start" }); }
         }
 
         // إنشاء حساب مجاني للزائر
