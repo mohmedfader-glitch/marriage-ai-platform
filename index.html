@@ -295,6 +295,16 @@
 
                         <p id="visitor-account-message" class="text-sm font-bold mt-4" role="status" aria-live="polite"></p>
 
+                        <div id="visitor-otp-panel" class="hidden mt-5 rounded-2xl border border-amber-200 bg-amber-50 p-4">
+                            <h3 class="font-extrabold text-emerald-950 mb-2">تأكيد البريد الإلكتروني</h3>
+                            <p class="text-sm text-gray-700 mb-3">أدخل رمز التأكيد المكوّن من 6 أرقام الذي وصل إلى بريدك الإلكتروني.</p>
+                            <label for="visitor-otp-code" class="block text-sm font-bold text-emerald-950 mb-1">رمز التأكيد</label>
+                            <input id="visitor-otp-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="000000" dir="ltr" class="w-full p-3 rounded-xl border border-gray-300 bg-white text-center text-xl tracking-widest">
+                            <button type="button" onclick="verifyVisitorOTP()" class="w-full mt-3 bg-emerald-800 hover:bg-emerald-900 text-white font-extrabold py-3 rounded-xl">تأكيد البريد الإلكتروني</button>
+                            <button type="button" onclick="resendVisitorOTP()" class="w-full mt-2 bg-white hover:bg-amber-100 text-amber-800 border border-amber-300 font-bold py-3 rounded-xl">إعادة إرسال الرمز</button>
+                            <p id="visitor-otp-message" class="text-sm font-bold mt-3" role="status" aria-live="polite"></p>
+                        </div>
+
                         <div class="border-t border-emerald-200 mt-5 pt-4">
                             <p class="text-sm text-gray-500 text-center">التقديم متاح بعد إنشاء حساب مجاني وتسجيل الدخول.</p>
                         </div>
@@ -339,6 +349,10 @@
                         ابدأ رحلة التوافق <span class="text-2xl text-amber-300" aria-hidden="true">↓</span> 💚
                     </button>
 
+                    <button type="button" id="visitor-logout-btn" onclick="visitorLogout()"
+                        class="hidden mt-5 w-full sm:w-auto bg-white hover:bg-red-50 text-red-700 border border-red-200 font-bold px-7 py-3 rounded-xl transition">
+                        تسجيل الخروج
+                    </button>
                     <p class="text-xs text-gray-500 mt-5">🔒 بياناتك سرية ولا تظهر للزوار</p>
                 </div>
             </div>
@@ -817,7 +831,14 @@
         const SUPABASE_URL = "https://sgjbfycgelvhatwahxhq.supabase.co";
         const SUPABASE_ANON_KEY = "sb_publishable_2VKHFXedPqNQXuhombNpSA_hOf1FNU2";
         const supabaseClient = (window.supabase && typeof window.supabase.createClient === "function")
-            ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+            ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+                auth: {
+                    persistSession: true,
+                    autoRefreshToken: true,
+                    detectSessionInUrl: true,
+                    storage: window.localStorage
+                }
+            })
             : null;
 
         function loadRecords() {
@@ -1660,7 +1681,134 @@
             }
         }
 
+        function showVisitorSignedIn(session, shouldScroll) {
+            if (!session || !session.user) return;
+            const user = session.user;
+            const email = String(user.email || "").toLowerCase();
+            // حساب الإدارة له واجهته المستقلة ولا نعرض له لوحة المشترك.
+            if (email === "mohmed.fader@gmail.com") return;
+
+            const metadata = user.user_metadata || {};
+            const displayName = metadata.display_name || metadata.full_name || "";
+            const nickname = metadata.nickname || displayName || "ضيفنا العزيز";
+            const accountPanel = document.getElementById("visitor-account-panel");
+            const formPanel = document.getElementById("visitor-form-panel");
+            const welcomePanel = document.getElementById("visitor-welcome-panel");
+            const welcomeName = document.getElementById("visitor-welcome-name");
+            const visitorNameField = document.getElementById("v-name");
+            const emailInput = document.getElementById("visitor-email");
+            const logoutButton = document.getElementById("visitor-logout-btn");
+
+            if (emailInput && user.email) emailInput.value = user.email;
+            if (visitorNameField && displayName) visitorNameField.value = displayName;
+            if (welcomeName) welcomeName.textContent = nickname;
+
+            // لا نخفي بيانات استكمال ملف Google إذا لم يكتمل الملف بعد.
+            const hasCompleteProfile = !!(displayName && (metadata.nickname || displayName));
+            if (!hasCompleteProfile) {
+                if (accountPanel) accountPanel.classList.remove("hidden");
+                return;
+            }
+
+            if (accountPanel) accountPanel.classList.add("hidden");
+            if (formPanel) formPanel.classList.add("hidden");
+            if (welcomePanel) {
+                welcomePanel.classList.remove("hidden");
+                if (shouldScroll) welcomePanel.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+            if (logoutButton) logoutButton.classList.remove("hidden");
+        }
+
+        async function visitorLogout() {
+            if (!supabaseClient || !supabaseClient.auth) return;
+            const button = document.getElementById("visitor-logout-btn");
+            if (button) { button.disabled = true; button.textContent = "جارٍ تسجيل الخروج..."; }
+            try {
+                const { error } = await supabaseClient.auth.signOut();
+                if (error) throw error;
+                const welcomePanel = document.getElementById("visitor-welcome-panel");
+                const formPanel = document.getElementById("visitor-form-panel");
+                const journeyQuestions = document.getElementById("visitor-journey-questions");
+                const journeyCandidates = document.getElementById("visitor-journey-candidates");
+                const accountPanel = document.getElementById("visitor-account-panel");
+                if (welcomePanel) welcomePanel.classList.add("hidden");
+                if (formPanel) formPanel.classList.add("hidden");
+                if (journeyQuestions) journeyQuestions.classList.add("hidden");
+                if (journeyCandidates) journeyCandidates.classList.add("hidden");
+                if (accountPanel) accountPanel.classList.remove("hidden");
+                if (button) button.classList.add("hidden");
+                const passwordInput = document.getElementById("visitor-password");
+                if (passwordInput) passwordInput.value = "";
+                const message = document.getElementById("visitor-account-message");
+                if (message) {
+                    message.textContent = "تم تسجيل الخروج بنجاح. يمكنك تسجيل الدخول مرة أخرى في أي وقت.";
+                    message.style.color = "#047857";
+                }
+                const accountSection = document.getElementById("visitor-account");
+                if (accountSection) accountSection.scrollIntoView({ behavior: "smooth", block: "start" });
+            } catch (error) {
+                console.error("Visitor logout error:", error);
+                if (button) { button.disabled = false; button.textContent = "تسجيل الخروج"; }
+                notifyUser("تعذر تسجيل الخروج. حاول مرة أخرى.");
+            }
+        }
+
+        async function restoreAdminSession(session) {
+            if (!session || !session.user) return;
+            const email = String(session.user.email || "").toLowerCase();
+            if (email !== "mohmed.fader@gmail.com") return;
+
+            try {
+                const { data: isAdmin, error } = await supabaseClient.rpc("is_main_admin");
+                if (error || isAdmin !== true) {
+                    isAdminLogged = false;
+                    return;
+                }
+
+                isAdminLogged = true;
+                const authBox = document.getElementById("admin-auth-box");
+                const adminPanel = document.getElementById("admin-panel");
+                if (authBox) authBox.classList.add("hidden");
+                if (adminPanel) adminPanel.classList.remove("hidden");
+
+                // استعادة وضع الإدارة بعد إعادة تحميل الصفحة.
+                switchMode("admin");
+                refreshAdminUI();
+
+                if ("Notification" in window && Notification.permission === "granted") {
+                    adminNotificationsEnabled = true;
+                    const status = document.getElementById("admin-notification-status");
+                    const button = document.getElementById("enable-admin-notifications-btn");
+                    if (status) status.textContent = "الإشعارات مفعّلة للطلبات الجديدة";
+                    if (button) button.textContent = "🔔 الإشعارات مفعّلة";
+                    checkForNewAdminRequests(true).then(startAdminNotificationPolling);
+                }
+            } catch (error) {
+                console.error("Admin session restore error:", error);
+            }
+        }
+
         if (supabaseClient && supabaseClient.auth) { supabaseClient.auth.onAuthStateChange((event, session) => {
+            if (event === "INITIAL_SESSION" || event === "SIGNED_IN" || event === "TOKEN_REFRESHED") {
+                if (session && session.user) {
+                    setTimeout(() => {
+                        showVisitorSignedIn(session, event === "SIGNED_IN");
+                        restoreAdminSession(session);
+                    }, 0);
+                }
+            }
+            if (event === "SIGNED_OUT") {
+                isAdminLogged = false;
+                stopAdminNotificationPolling();
+                const adminPanel = document.getElementById("admin-panel");
+                const adminAuthBox = document.getElementById("admin-auth-box");
+                if (adminPanel) adminPanel.classList.add("hidden");
+                if (adminAuthBox) adminAuthBox.classList.remove("hidden");
+                const welcomePanel = document.getElementById("visitor-welcome-panel");
+                const logoutButton = document.getElementById("visitor-logout-btn");
+                if (welcomePanel) welcomePanel.classList.add("hidden");
+                if (logoutButton) logoutButton.classList.add("hidden");
+            }
             if (event === "PASSWORD_RECOVERY") {
                 if (document.readyState === "loading") {
                     document.addEventListener("DOMContentLoaded", showPasswordRecoveryPanel, { once: true });
@@ -1899,8 +2047,21 @@
                         startWelcomeMusic();
                     }
                 } else {
-                    message.textContent = "تم إنشاء الحساب. افتح بريدك الإلكتروني واضغط رابط التأكيد، ثم ارجع وسجّل الدخول.";
+                    const otpPanel = document.getElementById("visitor-otp-panel");
+                    const otpMessage = document.getElementById("visitor-otp-message");
+                    if (otpPanel) otpPanel.classList.remove("hidden");
+                    if (otpMessage) {
+                        otpMessage.textContent = "تم إرسال رمز التأكيد إلى بريدك الإلكتروني.";
+                        otpMessage.style.color = "#047857";
+                    }
+                    message.textContent = "تم إنشاء الحساب. أدخل رمز التأكيد الذي وصل إلى بريدك لإكمال التسجيل.";
                     message.style.color = "#047857";
+                    const otpInput = document.getElementById("visitor-otp-code");
+                    if (otpInput) {
+                        otpInput.value = "";
+                        otpInput.focus();
+                        otpPanel.scrollIntoView({ behavior: "smooth", block: "center" });
+                    }
                 }
             } catch (error) {
                 console.error("Visitor sign-up error:", error);
@@ -1908,6 +2069,127 @@
                 message.style.color = "#dc2626";
             } finally {
                 if (button) { button.disabled = false; button.textContent = oldText || "إنشاء حساب مجاني"; }
+            }
+        }
+
+        async function verifyVisitorOTP() {
+            const emailInput = document.getElementById("visitor-email");
+            const codeInput = document.getElementById("visitor-otp-code");
+            const message = document.getElementById("visitor-otp-message");
+            const email = emailInput ? emailInput.value.trim().toLowerCase() : "";
+            const token = codeInput ? codeInput.value.trim().replace(/\s/g, "") : "";
+
+            if (!email || !/^\d{6}$/.test(token)) {
+                if (message) {
+                    message.textContent = "اكتب البريد الإلكتروني ورمز التأكيد المكوّن من 6 أرقام بشكل صحيح.";
+                    message.style.color = "#dc2626";
+                }
+                return;
+            }
+            if (!supabaseClient) {
+                if (message) {
+                    message.textContent = "خدمة الحسابات غير متاحة حالياً.";
+                    message.style.color = "#dc2626";
+                }
+                return;
+            }
+
+            const button = document.querySelector('button[onclick="verifyVisitorOTP()"]');
+            if (button) { button.disabled = true; button.textContent = "جارٍ التحقق..."; }
+            if (message) {
+                message.textContent = "جارٍ التحقق من الرمز...";
+                message.style.color = "#047857";
+            }
+
+            try {
+                const { data, error } = await supabaseClient.auth.verifyOtp({
+                    email: email,
+                    token: token,
+                    type: "email"
+                });
+                if (error) throw error;
+
+                const otpPanel = document.getElementById("visitor-otp-panel");
+                if (otpPanel) otpPanel.classList.add("hidden");
+
+                const accountMessage = document.getElementById("visitor-account-message");
+                if (accountMessage) {
+                    accountMessage.textContent = "تم تأكيد بريدك الإلكتروني بنجاح.";
+                    accountMessage.style.color = "#047857";
+                }
+
+                if (data && data.session) {
+                    const metadata = (data.user && data.user.user_metadata) || {};
+                    const nickname = metadata.nickname || metadata.display_name || "ضيفنا العزيز";
+                    const visitorNameField = document.getElementById("v-name");
+                    if (visitorNameField && metadata.display_name) visitorNameField.value = metadata.display_name;
+
+                    const accountPanel = document.getElementById("visitor-account-panel");
+                    const formPanel = document.getElementById("visitor-form-panel");
+                    const welcomePanel = document.getElementById("visitor-welcome-panel");
+                    const welcomeName = document.getElementById("visitor-welcome-name");
+                    if (welcomeName) welcomeName.textContent = nickname;
+                    if (accountPanel) accountPanel.classList.add("hidden");
+                    if (formPanel) formPanel.classList.add("hidden");
+                    if (welcomePanel) {
+                        welcomePanel.classList.remove("hidden");
+                        welcomePanel.scrollIntoView({ behavior: "smooth", block: "start" });
+                        startWelcomeMusic();
+                    }
+                } else if (accountMessage) {
+                    accountMessage.textContent = "تم تأكيد البريد بنجاح. سجّل الدخول الآن باستخدام بريدك وكلمة المرور.";
+                }
+            } catch (error) {
+                console.error("Visitor OTP verification error:", error);
+                if (message) {
+                    message.textContent = "تعذر تأكيد الرمز: " + (error.message || "تأكد من الرمز وحاول مرة أخرى.");
+                    message.style.color = "#dc2626";
+                }
+            } finally {
+                if (button) { button.disabled = false; button.textContent = "تأكيد البريد الإلكتروني"; }
+            }
+        }
+
+        async function resendVisitorOTP() {
+            const emailInput = document.getElementById("visitor-email");
+            const message = document.getElementById("visitor-otp-message");
+            const email = emailInput ? emailInput.value.trim().toLowerCase() : "";
+
+            if (!email) {
+                if (message) {
+                    message.textContent = "اكتب بريدك الإلكتروني أولاً.";
+                    message.style.color = "#dc2626";
+                }
+                return;
+            }
+            if (!supabaseClient) {
+                if (message) {
+                    message.textContent = "خدمة الحسابات غير متاحة حالياً.";
+                    message.style.color = "#dc2626";
+                }
+                return;
+            }
+
+            const button = document.querySelector('button[onclick="resendVisitorOTP()"]');
+            if (button) { button.disabled = true; button.textContent = "جارٍ إرسال الرمز..."; }
+            try {
+                const { error } = await supabaseClient.auth.resend({
+                    type: "signup",
+                    email: email
+                });
+                if (error) throw error;
+                if (message) {
+                    message.textContent = "تم طلب إعادة إرسال رمز التأكيد. راجع بريدك الوارد والرسائل غير المرغوب فيها.";
+                    message.style.color = "#047857";
+                }
+            } catch (error) {
+                console.error("Visitor OTP resend error:", error);
+                if (message) {
+                    message.textContent = "تعذر إعادة إرسال الرمز: " + (error.message || "حاول مرة أخرى بعد قليل.");
+                    message.style.color = "#dc2626";
+                }
+            } finally {
+                if (button) { button.disabled = false; button.textContent = "إعادة إرسال الرمز"; }
             }
         }
 
@@ -2469,7 +2751,10 @@
         window.switchMode = switchMode;
         window.setPublicFilter = setPublicFilter;
         window.visitorSignIn = visitorSignIn;
+        window.visitorLogout = visitorLogout;
         window.visitorSignUp = visitorSignUp;
+        window.verifyVisitorOTP = verifyVisitorOTP;
+        window.resendVisitorOTP = resendVisitorOTP;
         window.visitorGoogleSignIn = visitorGoogleSignIn;
         window.saveGoogleProfile = saveGoogleProfile;
         window.toggleRegistrationFields = toggleRegistrationFields;
