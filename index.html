@@ -715,23 +715,33 @@
         </div>
     </section>
 
-    <!-- نموذج استعادة كلمة المرور -->
+    <!-- نموذج استعادة كلمة المرور باستخدام كود البريد -->
     <div id="reset-password-panel" class="hidden min-h-screen flex items-center justify-center p-4 bg-cream-100">
         <div class="bg-white rounded-3xl shadow-xl border border-cream-200 max-w-md w-full p-6 sm:p-8 text-right space-y-4">
-            <h2 class="text-xl font-extrabold text-emerald-950 text-center">تعيين كلمة مرور جديدة</h2>
-            <p class="text-sm text-gray-600 text-center">أدخل كلمة المرور الجديدة لحسابك.</p>
-            <div>
-                <label for="new-password-input" class="block text-sm font-bold text-gray-700 mb-1">كلمة المرور الجديدة</label>
-                <input id="new-password-input" type="password" minlength="6" placeholder="6 أحرف على الأقل" class="w-full px-4 py-3 rounded-xl border border-gray-300 text-left" dir="ltr">
+            <h2 class="text-xl font-extrabold text-emerald-950 text-center">استعادة كلمة مرور الإدارة</h2>
+            <p class="text-sm text-gray-600 text-center">أدخل كود الاستعادة الذي وصل إلى بريد الإدارة.</p>
+
+            <div id="recovery-code-step" class="space-y-4">
+                <div>
+                    <label for="recovery-code-input" class="block text-sm font-bold text-gray-700 mb-1">كود التحقق المكوّن من 6 أرقام</label>
+                    <input id="recovery-code-input" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" oninput="this.value = normalizeRecoveryDigits(this.value)" placeholder="000000" class="w-full px-4 py-3 rounded-xl border border-gray-300 text-center text-2xl tracking-widest" dir="ltr">
+                </div>
+                <button type="button" onclick="verifyAdminRecoveryCode()" class="w-full bg-emerald-800 hover:bg-emerald-900 text-white font-bold py-3.5 rounded-xl shadow transition">تحقق من الكود</button>
             </div>
-            <div>
-                <label for="confirm-new-password-input" class="block text-sm font-bold text-gray-700 mb-1">تأكيد كلمة المرور الجديدة</label>
-                <input id="confirm-new-password-input" type="password" minlength="6" placeholder="أعد كتابة كلمة المرور" class="w-full px-4 py-3 rounded-xl border border-gray-300 text-left" dir="ltr">
+
+            <div id="recovery-password-step" class="hidden space-y-4">
+                <div>
+                    <label for="new-password-input" class="block text-sm font-bold text-gray-700 mb-1">كلمة المرور الجديدة</label>
+                    <input id="new-password-input" type="password" minlength="6" autocomplete="new-password" placeholder="6 أحرف على الأقل" class="w-full px-4 py-3 rounded-xl border border-gray-300 text-left" dir="ltr">
+                </div>
+                <div>
+                    <label for="confirm-new-password-input" class="block text-sm font-bold text-gray-700 mb-1">تأكيد كلمة المرور الجديدة</label>
+                    <input id="confirm-new-password-input" type="password" minlength="6" autocomplete="new-password" placeholder="أعد كتابة كلمة المرور" class="w-full px-4 py-3 rounded-xl border border-gray-300 text-left" dir="ltr">
+                </div>
+                <button type="button" onclick="completePasswordReset()" class="w-full bg-emerald-900 hover:bg-emerald-950 text-white font-bold py-3.5 rounded-xl shadow transition">حفظ كلمة المرور الجديدة</button>
             </div>
+
             <p id="reset-password-message" class="text-sm font-bold text-center" role="status" aria-live="polite"></p>
-            <button type="button" onclick="completePasswordReset()" class="w-full bg-emerald-900 hover:bg-emerald-950 text-white font-bold py-3.5 rounded-xl shadow transition">
-                حفظ كلمة المرور الجديدة
-            </button>
         </div>
     </div>
 
@@ -1650,6 +1660,43 @@
             panel.classList.remove("hidden");
         }
 
+        function normalizeRecoveryDigits(value) {
+            return String(value || "")
+                .replace(/[٠-٩]/g, digit => String("٠١٢٣٤٥٦٧٨٩".indexOf(digit)))
+                .replace(/[۰-۹]/g, digit => String("۰۱۲۳۴۵۶۷۸۹".indexOf(digit)))
+                .replace(/[^0-9]/g, "")
+                .slice(0, 6);
+        }
+
+        async function verifyAdminRecoveryCode() {
+            const codeInput = document.getElementById("recovery-code-input");
+            const token = normalizeRecoveryDigits(codeInput?.value || "");
+            if (codeInput) codeInput.value = token;
+            const msg = document.getElementById("reset-password-message");
+            const email = "mohmed.fader@gmail.com";
+            if (!/^[0-9]{6}$/.test(token)) {
+                msg.textContent = "اكتب كود التحقق المكوّن من 6 أرقام.";
+                msg.style.color = "#dc2626";
+                codeInput?.focus();
+                return;
+            }
+            try {
+                const result = await supabaseClient.auth.verifyOtp({
+                    email: email,
+                    token: token,
+                    type: "recovery"
+                });
+                if (result.error) throw result.error;
+                document.getElementById("recovery-code-step").classList.add("hidden");
+                document.getElementById("recovery-password-step").classList.remove("hidden");
+                msg.textContent = "تم التحقق من الكود. اكتب كلمة المرور الجديدة.";
+                msg.style.color = "#047857";
+            } catch (err) {
+                msg.textContent = "الكود غير صحيح أو انتهت صلاحيته: " + (err.message || "حاول طلب كود جديد");
+                msg.style.color = "#dc2626";
+            }
+        }
+
         async function completePasswordReset() {
             var newPass = document.getElementById("new-password-input")?.value || "";
             var confirmPass = document.getElementById("confirm-new-password-input")?.value || "";
@@ -2331,13 +2378,18 @@
         }
 
         async function forgotPassword() {
-            const email = prompt("أدخل البريد الإلكتروني للمدير:");
-            if (!email || !email.trim()) { alert("يرجى إدخال البريد الإلكتروني"); return; }
-            const { error } = await supabaseClient.auth.resetPasswordForEmail(email.trim(), {
-                redirectTo: "https://mohmedfader-glitch.github.io/marriage-ai-platform/"
-            });
-            if (error) alert("خطأ: " + error.message);
-            else alert("تم إرسال رابط تغيير كلمة المرور إلى بريدك الإلكتروني");
+            const email = "mohmed.fader@gmail.com";
+            const { error } = await supabaseClient.auth.resetPasswordForEmail(email);
+            if (error) {
+                alert("تعذر إرسال كود الاستعادة: " + error.message);
+                return;
+            }
+            document.getElementById("recovery-code-input").value = "";
+            document.getElementById("recovery-password-step").classList.add("hidden");
+            document.getElementById("recovery-code-step").classList.remove("hidden");
+            document.getElementById("reset-password-message").textContent = "تم إرسال كود الاستعادة إلى بريد الإدارة. أدخل الكود المكوّن من 6 أرقام.";
+            document.getElementById("reset-password-message").style.color = "#047857";
+            showPasswordRecoveryPanel();
         }
 
         async function logoutAdmin() {
