@@ -251,17 +251,17 @@
 
                             <div>
                                 <label for="visitor-email" class="block text-sm font-bold text-emerald-950 mb-1">البريد الإلكتروني</label>
-                                <input id="visitor-email" type="email" autocomplete="email" placeholder="أدخل بريدك الإلكتروني" class="w-full p-3 rounded-xl border border-gray-300 bg-white text-left" dir="ltr">
+                                <input id="visitor-email" name="visitor-email" type="email" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="أدخل بريدك الإلكتروني" class="w-full p-3 rounded-xl border border-gray-300 bg-white text-left" dir="ltr">
                             </div>
 
                             <div>
                                 <label for="visitor-password" class="block text-sm font-bold text-emerald-950 mb-1">كلمة المرور التي تختارها</label>
-                                <input id="visitor-password" type="password" autocomplete="new-password" minlength="6" required placeholder="6 أحرف على الأقل" class="w-full p-3 rounded-xl border border-gray-300 bg-white text-left" dir="ltr">
+                                <input id="visitor-password" name="visitor-password" type="password" autocomplete="current-password" minlength="6" required autocapitalize="off" spellcheck="false" placeholder="أدخل كلمة المرور" class="w-full p-3 rounded-xl border border-gray-300 bg-white text-left" dir="ltr">
                             </div>
 
                             <div id="visitor-confirm-password-wrap" class="hidden">
                                 <label for="visitor-password-confirm" class="block text-sm font-bold text-emerald-950 mb-1">تأكيد كلمة المرور</label>
-                                <input id="visitor-password-confirm" type="password" autocomplete="new-password" minlength="6" required placeholder="أعد كتابة كلمة المرور" class="w-full p-3 rounded-xl border border-gray-300 bg-white text-left" dir="ltr">
+                                <input id="visitor-password-confirm" name="visitor-password-confirm" type="password" autocomplete="new-password" minlength="6" required autocapitalize="off" spellcheck="false" placeholder="أعد كتابة كلمة المرور" class="w-full p-3 rounded-xl border border-gray-300 bg-white text-left" dir="ltr">
                             </div>
                         </div>
 
@@ -1793,6 +1793,13 @@
             const opening = fields.classList.contains("hidden");
             fields.classList.toggle("hidden", !opening);
             confirmWrap.classList.toggle("hidden", !opening);
+            const visitorPassword = document.getElementById("visitor-password");
+            const visitorEmail = document.getElementById("visitor-email");
+            if (visitorPassword) {
+                visitorPassword.setAttribute("autocomplete", opening ? "new-password" : "current-password");
+                visitorPassword.placeholder = opening ? "اختر كلمة مرور جديدة (6 أحرف على الأقل)" : "أدخل كلمة المرور";
+            }
+            if (visitorEmail) visitorEmail.setAttribute("autocomplete", "username");
             if (button) {
                 button.textContent = opening ? "تأكيد إنشاء الحساب" : "إنشاء حساب جديد";
                 button.setAttribute("onclick", opening ? "visitorSignUp()" : "toggleRegistrationFields()");
@@ -1821,6 +1828,7 @@
             const role = roleInput.value;
             const birthDate = birthDateInput.value;
             const email = emailInput.value.trim().toLowerCase();
+            passwordInput.setAttribute("autocomplete", "new-password");
             const password = passwordInput.value;
             const confirmPassword = confirmInput.value;
 
@@ -1914,6 +1922,8 @@
                 return;
             }
 
+            emailInput.setAttribute("autocomplete", "username");
+            passwordInput.setAttribute("autocomplete", "current-password");
             const email = emailInput.value.trim().toLowerCase();
             const password = passwordInput.value;
 
