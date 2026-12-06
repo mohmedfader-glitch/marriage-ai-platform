@@ -1014,7 +1014,19 @@
             list.appendChild(item);
         }
 
-        async function loadVisitorNotifications(markAsRead) {
+        
+         async function loadVisitorNotifications(markAsRead) {
+
+  const { data: { session } } = await supabaseClient.auth.getSession();
+
+  if (!session) {
+    console.log("لا توجد جلسة مستخدم، تم تخطي إشعارات الزوار");
+    return;
+  }
+
+  const user = session.user;
+
+  // اترك باقي الكود الموجود هنا كما هو
             var list = document.getElementById("visitor-notifications-list");
             if (!list) return;
 
