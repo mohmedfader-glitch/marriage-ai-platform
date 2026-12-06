@@ -2554,9 +2554,14 @@
         async function checkForNewAdminRequests(isInitial) {
             if (!isAdminLogged || !adminNotificationsEnabled) return;
             try {
-                var result = await supabaseClient.from("registration_requests").select("id,profile_code").eq("status", "pending").order("created_at", { ascending: false });
+                var sessionRes = await supabaseClient.auth.getSession();
+                if (!sessionRes || !sessionRes.data || !sessionRes.data.session) return;
+
+                var result = await supabaseClient.rpc("get_registration_requests_for_admin");
                 if (result.error) throw result.error;
-                var rows = result.data || [];
+                var allRows = Array.isArray(result.data) ? result.data : [];
+                var rows = allRows.filter(function(row) { return row.status === "pending"; });
+
                 var currentIds = new Set(rows.map(function(row) { return String(row.id); }));
                 if (knownPendingRequestIds === null || isInitial) { knownPendingRequestIds = currentIds; return; }
                 var fresh = rows.filter(function(row) { return !knownPendingRequestIds.has(String(row.id)); });
@@ -2566,7 +2571,13 @@
                     await showAdminBrowserNotification("قسمتنا — طلب تسجيل جديد",
                         count === 1 ? "وصل طلب تسجيل جديد. افتح لوحة الإدارة لمراجعته." : "وصل " + count + " طلبات تسجيل جديدة. افتح لوحة الإدارة لمراجعتها.");
                 }
-            } catch (err) { console.warn("Check new requests error:", err); }
+            } catch (err) {
+                var msg = String((err && err.message) || "").toLowerCase();
+                if (msg.includes("401") || msg.includes("429") || msg.includes("permission denied")) {
+                    stopAdminNotificationPolling();
+                }
+                console.warn("Check new requests error:", err);
+            }
         }
 
         function startAdminNotificationPolling() {
@@ -2643,8 +2654,7 @@ async function loadRegistrationRequests() {
 
             isAdminLogged = true;
             grid.innerHTML = '<p class="text-sm text-gray-500">جارٍ تحميل الطلبات...</p>';
-
-            try {
+    try {
                 var result = await supabaseClient.rpc("get_registration_requests_for_admin");
                 if (result.error) throw result.error;
                 var rows = Array.isArray(result.data) ? result.data : [];
@@ -2793,82 +2803,6 @@ async function loadRegistrationRequests() {
             }
         }
         window.loadRegistrationRequests = loadRegistrationRequests;
-                    var cleanSpecs = String(req.specs || "").replace(/\n\nبيانات إضافية:[\s\S]*$/m, "").trim();
-
-                    card.innerHTML =
-                        '<div class="flex items-center justify-between border-b border-cream-200 pb-3">' +
-                            '<div>' +
-                                '<span class="text-[11px] text-gray-500 block">كود الطلب</span>' +
-                                '<span class="font-extrabold text-emerald-950 text-lg">' + escapeHtml(req.profile_code || "-") + '</span>' +
-                            '</div>' +
-                            '<span class="text-xs font-bold px-3 py-1 rounded-full ' + statusColor + '">' + escapeHtml(statusText) + '</span>' +
-                        '</div>' +
-                        '<ul class="space-y-1 text-xs sm:text-sm text-gray-700">' +
-                            '<li><strong>الاسم:</strong> ' + escapeHtml(req.display_name || "-") + '</li>' +
-                            '<li><strong>الاسم المستعار:</strong> ' + escapeHtml(nicknameVal) + '</li>' +
-                            '<li><strong>النوع:</strong> ' + (req.gender === "male" ? "عريس" : "عروس") + '</li>' +
-                            '<li><strong>السن:</strong> ' + escapeHtml(req.age || "-") + '</li>' +
-                            '<li><strong>الطول:</strong> ' + escapeHtml(heightVal) + (heightVal !== "-" && !String(heightVal).includes("سم") ? " سم" : "") + '</li>' +
-                            '<li><strong>الوزن:</strong> ' + escapeHtml(weightVal) + (weightVal !== "-" && !String(weightVal).includes("كجم") ? " كجم" : "") + '</li>' +
-                            '<li><strong>لون البشرة:</strong> ' + escapeHtml(skinVal) + '</li>' +
-                            '<li><strong>البلد:</strong> ' + escapeHtml(countryVal) + '</li>' +
-                            '<li><strong>المحافظة:</strong> ' + escapeHtml(req.governorate || "-") + '</li>' +
-                            '<li><strong>المنطقة:</strong> ' + escapeHtml(areaVal) + '</li>' +
-                            '<li><strong>المؤهل/العمل:</strong> ' + escapeHtml(req.work || "-") + '</li>' +
-                            '<li><strong>الوظيفة:</strong> ' + escapeHtml(jobVal) + '</li>' +
-                            '<li><strong>الحالة:</strong> ' + escapeHtml(req.marital_status || "-") + '</li>' +
-                            '<li><strong>عدد الأولاد:</strong> ' + escapeHtml(childrenVal) + '</li>' +
-                            '<li><strong>وظيفة الوالد:</strong> ' + escapeHtml(fatherJobVal) + '</li>' +
-                            '<li><strong>وظيفة الوالدة:</strong> ' + escapeHtml(motherJobVal) + '</li>' +
-                            '<li><strong>الالتزام:</strong> ' + escapeHtml(req.religion || "-") + '</li>' +
-                        '</ul>' +
-                        '<div class="text-xs sm:text-sm text-gray-700 bg-cream-50 p-3 rounded-xl border border-cream-200 whitespace-pre-line">' +
-                            '<strong>النبذة والمواصفات:</strong> ' + escapeHtml(cleanSpecs || "-") +
-                        '</div>';
-
-                    var actionsWrap = document.createElement("div");
-                    actionsWrap.className = "flex flex-wrap gap-2 pt-2";
-
-                    var waLink = document.createElement("a");
-                    waLink.href = "https://wa.me/" + ADMIN_WA_NUMBER;
-                    waLink.target = "_blank";
-                    waLink.rel = "noopener noreferrer";
-                    waLink.className = "bg-green-600 hover:bg-green-700 text-white text-xs font-bold px-3 py-2 rounded-xl";
-                    waLink.textContent = "واتساب";
-                    actionsWrap.appendChild(waLink);
-
-                    if (req.status === "pending") {
-                        var approveBtn = document.createElement("button");
-                        approveBtn.type = "button";
-                        approveBtn.className = "bg-emerald-900 hover:bg-emerald-950 text-white text-xs font-bold px-3 py-2 rounded-xl transition";
-                        approveBtn.textContent = "اعتماد";
-                        approveBtn.addEventListener("click", function() {
-                            approveRegistrationRequest(req.id, approveBtn);
-                        });
-                        actionsWrap.appendChild(approveBtn);
-                    }
-
-                    var deleteBtn = document.createElement("button");
-                    deleteBtn.type = "button";
-                    deleteBtn.className = "bg-red-600 hover:bg-red-700 text-white text-xs font-bold px-3 py-2 rounded-xl transition";
-                    deleteBtn.textContent = "حذف";
-                    deleteBtn.addEventListener("click", function() {
-                        deleteRegistrationRequest(req.id, deleteBtn);
-                    });
-                    actionsWrap.appendChild(deleteBtn);
-
-                    card.appendChild(actionsWrap);
-                    grid.appendChild(card);
-                });
-
-            } catch (err) {
-                console.error("Load requests error:", err);
-                if (messageBox) { messageBox.textContent = "تعذر تحميل الطلبات: " + err.message; messageBox.classList.remove("hidden"); }
-                grid.innerHTML = '<p class="text-sm text-red-600">تعذر تحميل الطلبات.</p>';
-            }
-        }
-        window.loadRegistrationRequests = loadRegistrationRequests;
-
         async function approveRegistrationRequest(id, btnEl) {
             if (!id) {
                 notifyUser("رقم الطلب غير صحيح");
@@ -2935,7 +2869,14 @@ async function loadRegistrationRequests() {
                 btnEl.textContent = "جارٍ الحذف...";
             }
             try {
-                var result = await supabaseClient.from("registration_requests").delete().eq("id", id);
+                var sessionResult = await supabaseClient.auth.getSession();
+                if (sessionResult.error || !sessionResult.data.session) {
+                    throw new Error("انتهت جلسة تسجيل الدخول. أعد تسجيل دخول الإدارة ثم حاول مرة أخرى.");
+                }
+
+                var result = await supabaseClient.rpc("admin_delete_registration_request", {
+                    p_request_id: id
+                });
                 if (result.error) throw result.error;
                 notifyUser("تم حذف الطلب بنجاح");
                 await loadRegistrationRequests();
