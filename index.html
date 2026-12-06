@@ -1014,19 +1014,7 @@
             list.appendChild(item);
         }
 
-        
-         async function loadVisitorNotifications(markAsRead) {
-
-  const { data: { session } } = await supabaseClient.auth.getSession();
-
-  if (!session) {
-    console.log("لا توجد جلسة مستخدم، تم تخطي إشعارات الزوار");
-    return;
-  }
-
-  const user = session.user;
-
-  // اترك باقي الكود الموجود هنا كما هو
+        async function loadVisitorNotifications(markAsRead) {
             var list = document.getElementById("visitor-notifications-list");
             if (!list) return;
 
@@ -2545,6 +2533,16 @@
             var totalRequestsEl = document.getElementById("admin-total-requests");
             if (!grid) return;
 
+            const { data: { session } } = await supabaseClient.auth.getSession();
+            if (!session) {
+                grid.innerHTML = '<p class="text-red-600 font-bold">يجب تسجيل دخول المدير أولاً.</p>';
+                return;
+            }
+            const { data:isAdmin } = await supabaseClient.rpc("is_main_admin");
+            if (!isAdmin){
+                grid.innerHTML='<p class="text-red-600 font-bold">الحساب الحالي ليس مديراً.</p>';
+                return;
+            }
             grid.innerHTML = '<p class="text-sm text-gray-500">جارٍ تحميل الطلبات...</p>';
 
             try {
