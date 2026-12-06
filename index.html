@@ -106,7 +106,7 @@
         <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2">
                 <span class="text-cream-200">إدارة المنصة:</span>
-                <a href="https://wa.me/201095383936" target="_blank" rel="noopener noreferrer" dir="ltr" class="font-bold text-gold-400 hover:underline">01095383936</a>
+                <span id="topbar-admin-contact" class="font-bold text-gold-400">تواصل سري عبر الإدارة</span>
             </div>
 
             <div class="flex items-center gap-1.5 bg-emerald-900 p-1 rounded-xl border border-gold-500/30">
@@ -134,7 +134,7 @@
                 <div class="text-right">
                     <span class="font-quran text-2xl sm:text-3xl font-bold text-emerald-900 block leading-tight">قسمتنا</span>
                     <span class="text-xs sm:text-sm text-gold-600 font-bold block mt-1">للتوافق والزواج الشرعي</span>
-                    <span class="text-sm font-bold text-emerald-800 block mt-1" dir="ltr">01095383936</span>
+                    <span id="header-admin-contact" class="text-xs sm:text-sm font-bold text-emerald-800 block mt-1">تواصل بإشراف الإدارة</span>
                 </div>
             </a>
 
@@ -251,17 +251,17 @@
 
                             <div>
                                 <label for="visitor-email" class="block text-sm font-bold text-emerald-950 mb-1">البريد الإلكتروني</label>
-                                <input id="visitor-email" type="email" autocomplete="email" placeholder="أدخل بريدك الإلكتروني" class="w-full p-3 rounded-xl border border-gray-300 bg-white text-left" dir="ltr">
+                                <input id="visitor-email" name="visitor-email" type="email" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="أدخل بريدك الإلكتروني" class="w-full p-3 rounded-xl border border-gray-300 bg-white text-left" dir="ltr">
                             </div>
 
                             <div>
                                 <label for="visitor-password" class="block text-sm font-bold text-emerald-950 mb-1">كلمة المرور التي تختارها</label>
-                                <input id="visitor-password" type="password" autocomplete="new-password" minlength="6" required placeholder="6 أحرف على الأقل" class="w-full p-3 rounded-xl border border-gray-300 bg-white text-left" dir="ltr">
+                                <input id="visitor-password" name="visitor-password" type="password" autocomplete="current-password" minlength="6" required autocapitalize="off" spellcheck="false" placeholder="أدخل كلمة المرور" class="w-full p-3 rounded-xl border border-gray-300 bg-white text-left" dir="ltr">
                             </div>
 
                             <div id="visitor-confirm-password-wrap" class="hidden">
                                 <label for="visitor-password-confirm" class="block text-sm font-bold text-emerald-950 mb-1">تأكيد كلمة المرور</label>
-                                <input id="visitor-password-confirm" type="password" autocomplete="new-password" minlength="6" required placeholder="أعد كتابة كلمة المرور" class="w-full p-3 rounded-xl border border-gray-300 bg-white text-left" dir="ltr">
+                                <input id="visitor-password-confirm" name="visitor-password-confirm" type="password" autocomplete="new-password" minlength="6" required autocapitalize="off" spellcheck="false" placeholder="أعد كتابة كلمة المرور" class="w-full p-3 rounded-xl border border-gray-300 bg-white text-left" dir="ltr">
                             </div>
                         </div>
 
@@ -294,6 +294,16 @@
                         </button>
 
                         <p id="visitor-account-message" class="text-sm font-bold mt-4" role="status" aria-live="polite"></p>
+
+                        <div id="visitor-otp-panel" class="hidden mt-5 rounded-2xl border border-amber-200 bg-amber-50 p-4">
+                            <h3 class="font-extrabold text-emerald-950 mb-2">تأكيد البريد الإلكتروني</h3>
+                            <p class="text-sm text-gray-700 mb-3">أدخل رمز التأكيد المكوّن من 6 أرقام الذي وصل إلى بريدك الإلكتروني.</p>
+                            <label for="visitor-otp-code" class="block text-sm font-bold text-emerald-950 mb-1">رمز التأكيد</label>
+                            <input id="visitor-otp-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="000000" dir="ltr" class="w-full p-3 rounded-xl border border-gray-300 bg-white text-center text-xl tracking-widest">
+                            <button type="button" onclick="verifyVisitorOTP()" class="w-full mt-3 bg-emerald-800 hover:bg-emerald-900 text-white font-extrabold py-3 rounded-xl">تأكيد البريد الإلكتروني</button>
+                            <button type="button" onclick="resendVisitorOTP()" class="w-full mt-2 bg-white hover:bg-amber-100 text-amber-800 border border-amber-300 font-bold py-3 rounded-xl">إعادة إرسال الرمز</button>
+                            <p id="visitor-otp-message" class="text-sm font-bold mt-3" role="status" aria-live="polite"></p>
+                        </div>
 
                         <div class="border-t border-emerald-200 mt-5 pt-4">
                             <p class="text-sm text-gray-500 text-center">التقديم متاح بعد إنشاء حساب مجاني وتسجيل الدخول.</p>
@@ -339,6 +349,10 @@
                         ابدأ رحلة التوافق <span class="text-2xl text-amber-300" aria-hidden="true">↓</span> 💚
                     </button>
 
+                    <button type="button" id="visitor-logout-btn" onclick="visitorLogout()"
+                        class="hidden mt-5 w-full sm:w-auto bg-white hover:bg-red-50 text-red-700 border border-red-200 font-bold px-7 py-3 rounded-xl transition">
+                        تسجيل الخروج
+                    </button>
                     <p class="text-xs text-gray-500 mt-5">🔒 بياناتك سرية ولا تظهر للزوار</p>
                 </div>
             </div>
@@ -389,7 +403,7 @@
                             <label class="block text-sm font-bold text-emerald-950 mb-2" for="journey-fun1">9. لو صحيت لقيت نفسك مشهور، أول حاجة هتعملها إيه؟</label>
                             <select id="journey-fun1" class="w-full p-3 rounded-xl border border-gray-300 bg-white"><option value="">اختار بسرعة 😄</option><option>أعمل قهوة وأستوعب الصدمة ☕</option><option>أكلم أهلي وأقولهم بقيت مشهور 😂</option><option>أستخبى من الكاميرات 🙈</option><option>أبدأ أحقق أحلامي فورًا 🚀</option></select>
                             <label class="block text-sm font-bold text-emerald-950 mt-4 mb-2" for="journey-fun2">10. لو حد قالك: «عايز أقولك حاجة بس متزعلش».. تعمل إيه؟</label>
-                            <select id="journey-fun2" class="w-full p-3 rounded-xl border border-gray-300 bg-white"><option value="">اختار رد فعلك 😂</option><option>أقول اتفضل وقلبي يدق 😅</option><option>أجيب فشار وأستعد 🍿</option><option>أقوله خلاص زعلت من دلوقتي 😂</option><option>أقول خليها لبكرة 🙈</option></select>
+                            <select id="journey-fun2" class="w-full p-3 rounded-xl border border-gray-300 bg-white"><option value="">اختار رد فعلك 😂</option><option>أقول اتفضل وقلبي يدق 😅</option><option>أجيب فشار وأستعد 🍿</option><option>أقوله خلاص زعلت من دلوقتي 😂</option><option>أقولخليها لبكرة 🙈</option></select>
                             <label class="block text-sm font-bold text-emerald-950 mt-4 mb-2" for="journey-fun3">11. لو معاك مصباح سحري، أول أمنية هتطلبها إيه؟</label>
                             <input id="journey-fun3" maxlength="180" class="w-full p-3 rounded-xl border border-gray-300 bg-white" placeholder="ممنوع تقول ثلاث أمنيات في أمنية واحدة 😄">
                         </div>
@@ -430,7 +444,7 @@
                     <div class="bg-white rounded-3xl shadow-xl border border-cream-200 overflow-hidden">
                         <div class="bg-emerald-900 px-6 py-4 text-white flex items-center justify-between">
                             <span class="font-bold text-sm sm:text-base">بيانات المتقدم (محفوظة لدى الإدارة فقط)</span>
-                            <span class="text-xs text-gold-400 font-bold">إدارة:01095383936</span>
+                            <span id="form-admin-contact" class="text-xs text-gold-400 font-bold">إدارة قسمتنا • سرية تامة</span>
                         </div>
 
                         <form id="visitor-form" class="p-6 sm:p-8 space-y-5">
@@ -555,7 +569,7 @@
                                 </div>
                                 <div class="pt-2 flex flex-wrap justify-center gap-3">
                                     <a id="v-confirm-admin-wa" href="#" target="_blank" rel="noopener noreferrer" class="bg-green-600 hover:bg-green-700 text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-xl shadow transition">
-                                        إرسال تأكيد الجدية لواتساب الإدارة (01095383936)
+                                        إرسال تأكيد الجدية لواتساب الإدارة
                                     </a>
                                     <button type="button" onclick="resetVisitorForm()" class="bg-emerald-850 hover:bg-emerald-900 text-cream-100 text-xs font-bold px-4 py-3 rounded-xl border border-emerald-700">
                                         تسجيل طلب آخر
@@ -701,23 +715,33 @@
         </div>
     </section>
 
-    <!-- نموذج استعادة كلمة المرور -->
+    <!-- نموذج استعادة كلمة المرور باستخدام كود البريد -->
     <div id="reset-password-panel" class="hidden min-h-screen flex items-center justify-center p-4 bg-cream-100">
         <div class="bg-white rounded-3xl shadow-xl border border-cream-200 max-w-md w-full p-6 sm:p-8 text-right space-y-4">
-            <h2 class="text-xl font-extrabold text-emerald-950 text-center">تعيين كلمة مرور جديدة</h2>
-            <p class="text-sm text-gray-600 text-center">أدخل كلمة المرور الجديدة لحسابك.</p>
-            <div>
-                <label for="new-password-input" class="block text-sm font-bold text-gray-700 mb-1">كلمة المرور الجديدة</label>
-                <input id="new-password-input" type="password" minlength="6" placeholder="6 أحرف على الأقل" class="w-full px-4 py-3 rounded-xl border border-gray-300 text-left" dir="ltr">
+            <h2 class="text-xl font-extrabold text-emerald-950 text-center">استعادة كلمة مرور الإدارة</h2>
+            <p class="text-sm text-gray-600 text-center">أدخل كود الاستعادة الذي وصل إلى بريد الإدارة.</p>
+
+            <div id="recovery-code-step" class="space-y-4">
+                <div>
+                    <label for="recovery-code-input" class="block text-sm font-bold text-gray-700 mb-1">كود التحقق المكوّن من 6 أرقام</label>
+                    <input id="recovery-code-input" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" oninput="this.value = normalizeRecoveryDigits(this.value)" placeholder="000000" class="w-full px-4 py-3 rounded-xl border border-gray-300 text-center text-2xl tracking-widest" dir="ltr">
+                </div>
+                <button type="button" onclick="verifyAdminRecoveryCode()" class="w-full bg-emerald-800 hover:bg-emerald-900 text-white font-bold py-3.5 rounded-xl shadow transition">تحقق من الكود</button>
             </div>
-            <div>
-                <label for="confirm-new-password-input" class="block text-sm font-bold text-gray-700 mb-1">تأكيد كلمة المرور الجديدة</label>
-                <input id="confirm-new-password-input" type="password" minlength="6" placeholder="أعد كتابة كلمة المرور" class="w-full px-4 py-3 rounded-xl border border-gray-300 text-left" dir="ltr">
+
+            <div id="recovery-password-step" class="hidden space-y-4">
+                <div>
+                    <label for="new-password-input" class="block text-sm font-bold text-gray-700 mb-1">كلمة المرور الجديدة</label>
+                    <input id="new-password-input" type="password" minlength="6" autocomplete="new-password" placeholder="6 أحرف على الأقل" class="w-full px-4 py-3 rounded-xl border border-gray-300 text-left" dir="ltr">
+                </div>
+                <div>
+                    <label for="confirm-new-password-input" class="block text-sm font-bold text-gray-700 mb-1">تأكيد كلمة المرور الجديدة</label>
+                    <input id="confirm-new-password-input" type="password" minlength="6" autocomplete="new-password" placeholder="أعد كتابة كلمة المرور" class="w-full px-4 py-3 rounded-xl border border-gray-300 text-left" dir="ltr">
+                </div>
+                <button type="button" onclick="completePasswordReset()" class="w-full bg-emerald-900 hover:bg-emerald-950 text-white font-bold py-3.5 rounded-xl shadow transition">حفظ كلمة المرور الجديدة</button>
             </div>
+
             <p id="reset-password-message" class="text-sm font-bold text-center" role="status" aria-live="polite"></p>
-            <button type="button" onclick="completePasswordReset()" class="w-full bg-emerald-900 hover:bg-emerald-950 text-white font-bold py-3.5 rounded-xl shadow transition">
-                حفظ كلمة المرور الجديدة
-            </button>
         </div>
     </div>
 
@@ -793,13 +817,17 @@
 
     <footer class="bg-emerald-950 text-cream-100 py-8 border-t-4 border-gold-500 text-center text-xs sm:text-sm">
         <div class="max-w-7xl mx-auto px-4 space-y-2">
-            <p class="font-bold text-gold-400">منصة قسمتنا للزواج بالذكاء الاصطناعي • إدارة: 01095383936</p>
+            <p id="footer-admin-brand" class="font-bold text-gold-400">منصة قسمتنا للتوافق والزواج الشرعي • بإشراف الإدارة</p>
             <p class="text-cream-200/80">جميع البيانات سرية وتُدار حصرياً عبر إدارة المنصة وفق الضوابط الشرعية.</p>
         </div>
     </footer>
 
     <script>
         var ADMIN_WA_NUMBER = "201095383936";
+        function getPublicAdminContactText() {
+            return isAdminLogged ? "01095383936" : "مخفي للخصوصية (عبر الإدارة)";
+        }
+
         var DB_STORAGE_KEY = "mawadda_platform_records_v2";
         var isAdminLogged = false;
         var currentPublicFilter = "all";
@@ -813,7 +841,14 @@
         const SUPABASE_URL = "https://sgjbfycgelvhatwahxhq.supabase.co";
         const SUPABASE_ANON_KEY = "sb_publishable_2VKHFXedPqNQXuhombNpSA_hOf1FNU2";
         const supabaseClient = (window.supabase && typeof window.supabase.createClient === "function")
-            ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+            ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+                auth: {
+                    persistSession: true,
+                    autoRefreshToken: true,
+                    detectSessionInUrl: true,
+                    storage: window.localStorage
+                }
+            })
             : null;
 
         function loadRecords() {
@@ -1099,7 +1134,7 @@
             }
         }
 
-        // ============ الموسيقى الهادئة بعد تسجيل الدخول ============
+        // الموسيقى الهادئة بعد تسجيل الدخول
         let welcomeAudioContext = null;
         let welcomeMusicTimer = null;
         let welcomeMusicStep = 0;
@@ -1148,12 +1183,6 @@
                 if (stopBtn) stopBtn.classList.remove("hidden");
                 if (fallbackBtn) fallbackBtn.classList.add("hidden");
 
-                setTimeout(function() {
-                    if (fallbackBtn && !welcomeMusicStarted) {
-                        fallbackBtn.classList.remove("hidden");
-                    }
-                }, 800);
-
             } catch (error) {
                 console.warn("تعذر تشغيل الموسيقى الترحيبية:", error);
             }
@@ -1171,7 +1200,6 @@
             if (fallbackBtn) fallbackBtn.classList.remove("hidden");
         }
 
-        // ============ موسيقى رحلة التوافق ============
         let journeyAudioContext = null;
         let journeyMusicTimer = null;
         let journeyMusicStep = 0;
@@ -1267,7 +1295,7 @@
                 const resultText = document.getElementById("journey-result-text");
                 const personality = answers.personality || "صاحب شخصية مميزة";
                 const hobby = answers.hobby || "اهتمامات جميلة";
-                if (resultText) resultText.textContent = "واضح إنك " + personality + "، وبتحب " + hobby + ". أحلامك تستاهل السعي، وربنا يكتب لك الخير والونس والراحة في رحلتك القادمة. دي قراءة مرحة من اختياراتك وليست تقييمًا لشخصيتك. 🌷";
+                if (resultText) resultText.textContent = "واضح إنك " + personality + "، وبتحب " + hobby + ". أحلامك تستاهل السعي، وربنا يكتب لك الخير والونس والراحة في رحلتك القادمة. 🌷";
                 if (resultBox) { resultBox.classList.remove("hidden"); resultBox.scrollIntoView({ behavior: "smooth", block: "center" }); }
                 if (message) { message.textContent = "تم حفظ إجاباتك بسرية. استمتع بالنتيجة!"; message.style.color = "#047857"; }
             } catch (error) {
@@ -1614,8 +1642,6 @@
             }
         }
 
-        // supabaseClient initialized at top of script
-
         function showPasswordRecoveryPanel() {
             const panel = document.getElementById("reset-password-panel");
             if (!panel) { console.error("لم يتم العثور على نموذج تغيير كلمة المرور"); return; }
@@ -1623,6 +1649,43 @@
                 if (element !== panel && element.tagName !== "SCRIPT") element.classList.add("hidden");
             });
             panel.classList.remove("hidden");
+        }
+
+        function normalizeRecoveryDigits(value) {
+            return String(value || "")
+                .replace(/[٠-٩]/g, digit => String("٠١٢٣٤٥٦٧٨٩".indexOf(digit)))
+                .replace(/[۰-۹]/g, digit => String("۰۱۲۳۴۵۶۷۸۹".indexOf(digit)))
+                .replace(/[^0-9]/g, "")
+                .slice(0, 6);
+        }
+
+        async function verifyAdminRecoveryCode() {
+            const codeInput = document.getElementById("recovery-code-input");
+            const token = normalizeRecoveryDigits(codeInput?.value || "");
+            if (codeInput) codeInput.value = token;
+            const msg = document.getElementById("reset-password-message");
+            const email = "mohmed.fader@gmail.com";
+            if (!/^[0-9]{6}$/.test(token)) {
+                msg.textContent = "اكتب كود التحقق المكوّن من 6 أرقام.";
+                msg.style.color = "#dc2626";
+                codeInput?.focus();
+                return;
+            }
+            try {
+                const result = await supabaseClient.auth.verifyOtp({
+                    email: email,
+                    token: token,
+                    type: "recovery"
+                });
+                if (result.error) throw result.error;
+                document.getElementById("recovery-code-step").classList.add("hidden");
+                document.getElementById("recovery-password-step").classList.remove("hidden");
+                msg.textContent = "تم التحقق من الكود. اكتب كلمة المرور الجديدة.";
+                msg.style.color = "#047857";
+            } catch (err) {
+                msg.textContent = "الكود غير صحيح أو انتهت صلاحيته: " + (err.message || "حاول طلب كود جديد");
+                msg.style.color = "#dc2626";
+            }
         }
 
         async function completePasswordReset() {
@@ -1656,72 +1719,197 @@
             }
         }
 
-        if (supabaseClient && supabaseClient.auth) { supabaseClient.auth.onAuthStateChange((event, session) => {
-            if (event === "PASSWORD_RECOVERY") {
-                if (document.readyState === "loading") {
-                    document.addEventListener("DOMContentLoaded", showPasswordRecoveryPanel, { once: true });
-                } else {
-                    showPasswordRecoveryPanel();
+        function showVisitorSignedIn(session, shouldScroll) {
+            if (!session || !session.user) return;
+            const user = session.user;
+            const email = String(user.email || "").toLowerCase();
+            if (email === "mohmed.fader@gmail.com") return;
+
+            const metadata = user.user_metadata || {};
+            const displayName = metadata.display_name || metadata.full_name || "";
+            const nickname = metadata.nickname || displayName || "ضيفنا العزيز";
+            const accountPanel = document.getElementById("visitor-account-panel");
+            const formPanel = document.getElementById("visitor-form-panel");
+            const welcomePanel = document.getElementById("visitor-welcome-panel");
+            const welcomeName = document.getElementById("visitor-welcome-name");
+            const visitorNameField = document.getElementById("v-name");
+            const emailInput = document.getElementById("visitor-email");
+            const logoutButton = document.getElementById("visitor-logout-btn");
+
+            if (emailInput && user.email) emailInput.value = user.email;
+            if (visitorNameField && displayName) visitorNameField.value = displayName;
+            if (welcomeName) welcomeName.textContent = nickname;
+
+            const hasCompleteProfile = !!(displayName && (metadata.nickname || displayName));
+            if (!hasCompleteProfile) {
+                if (accountPanel) accountPanel.classList.remove("hidden");
+                return;
+            }
+
+            if (accountPanel) accountPanel.classList.add("hidden");
+            if (formPanel) formPanel.classList.add("hidden");
+            if (welcomePanel) {
+                welcomePanel.classList.remove("hidden");
+                if (shouldScroll) welcomePanel.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+            if (logoutButton) logoutButton.classList.remove("hidden");
+        }
+
+        async function visitorLogout() {
+            if (!supabaseClient || !supabaseClient.auth) return;
+            const button = document.getElementById("visitor-logout-btn");
+            if (button) { button.disabled = true; button.textContent = "جارٍ تسجيل الخروج..."; }
+            try {
+                const { error } = await supabaseClient.auth.signOut();
+                if (error) throw error;
+                const welcomePanel = document.getElementById("visitor-welcome-panel");
+                const formPanel = document.getElementById("visitor-form-panel");
+                const journeyQuestions = document.getElementById("visitor-journey-questions");
+                const journeyCandidates = document.getElementById("visitor-journey-candidates");
+                const accountPanel = document.getElementById("visitor-account-panel");
+                if (welcomePanel) welcomePanel.classList.add("hidden");
+                if (formPanel) formPanel.classList.add("hidden");
+                if (journeyQuestions) journeyQuestions.classList.add("hidden");
+                if (journeyCandidates) journeyCandidates.classList.add("hidden");
+                if (accountPanel) accountPanel.classList.remove("hidden");
+                if (button) button.classList.add("hidden");
+                const passwordInput = document.getElementById("visitor-password");
+                if (passwordInput) passwordInput.value = "";
+                const message = document.getElementById("visitor-account-message");
+                if (message) {
+                    message.textContent = "تم تسجيل الخروج بنجاح. يمكنك تسجيل الدخول مرة أخرى في أي وقت.";
+                    message.style.color = "#047857";
                 }
+                const accountSection = document.getElementById("visitor-account");
+                if (accountSection) accountSection.scrollIntoView({ behavior: "smooth", block: "start" });
+            } catch (error) {
+                console.error("Visitor logout error:", error);
+                if (button) { button.disabled = false; button.textContent = "تسجيل الخروج"; }
+                notifyUser("تعذر تسجيل الخروج. حاول مرة أخرى.");
             }
+        }
 
-            if ((event === "SIGNED_IN" || event === "INITIAL_SESSION") &&
-                session && sessionStorage.getItem("qesmtona_google_pending") === "1") {
-                setTimeout(function () {
-                    const rawProfile = sessionStorage.getItem("qesmtona_google_profile");
-                    let profile = {};
-                    try { profile = rawProfile ? JSON.parse(rawProfile) : {}; } catch (e) { profile = {}; }
-                    sessionStorage.removeItem("qesmtona_google_pending");
-                    sessionStorage.removeItem("qesmtona_google_profile");
+        async function restoreAdminSession(session) {
+            if (!session || !session.user) return;
+            const email = String(session.user.email || "").toLowerCase();
+            if (email !== "mohmed.fader@gmail.com") return;
 
-                    const user = session.user;
-                    const existing = user.user_metadata || {};
-                    const displayName = profile.display_name || existing.display_name || existing.full_name || existing.name || "";
-                    const nickname = profile.nickname || existing.nickname || "";
-                    const role = profile.role || existing.role || "";
-                    const birthDate = profile.birth_date || existing.birth_date || "";
+            try {
+                const { data: isAdmin, error } = await supabaseClient.rpc("is_main_admin");
+                if (error || isAdmin !== true) {
+                    isAdminLogged = false;
+                    return;
+                }
 
-                    const nameInput = document.getElementById("visitor-display-name");
-                    const nicknameInput = document.getElementById("visitor-nickname");
-                    const roleInput = document.getElementById("visitor-role");
-                    const birthDateInput = document.getElementById("visitor-birth-date");
-                    const emailInput = document.getElementById("visitor-email");
-                    if (nameInput && displayName) nameInput.value = displayName;
-                    if (nicknameInput && nickname) nicknameInput.value = nickname;
-                    if (roleInput) roleInput.value = ["bride", "groom"].includes(role) ? role : "";
-                    if (birthDateInput && birthDate) birthDateInput.value = birthDate;
-                    if (emailInput && user.email) emailInput.value = user.email;
+                isAdminLogged = true;
+                const authBox = document.getElementById("admin-auth-box");
+                const adminPanel = document.getElementById("admin-panel");
+                if (authBox) authBox.classList.add("hidden");
+                if (adminPanel) adminPanel.classList.remove("hidden");
 
-                    const accountPanel = document.getElementById("visitor-account-panel");
-                    const saveButton = document.getElementById("visitor-google-profile-save");
-                    const message = document.getElementById("visitor-account-message");
-                    if (displayName && nickname && ["bride", "groom"].includes(role) && birthDate) {
-                        const visitorNameField = document.getElementById("v-name");
-                        const welcomeName = document.getElementById("visitor-welcome-name");
-                        const formPanel = document.getElementById("visitor-form-panel");
-                        const welcomePanel = document.getElementById("visitor-welcome-panel");
-                        if (visitorNameField) visitorNameField.value = displayName;
-                        if (welcomeName) welcomeName.textContent = nickname;
-                        if (accountPanel) accountPanel.classList.add("hidden");
-                        if (formPanel) formPanel.classList.add("hidden");
-                        if (welcomePanel) {
-                            welcomePanel.classList.remove("hidden");
-                            welcomePanel.scrollIntoView({ behavior: "smooth", block: "start" });
-                            startWelcomeMusic();
-                        }
-                    } else {
-                        if (accountPanel) accountPanel.classList.remove("hidden");
-                        const registrationFields = document.getElementById("visitor-registration-fields");
-                        if (registrationFields) registrationFields.classList.remove("hidden");
-                        if (saveButton) saveButton.classList.remove("hidden");
-                        if (message) {
-                            message.textContent = "أكمل بيانات ملفك لأول مرة: الاسم والاسم المستعار والنوع وتاريخ الميلاد.";
-                            message.style.color = "#047857";
-                        }
+                switchMode("admin");
+                refreshAdminUI();
+
+                if ("Notification" in window && Notification.permission === "granted") {
+                    adminNotificationsEnabled = true;
+                    const status = document.getElementById("admin-notification-status");
+                    const button = document.getElementById("enable-admin-notifications-btn");
+                    if (status) status.textContent = "الإشعارات مفعّلة للطلبات الجديدة";
+                    if (button) button.textContent = "🔔 الإشعارات مفعّلة";
+                    checkForNewAdminRequests(true).then(startAdminNotificationPolling);
+                }
+            } catch (error) {
+                console.error("Admin session restore error:", error);
+            }
+        }
+
+        if (supabaseClient && supabaseClient.auth) {
+            supabaseClient.auth.onAuthStateChange((event, session) => {
+                if (event === "INITIAL_SESSION" || event === "SIGNED_IN" || event === "TOKEN_REFRESHED") {
+                    if (session && session.user) {
+                        setTimeout(() => {
+                            showVisitorSignedIn(session, event === "SIGNED_IN");
+                            restoreAdminSession(session);
+                        }, 0);
                     }
-                }, 0);
-            }
-        });
+                }
+                if (event === "SIGNED_OUT") {
+                    isAdminLogged = false;
+                    stopAdminNotificationPolling();
+                    const adminPanel = document.getElementById("admin-panel");
+                    const adminAuthBox = document.getElementById("admin-auth-box");
+                    if (adminPanel) adminPanel.classList.add("hidden");
+                    if (adminAuthBox) adminAuthBox.classList.remove("hidden");
+                    const welcomePanel = document.getElementById("visitor-welcome-panel");
+                    const logoutButton = document.getElementById("visitor-logout-btn");
+                    if (welcomePanel) welcomePanel.classList.add("hidden");
+                    if (logoutButton) logoutButton.classList.add("hidden");
+                }
+                if (event === "PASSWORD_RECOVERY") {
+                    if (document.readyState === "loading") {
+                        document.addEventListener("DOMContentLoaded", showPasswordRecoveryPanel, { once: true });
+                    } else {
+                        showPasswordRecoveryPanel();
+                    }
+                }
+
+                if ((event === "SIGNED_IN" || event === "INITIAL_SESSION") &&
+                    session && sessionStorage.getItem("qesmtona_google_pending") === "1") {
+                    setTimeout(function () {
+                        const rawProfile = sessionStorage.getItem("qesmtona_google_profile");
+                        let profile = {};
+                        try { profile = rawProfile ? JSON.parse(rawProfile) : {}; } catch (e) { profile = {}; }
+                        sessionStorage.removeItem("qesmtona_google_pending");
+                        sessionStorage.removeItem("qesmtona_google_profile");
+
+                        const user = session.user;
+                        const existing = user.user_metadata || {};
+                        const displayName = profile.display_name || existing.display_name || "";
+                        const nickname = profile.nickname || existing.nickname || "";
+                        const role = profile.role || existing.role || "";
+                        const birthDate = profile.birth_date || existing.birth_date || "";
+
+                        const nameInput = document.getElementById("visitor-display-name");
+                        const nicknameInput = document.getElementById("visitor-nickname");
+                        const roleInput = document.getElementById("visitor-role");
+                        const birthDateInput = document.getElementById("visitor-birth-date");
+                        const emailInput = document.getElementById("visitor-email");
+                        if (nameInput && displayName) nameInput.value = displayName;
+                        if (nicknameInput && nickname) nicknameInput.value = nickname;
+                        if (roleInput) roleInput.value = ["bride", "groom"].includes(role) ? role : "";
+                        if (birthDateInput && birthDate) birthDateInput.value = birthDate;
+                        if (emailInput && user.email) emailInput.value = user.email;
+
+                        const accountPanel = document.getElementById("visitor-account-panel");
+                        const saveButton = document.getElementById("visitor-google-profile-save");
+                        const message = document.getElementById("visitor-account-message");
+                        if (displayName && nickname && ["bride", "groom"].includes(role) && birthDate) {
+                            const visitorNameField = document.getElementById("v-name");
+                            const welcomeName = document.getElementById("visitor-welcome-name");
+                            const formPanel = document.getElementById("visitor-form-panel");
+                            const welcomePanel = document.getElementById("visitor-welcome-panel");
+                            if (visitorNameField) visitorNameField.value = displayName;
+                            if (welcomeName) welcomeName.textContent = nickname;
+                            if (accountPanel) accountPanel.classList.add("hidden");
+                            if (formPanel) formPanel.classList.add("hidden");
+                            if (welcomePanel) {
+                                welcomePanel.classList.remove("hidden");
+                                welcomePanel.scrollIntoView({ behavior: "smooth", block: "start" });
+                                startWelcomeMusic();
+                            }
+                        } else {
+                            if (accountPanel) accountPanel.classList.remove("hidden");
+                            const registrationFields = document.getElementById("visitor-registration-fields");
+                            if (registrationFields) registrationFields.classList.remove("hidden");
+                            if (saveButton) saveButton.classList.remove("hidden");
+                            if (message) {
+                                message.textContent = "أكمل بيانات ملفك لأول مرة: الاسم والاسم المستعار والنوع وتاريخ الميلاد.";
+                                message.style.color = "#047857";
+                            }
+                        }
+                    }, 0);
+                }
+            });
         }
 
         async function visitorGoogleSignIn() {
@@ -1789,6 +1977,13 @@
             const opening = fields.classList.contains("hidden");
             fields.classList.toggle("hidden", !opening);
             confirmWrap.classList.toggle("hidden", !opening);
+            const visitorPassword = document.getElementById("visitor-password");
+            const visitorEmail = document.getElementById("visitor-email");
+            if (visitorPassword) {
+                visitorPassword.setAttribute("autocomplete", opening ? "new-password" : "current-password");
+                visitorPassword.placeholder = opening ? "اختر كلمة مرور جديدة (6 أحرف على الأقل)" : "أدخل كلمة المرور";
+            }
+            if (visitorEmail) visitorEmail.setAttribute("autocomplete", "username");
             if (button) {
                 button.textContent = opening ? "تأكيد إنشاء الحساب" : "إنشاء حساب جديد";
                 button.setAttribute("onclick", opening ? "visitorSignUp()" : "toggleRegistrationFields()");
@@ -1817,6 +2012,7 @@
             const role = roleInput.value;
             const birthDate = birthDateInput.value;
             const email = emailInput.value.trim().toLowerCase();
+            passwordInput.setAttribute("autocomplete", "new-password");
             const password = passwordInput.value;
             const confirmPassword = confirmInput.value;
 
@@ -1887,8 +2083,21 @@
                         startWelcomeMusic();
                     }
                 } else {
-                    message.textContent = "تم إنشاء الحساب. افتح بريدك الإلكتروني واضغط رابط التأكيد، ثم ارجع وسجّل الدخول.";
+                    const otpPanel = document.getElementById("visitor-otp-panel");
+                    const otpMessage = document.getElementById("visitor-otp-message");
+                    if (otpPanel) otpPanel.classList.remove("hidden");
+                    if (otpMessage) {
+                        otpMessage.textContent = "تم إرسال رمز التأكيد إلى بريدك الإلكتروني.";
+                        otpMessage.style.color = "#047857";
+                    }
+                    message.textContent = "تم إنشاء الحساب. أدخل رمز التأكيد الذي وصل إلى بريدك لإكمال التسجيل.";
                     message.style.color = "#047857";
+                    const otpInput = document.getElementById("visitor-otp-code");
+                    if (otpInput) {
+                        otpInput.value = "";
+                        otpInput.focus();
+                        otpPanel.scrollIntoView({ behavior: "smooth", block: "center" });
+                    }
                 }
             } catch (error) {
                 console.error("Visitor sign-up error:", error);
@@ -1896,6 +2105,127 @@
                 message.style.color = "#dc2626";
             } finally {
                 if (button) { button.disabled = false; button.textContent = oldText || "إنشاء حساب مجاني"; }
+            }
+        }
+
+        async function verifyVisitorOTP() {
+            const emailInput = document.getElementById("visitor-email");
+            const codeInput = document.getElementById("visitor-otp-code");
+            const message = document.getElementById("visitor-otp-message");
+            const email = emailInput ? emailInput.value.trim().toLowerCase() : "";
+            const token = codeInput ? codeInput.value.trim().replace(/\s/g, "") : "";
+
+            if (!email || !/^\d{6}$/.test(token)) {
+                if (message) {
+                    message.textContent = "اكتب البريد الإلكتروني ورمز التأكيد المكوّن من 6 أرقام بشكل صحيح.";
+                    message.style.color = "#dc2626";
+                }
+                return;
+            }
+            if (!supabaseClient) {
+                if (message) {
+                    message.textContent = "خدمة الحسابات غير متاحة حالياً.";
+                    message.style.color = "#dc2626";
+                }
+                return;
+            }
+
+            const button = document.querySelector('button[onclick="verifyVisitorOTP()"]');
+            if (button) { button.disabled = true; button.textContent = "جارٍ التحقق..."; }
+            if (message) {
+                message.textContent = "جارٍ التحقق من الرمز...";
+                message.style.color = "#047857";
+            }
+
+            try {
+                const { data, error } = await supabaseClient.auth.verifyOtp({
+                    email: email,
+                    token: token,
+                    type: "email"
+                });
+                if (error) throw error;
+
+                const otpPanel = document.getElementById("visitor-otp-panel");
+                if (otpPanel) otpPanel.classList.add("hidden");
+
+                const accountMessage = document.getElementById("visitor-account-message");
+                if (accountMessage) {
+                    accountMessage.textContent = "تم تأكيد بريدك الإلكتروني بنجاح.";
+                    accountMessage.style.color = "#047857";
+                }
+
+                if (data && data.session) {
+                    const metadata = (data.user && data.user.user_metadata) || {};
+                    const nickname = metadata.nickname || metadata.display_name || "ضيفنا العزيز";
+                    const visitorNameField = document.getElementById("v-name");
+                    if (visitorNameField && metadata.display_name) visitorNameField.value = metadata.display_name;
+
+                    const accountPanel = document.getElementById("visitor-account-panel");
+                    const formPanel = document.getElementById("visitor-form-panel");
+                    const welcomePanel = document.getElementById("visitor-welcome-panel");
+                    const welcomeName = document.getElementById("visitor-welcome-name");
+                    if (welcomeName) welcomeName.textContent = nickname;
+                    if (accountPanel) accountPanel.classList.add("hidden");
+                    if (formPanel) formPanel.classList.add("hidden");
+                    if (welcomePanel) {
+                        welcomePanel.classList.remove("hidden");
+                        welcomePanel.scrollIntoView({ behavior: "smooth", block: "start" });
+                        startWelcomeMusic();
+                    }
+                } else if (accountMessage) {
+                    accountMessage.textContent = "تم تأكيد البريد بنجاح. سجّل الدخول الآن باستخدام بريدك وكلمة المرور.";
+                }
+            } catch (error) {
+                console.error("Visitor OTP verification error:", error);
+                if (message) {
+                    message.textContent = "تعذر تأكيد الرمز: " + (error.message || "تأكد من الرمز وحاول مرة أخرى.");
+                    message.style.color = "#dc2626";
+                }
+            } finally {
+                if (button) { button.disabled = false; button.textContent = "تأكيد البريد الإلكتروني"; }
+            }
+        }
+
+        async function resendVisitorOTP() {
+            const emailInput = document.getElementById("visitor-email");
+            const message = document.getElementById("visitor-otp-message");
+            const email = emailInput ? emailInput.value.trim().toLowerCase() : "";
+
+            if (!email) {
+                if (message) {
+                    message.textContent = "اكتب بريدك الإلكتروني أولاً.";
+                    message.style.color = "#dc2626";
+                }
+                return;
+            }
+            if (!supabaseClient) {
+                if (message) {
+                    message.textContent = "خدمة الحسابات غير متاحة حالياً.";
+                    message.style.color = "#dc2626";
+                }
+                return;
+            }
+
+            const button = document.querySelector('button[onclick="resendVisitorOTP()"]');
+            if (button) { button.disabled = true; button.textContent = "جارٍ إرسال الرمز..."; }
+            try {
+                const { error } = await supabaseClient.auth.resend({
+                    type: "signup",
+                    email: email
+                });
+                if (error) throw error;
+                if (message) {
+                    message.textContent = "تم طلب إعادة إرسال رمز التأكيد. راجع بريدك الوارد والرسائل غير المرغوب فيها.";
+                    message.style.color = "#047857";
+                }
+            } catch (error) {
+                console.error("Visitor OTP resend error:", error);
+                if (message) {
+                    message.textContent = "تعذر إعادة إرسال الرمز: " + (error.message || "حاول مرة أخرى بعد قليل.");
+                    message.style.color = "#dc2626";
+                }
+            } finally {
+                if (button) { button.disabled = false; button.textContent = "إعادة إرسال الرمز"; }
             }
         }
 
@@ -1910,6 +2240,8 @@
                 return;
             }
 
+            emailInput.setAttribute("autocomplete", "username");
+            passwordInput.setAttribute("autocomplete", "current-password");
             const email = emailInput.value.trim().toLowerCase();
             const password = passwordInput.value;
 
@@ -2035,13 +2367,18 @@
         }
 
         async function forgotPassword() {
-            const email = prompt("أدخل البريد الإلكتروني للمدير:");
-            if (!email || !email.trim()) { alert("يرجى إدخال البريد الإلكتروني"); return; }
-            const { error } = await supabaseClient.auth.resetPasswordForEmail(email.trim(), {
-                redirectTo: "https://mohmedfader-glitch.github.io/marriage-ai-platform/"
-            });
-            if (error) alert("خطأ: " + error.message);
-            else alert("تم إرسال رابط تغيير كلمة المرور إلى بريدك الإلكتروني");
+            const email = "mohmed.fader@gmail.com";
+            const { error } = await supabaseClient.auth.resetPasswordForEmail(email);
+            if (error) {
+                alert("تعذر إرسال كود الاستعادة: " + error.message);
+                return;
+            }
+            document.getElementById("recovery-code-input").value = "";
+            document.getElementById("recovery-password-step").classList.add("hidden");
+            document.getElementById("recovery-code-step").classList.remove("hidden");
+            document.getElementById("reset-password-message").textContent = "تم إرسال كود الاستعادة إلى بريد الإدارة. أدخل الكود المكوّن من 6 أرقام.";
+            document.getElementById("reset-password-message").style.color = "#047857";
+            showPasswordRecoveryPanel();
         }
 
         async function logoutAdmin() {
@@ -2061,11 +2398,31 @@
             if (adminPanel) adminPanel.classList.add("hidden");
             if (authBox) authBox.classList.remove("hidden");
             stopAdminNotificationPolling();
+            updateAdminContactVisibility();
             switchMode("visitor");
             notifyUser("تم الخروج من لوحة الإدارة");
         }
 
+        function updateAdminContactVisibility() {
+            var topEl = document.getElementById("topbar-admin-contact");
+            var hdrEl = document.getElementById("header-admin-contact");
+            var frmEl = document.getElementById("form-admin-contact");
+            var ftrEl = document.getElementById("footer-admin-brand");
+            if (isAdminLogged) {
+                if (topEl) topEl.innerHTML = '<a href="https://wa.me/' + ADMIN_WA_NUMBER + '" target="_blank" rel="noopener noreferrer" dir="ltr" class="underline">01095383936</a>';
+                if (hdrEl) hdrEl.textContent = "01095383936";
+                if (frmEl) frmEl.textContent = "إدارة: 01095383936";
+                if (ftrEl) ftrEl.textContent = "منصة قسمتنا للزواج بالذكاء الاصطناعي • إدارة: 01095383936";
+            } else {
+                if (topEl) topEl.textContent = "تواصل سري عبر الإدارة";
+                if (hdrEl) hdrEl.textContent = "تواصل بإشراف الإدارة";
+                if (frmEl) frmEl.textContent = "إدارة قسمتنا • سرية تامة";
+                if (ftrEl) ftrEl.textContent = "منصة قسمتنا للتوافق والزواج الشرعي • بإشراف الإدارة";
+            }
+        }
+
         function refreshAdminUI() {
+            updateAdminContactVisibility();
             renderAdminList();
             loadRegistrationRequests();
         }
@@ -2165,6 +2522,16 @@
             var totalRequestsEl = document.getElementById("admin-total-requests");
             if (!grid) return;
 
+            const { data: { session } } = await supabaseClient.auth.getSession();
+            if (!session) {
+                grid.innerHTML = '<p class="text-red-600 font-bold">يجب تسجيل دخول المدير أولاً.</p>';
+                return;
+            }
+            const { data:isAdmin } = await supabaseClient.rpc("is_main_admin");
+            if (!isAdmin){
+                grid.innerHTML='<p class="text-red-600 font-bold">الحساب الحالي ليس مديراً.</p>';
+                return;
+            }
             grid.innerHTML = '<p class="text-sm text-gray-500">جارٍ تحميل الطلبات...</p>';
 
             try {
@@ -2435,7 +2802,10 @@
         window.switchMode = switchMode;
         window.setPublicFilter = setPublicFilter;
         window.visitorSignIn = visitorSignIn;
+        window.visitorLogout = visitorLogout;
         window.visitorSignUp = visitorSignUp;
+        window.verifyVisitorOTP = verifyVisitorOTP;
+        window.resendVisitorOTP = resendVisitorOTP;
         window.visitorGoogleSignIn = visitorGoogleSignIn;
         window.saveGoogleProfile = saveGoogleProfile;
         window.toggleRegistrationFields = toggleRegistrationFields;
@@ -2455,6 +2825,7 @@
         document.addEventListener("DOMContentLoaded", function() {
             renderPublicApprovedList();
             loadVisitorNotifications(false);
+            updateAdminContactVisibility();
         });
     </script>
 </body>
