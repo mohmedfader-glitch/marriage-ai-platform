@@ -644,6 +644,10 @@
                         <p class="text-sm text-gray-600 mt-2">أدخل كلمة مرور المدير للمتابعة</p>
                     </div>
                     <div>
+                        <label for="adminEmail" class="block text-sm font-bold mb-2">البريد الإلكتروني للإدارة</label>
+                        <input id="adminEmail" type="email" autocomplete="username" value="mohmed.fader@gmail.com" placeholder="أدخل البريد الإلكتروني للمدير" class="w-full px-4 py-3 rounded-xl border border-gray-300 text-left" dir="ltr">
+                    </div>
+                    <div>
                         <label for="adminPassword" class="block text-sm font-bold mb-2">كلمة مرور الإدارة</label>
                         <div class="relative flex items-center">
                             <input id="adminPassword" type="password" autocomplete="current-password" placeholder="أدخل كلمة المرور" class="w-full pl-20 pr-4 py-3 rounded-xl border border-gray-300 text-left" dir="ltr">
@@ -1399,8 +1403,11 @@
             panel.scrollIntoView({ behavior: "smooth", block: "start" });
         }
 
+        var isVisitorFormSubmitting = false;
         document.getElementById("visitor-form").addEventListener("submit", async function(e) {
             e.preventDefault();
+            if (isVisitorFormSubmitting) return;
+            isVisitorFormSubmitting = true;
             var form = this;
             var submitButton = form.querySelector('button[type="submit"]');
             var originalButtonText = submitButton ? submitButton.textContent : "إرسال البيانات";
@@ -1509,6 +1516,7 @@
                 console.error("Registration error:", err);
                 alert("تعذر إرسال الطلب: " + (err.message || "حدث خطأ غير معروف"));
             } finally {
+                isVisitorFormSubmitting = false;
                 if (submitButton) { submitButton.disabled = false; submitButton.textContent = originalButtonText; }
             }
         });
@@ -2391,46 +2399,71 @@
             message.style.color = "#047857";
         }
 
+        var isAdminLoginSubmitting = false;
         async function loginAdmin() {
-            const email = "mohmed.fader@gmail.com";
+            if (isAdminLoginSubmitting) return;
+            const emailInput = document.getElementById("adminEmail");
+            const email = (emailInput && emailInput.value ? emailInput.value.trim().toLowerCase() : "mohmed.fader@gmail.com");
             const password = document.getElementById("adminPassword").value;
-            if (!password) { alert("من فضلك أدخل كلمة المرور"); return; }
+            const errorBox = document.getElementById("admin-auth-err");
+            const submitBtn = document.querySelector('#admin-login-form button[type="submit"]');
 
-            const { error } = await supabaseClient.auth.signInWithPassword({ email: email, password: password });
-
-            if (error) {
-                const errorBox = document.getElementById("admin-auth-err");
-                if (errorBox) { errorBox.textContent = "تعذر تسجيل الدخول: " + error.message; errorBox.classList.remove("hidden"); }
-                else alert("تعذر تسجيل الدخول: " + error.message);
+            if (!email) {
+                if (errorBox) { errorBox.textContent = "من فضلك أدخل البريد الإلكتروني للمدير"; errorBox.classList.remove("hidden"); }
+                else alert("من فضلك أدخل البريد الإلكتروني للمدير");
+                return;
+            }
+            if (!password) {
+                if (errorBox) { errorBox.textContent = "من فضلك أدخل كلمة المرور"; errorBox.classList.remove("hidden"); }
+                else alert("من فضلك أدخل كلمة المرور");
                 return;
             }
 
-            const { data: sessionData } = await supabaseClient.auth.getSession();
-            const isAdmin = await verifyMainAdminPrivilege(sessionData && sessionData.session ? sessionData.session : { user: { email: email } });
+            isAdminLoginSubmitting = true;
+            const origBtnText = submitBtn ? submitBtn.textContent : "دخول إلى لوحة الإدارة";
+            if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = "جارٍ تسجيل الدخول..."; }
 
-            if (!isAdmin) {
-                await supabaseClient.auth.signOut();
-                alert("هذا الحساب ليس لديه صلاحية المدير الرئيسي");
-                return;
+            try {
+                const { error } = await supabaseClient.auth.signInWithPassword({ email: email, password: password });
+
+                if (error) {
+                    if (errorBox) { errorBox.textContent = "تعذر تسجيل الدخول: " + error.message; errorBox.classList.remove("hidden"); }
+                    else alert("تعذر تسجيل الدخول: " + error.message);
+                    return;
+                }
+
+                const { data: sessionData } = await supabaseClient.auth.getSession();
+                const isAdmin = await verifyMainAdminPrivilege(sessionData && sessionData.session ? sessionData.session : { user: { email: email } });
+
+                if (!isAdmin) {
+                    await supabaseClient.auth.signOut();
+                    if (errorBox) { errorBox.textContent = "هذا الحساب ليس لديه صلاحية المدير الرئيسي"; errorBox.classList.remove("hidden"); }
+                    else alert("هذا الحساب ليس لديه صلاحية المدير الرئيسي");
+                    return;
+                }
+                isAdminLogged = true;
+                if (errorBox) errorBox.classList.add("hidden");
+                document.getElementById("admin-auth-box").classList.add("hidden");
+                document.getElementById("admin-panel").classList.remove("hidden");
+                refreshAdminUI();
+                if ("Notification" in window && Notification.permission === "granted") {
+                    adminNotificationsEnabled = true;
+                    var notificationStatus = document.getElementById("admin-notification-status");
+                    var notificationButton = document.getElementById("enable-admin-notifications-btn");
+                    if (notificationStatus) notificationStatus.textContent = "الإشعارات مفعّلة للطلبات الجديدة";
+                    if (notificationButton) notificationButton.textContent = "🔔 الإشعارات مفعّلة";
+                    checkForNewAdminRequests(true).then(startAdminNotificationPolling);
+                }
+                notifyUser("تم تسجيل دخول المدير بنجاح");
+            } finally {
+                isAdminLoginSubmitting = false;
+                if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = origBtnText; }
             }
-            isAdminLogged = true;
-            document.getElementById("admin-auth-err").classList.add("hidden");
-            document.getElementById("admin-auth-box").classList.add("hidden");
-            document.getElementById("admin-panel").classList.remove("hidden");
-            refreshAdminUI();
-            if ("Notification" in window && Notification.permission === "granted") {
-                adminNotificationsEnabled = true;
-                var notificationStatus = document.getElementById("admin-notification-status");
-                var notificationButton = document.getElementById("enable-admin-notifications-btn");
-                if (notificationStatus) notificationStatus.textContent = "الإشعارات مفعّلة للطلبات الجديدة";
-                if (notificationButton) notificationButton.textContent = "🔔 الإشعارات مفعّلة";
-                checkForNewAdminRequests(true).then(startAdminNotificationPolling);
-            }
-            alert("تم تسجيل دخول المدير بنجاح");
         }
 
         async function forgotPassword() {
-            const email = "mohmed.fader@gmail.com";
+            const emailInput = document.getElementById("adminEmail");
+            const email = (emailInput && emailInput.value ? emailInput.value.trim().toLowerCase() : "mohmed.fader@gmail.com");
             const { error } = await supabaseClient.auth.resetPasswordForEmail(email);
             if (error) {
                 alert("تعذر إرسال كود الاستعادة: " + error.message);
