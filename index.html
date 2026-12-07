@@ -2690,7 +2690,6 @@ if (!session || !session.access_token || !session.user) {
     }
     return;
 }
-
                 var isAdmin = await verifyMainAdminPrivilege(session);
                 if (!isAdmin) {
                     isAdminLogged = false;
