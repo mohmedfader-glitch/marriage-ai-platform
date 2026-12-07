@@ -2323,6 +2323,7 @@ async function loadRegistrationRequests() {
             loadVisitorNotifications(false);
         });
   // ============ استعادة جلسة المدير بعد إعادة تحميل الصفحة ============
+// ============ استعادة جلسة المدير بعد إعادة تحميل الصفحة ============
 document.addEventListener("DOMContentLoaded", async function () {
     if (localStorage.getItem('qismatna_admin_logged') === 'true') {
         try {
@@ -2345,28 +2346,7 @@ document.addEventListener("DOMContentLoaded", async function () {
         }
     }
 });
-document.addEventListener("DOMContentLoaded", async function () {
-    if (localStorage.getItem('qismatna_admin_logged') === 'true') {
-        try {
-            const { data } = await supabaseClient.auth.getSession();
-            if (data && data.session) {
-                isAdminLogged = true;
-                document.getElementById("admin-auth-box").classList.add("hidden");
-                document.getElementById("admin-panel").classList.remove("hidden");
-                document.getElementById("admin-section").classList.remove("hidden");
-                document.getElementById("visitor-section").classList.add("hidden");
-                document.getElementById("btn-mode-admin").classList.add("bg-gold-500", "text-white", "shadow");
-                document.getElementById("btn-mode-visitor").classList.remove("bg-gold-500", "text-white", "shadow");
-                refreshAdminUI();
-            } else {
-                localStorage.removeItem('qismatna_admin_logged');
-            }
-        } catch (e) {
-            console.warn("Session restore failed:", e);
-            localStorage.removeItem('qismatna_admin_logged');
-        }
-    }
-});
+        });
     </script>
 </body>
 </html>
