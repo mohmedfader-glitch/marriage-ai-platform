@@ -1855,45 +1855,162 @@
                 notifyUser("تعذر تسجيل الخروج. حاول مرة أخرى.");
             }
         }
+var isRestoringAdminSession = false;
 
-        async function restoreAdminSession(session) {
-            if (!session || !session.user) return;
-            const email = String(session.user.email || "").toLowerCase();
-            if (email !== "mohmed.fader@gmail.com") return;
+async function verifyMainAdminPrivilege(session) {
+    if (!session || !session.user) return false;
+    var email = String(session.user.email || "").toLowerCase();
+    return email === "mohmed.fader@gmail.com";
+}
 
-            try {
-                const isAdmin = await verifyMainAdminPrivilege(session);
-                if (!isAdmin) {
-                    isAdminLogged = false;
-                    return;
-                }
+async function restoreAdminSession(session) {
+    if (!session || !session.user || isRestoringAdminSession) return;
+    const email = String(session.user.email || "").toLowerCase();
+    if (email !== "mohmed.fader@gmail.com") return;
 
-                isAdminLogged = true;
-                const authBox = document.getElementById("admin-auth-box");
-                const adminPanel = document.getElementById("admin-panel");
-                if (authBox) authBox.classList.add("hidden");
-                if (adminPanel) adminPanel.classList.remove("hidden");
+    isRestoringAdminSession = true;
+    try {
+        isAdminLogged = true;
+        const authBox = document.getElementById("admin-auth-box");
+        const adminPanel = document.getElementById("admin-panel");
+        if (authBox) authBox.classList.add("hidden");
+        if (adminPanel) adminPanel.classList.remove("hidden");
 
-                // استعادة وضع الإدارة بعد إعادة تحميل الصفحة.
-                switchMode("admin");
-                refreshAdminUI();
-                setTimeout(function() {
-                    if (isAdminLogged) loadRegistrationRequests();
-                }, 400);
+        switchMode("admin");
+        updateAdminContactVisibility();
+        if (typeof renderAdminList === "function") renderAdminList();
+        await loadRegistrationRequests();
+    } catch (error) {
+        console.error("Admin session restore error:", error);
+    } finally {
+        isRestoringAdminSession = false;
+    }
+}
 
-                if ("Notification" in window && Notification.permission === "granted") {
-                    adminNotificationsEnabled = true;
-                    const status = document.getElementById("admin-notification-status");
-                    const button = document.getElementById("enable-admin-notifications-btn");
-                    if (status) status.textContent = "الإشعارات مفعّلة للطلبات الجديدة";
-                    if (button) button.textContent = "🔔 الإشعارات مفعّلة";
-                    checkForNewAdminRequests(true).then(startAdminNotificationPolling);
-                }
-            } catch (error) {
-                console.error("Admin session restore error:", error);
+async function loadRegistrationRequests() {
+    if (isLoadingRegistrationRequests) return;
+    var grid = document.getElementById("registration-requests-grid");
+    var messageBox = document.getElementById("registration-requests-message");
+    var totalMembersEl = document.getElementById("admin-total-members");
+    var totalRequestsEl = document.getElementById("admin-total-requests");
+    if (!grid) return;
+
+    if (messageBox) {
+        messageBox.textContent = "";
+        messageBox.classList.add("hidden");
+    }
+
+    if (!supabaseClient || !supabaseClient.auth) {
+        grid.innerHTML = '<p class="text-red-600 font-bold">خدمة قاعدة البيانات غير متاحة حاليًا.</p>';
+        return;
+    }
+
+    isLoadingRegistrationRequests = true;
+    grid.innerHTML = '<p class="text-sm text-gray-500">جارٍ تحميل الطلبات...</p>';
+
+    try {
+        var sessionRes = await supabaseClient.auth.getSession();
+        var session = (sessionRes && sessionRes.data && sessionRes.data.session) ? sessionRes.data.session : null;
+
+        if (!session || !session.access_token || !session.user) {
+            stopAdminNotificationPolling();
+            if (!isAdminLogged) {
+                grid.innerHTML = '<p class="text-red-600 font-bold">الجلسة غير نشطة أو انتهت (401). يرجى تسجيل الدخول مرة أخرى بحساب المدير.</p>';
+            } else {
+                grid.innerHTML = '<p class="text-amber-600 font-bold">جارٍ تحديث الجلسة... اضغط تحديث الطلبات بعد قليل.</p>';
             }
+            return;
         }
 
+        var result = await supabaseClient.rpc("get_registration_requests_for_admin");
+        if (result.error) throw result.error;
+        var rows = Array.isArray(result.data) ? result.data : [];
+
+        var uniqueUsers = new Set(
+            rows.map(function(r) { return r.user_id || r.phone || r.profile_code; }).filter(Boolean)
+        );
+        if (totalMembersEl) totalMembersEl.textContent = uniqueUsers.size > 0 ? uniqueUsers.size : rows.length;
+        if (totalRequestsEl) totalRequestsEl.textContent = rows.length;
+
+        window.__adminDbRequests = rows.map(function(r) {
+            return {
+                id: r.id,
+                code: r.profile_code || "-",
+                name: r.display_name || r.nickname || "-",
+                nickname: r.nickname || "-",
+                gender: r.gender || "",
+                age: r.age || "",
+                height: r.height || "",
+                weight: r.weight || "",
+                skinTone: r.skin_tone || "",
+                country: r.country || "",
+                city: r.governorate || "",
+                area: r.area || "",
+                work: r.work || "",
+                job: r.job || "",
+                maritalStatus: r.marital_status || "",
+                childrenCount: r.children_count !== null && r.children_count !== undefined ? r.children_count : "",
+                fatherJob: r.father_job || "",
+                motherJob: r.mother_job || "",
+                religion: r.religion || "",
+                specs: r.specs || "",
+                status: r.status || "pending"
+            };
+        });
+        if (typeof renderAdminList === "function") renderAdminList();
+
+        if (!rows.length) {
+            grid.innerHTML = '<p class="text-sm text-gray-500">لا توجد طلبات مسجلة حتى الآن.</p>';
+            return;
+        }
+
+        grid.innerHTML = "";
+        rows.forEach(function(req) {
+            var card = document.createElement("div");
+            card.className = "bg-white rounded-2xl border border-cream-200 shadow-sm p-5 space-y-3";
+            card.innerHTML =
+                '<div class="flex items-center justify-between border-b border-cream-200 pb-3">' +
+                    '<div><span class="text-[11px] text-gray-500 block">كود الطلب</span><span class="font-extrabold text-emerald-950 text-lg">' + escapeHtml(req.profile_code || "-") + '</span></div>' +
+                    '<span class="text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-800">' + escapeHtml(req.status || "pending") + '</span>' +
+                '</div>' +
+                '<ul class="space-y-1 text-xs sm:text-sm text-gray-700">' +
+                    '<li><strong>الاسم:</strong> ' + escapeHtml(req.display_name || "-") + '</li>' +
+                    '<li><strong>النوع:</strong> ' + (req.gender === "male" ? "عريس" : "عروس") + '</li>' +
+                    '<li><strong>السن:</strong> ' + escapeHtml(req.age || "-") + '</li>' +
+                    '<li><strong>المحافظة:</strong> ' + escapeHtml(req.governorate || "-") + '</li>' +
+                    '<li><strong>المؤهل/العمل:</strong> ' + escapeHtml(req.work || "-") + '</li>' +
+                    '<li><strong>الحالة:</strong> ' + escapeHtml(req.marital_status || "-") + '</li>' +
+                    '<li><strong>الالتزام:</strong> ' + escapeHtml(req.religion || "-") + '</li>' +
+                '</ul>';
+            grid.appendChild(card);
+        });
+    } catch (err) {
+        console.error("Load requests error:", err);
+        var code = (err && err.code) ? String(err.code) : "";
+        var errMsg = (err && (err.message || err.details || err.hint)) ? String(err.message || err.details || err.hint) : String(err);
+        var lower = (code + " " + errMsg).toLowerCase();
+
+        if (lower.includes("42501") || lower.includes("permission denied")) {
+            grid.innerHTML = '<p class="text-sm text-red-600 font-bold">لا توجد صلاحية تنفيذ لدالة get_registration_requests_for_admin في قاعدة البيانات (42501). راجع صلاحيات الدالة في Supabase.</p>';
+            return;
+        }
+        if (lower.includes("429")) {
+            grid.innerHTML = '<p class="text-sm text-amber-600 font-bold">تم تجاوز حد الطلبات المؤقت (429). انتظر دقيقة ثم اضغط تحديث الطلبات.</p>';
+            return;
+        }
+        if (lower.includes("401") || lower.includes("jwt")) {
+            if (!isAdminLogged) {
+                grid.innerHTML = '<p class="text-red-600 font-bold">الجلسة غير نشطة أو انتهت (401). يرجى تسجيل الدخول مرة أخرى بحساب المدير.</p>';
+            } else {
+                grid.innerHTML = '<p class="text-sm text-amber-600 font-bold">تعذر التحقق من الجلسة مؤقتًا (401). أعد المحاولة بعد قليل.</p>';
+            }
+            return;
+        }
+        grid.innerHTML = '<p class="text-sm text-red-600">تعذر تحميل الطلبات: ' + escapeHtml(errMsg) + '</p>';
+    } finally {
+        isLoadingRegistrationRequests = false;
+    }
+}
         if (supabaseClient && supabaseClient.auth) { supabaseClient.auth.onAuthStateChange((event, session) => {
             if (event === "INITIAL_SESSION" || event === "SIGNED_IN" || event === "TOKEN_REFRESHED") {
                 if (session && session.user) {
