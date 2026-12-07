@@ -2681,13 +2681,15 @@
             try {
                 var sessionRes = await supabaseClient.auth.getSession();
                 var session = (sessionRes && sessionRes.data && sessionRes.data.session) ? sessionRes.data.session : null;
-
-                if (!session || !session.access_token || !session.user) {
-                    isAdminLogged = false;
-                    stopAdminNotificationPolling();
-                    grid.innerHTML = '<p class="text-red-600 font-bold">الجلسة غير نشطة أو انتهت (401). يرجى تسجيل الدخول مرة أخرى بحساب المدير.</p>';
-                    return;
-                }
+if (!session || !session.access_token || !session.user) {
+    stopAdminNotificationPolling();
+    if (!isAdminLogged) {
+        grid.innerHTML = '<p class="text-red-600 font-bold">الجلسة غير نشطة أو انتهت (401). يرجى تسجيل الدخول مرة أخرى بحساب المدير.</p>';
+    } else {
+        grid.innerHTML = '<p class="text-amber-600 font-bold">جارٍ تحديث الجلسة... إذا استمر التنبيه اضغط تحديث الطلبات.</p>';
+    }
+    return;
+}
 
                 var isAdmin = await verifyMainAdminPrivilege(session);
                 if (!isAdmin) {
