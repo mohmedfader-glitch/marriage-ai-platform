@@ -1951,8 +1951,8 @@
                 alert("هذا الحساب ليس لديه صلاحية المدير الرئيسي");
                 return;
             }
-            isAdminLogged = true;
-localStorage.setItem('qismatna_admin_logged', 'true');  // ← أضف هذا السطر
+       isAdminLogged = true;
+localStorage.setItem('qismatna_admin_logged', 'true');
 document.getElementById("admin-auth-err").classList.add("hidden");
             document.getElementById("admin-auth-box").classList.add("hidden");
             document.getElementById("admin-panel").classList.remove("hidden");
@@ -2317,12 +2317,13 @@ async function loadRegistrationRequests() {
         window.toggleJourneyMusic = toggleJourneyMusic;
         window.startWelcomeMusic = startWelcomeMusic;
         window.stopWelcomeMusic = stopWelcomeMusic;
+    
         window.toggleGuardianField = toggleGuardianField;
         document.addEventListener("DOMContentLoaded", function() {
-            renderPublicApprovedList();
-            loadVisitorNotifications(false);
-        });
-  // ============ استعادة جلسة المدير بعد إعادة تحميل الصفحة ============
+    renderPublicApprovedList();
+    loadVisitorNotifications(false);
+});
+
 // ============ استعادة جلسة المدير بعد إعادة تحميل الصفحة ============
 document.addEventListener("DOMContentLoaded", async function () {
     if (localStorage.getItem('qismatna_admin_logged') === 'true') {
@@ -2346,7 +2347,6 @@ document.addEventListener("DOMContentLoaded", async function () {
         }
     }
 });
-        });
     </script>
 </body>
 </html>
