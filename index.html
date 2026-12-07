@@ -1478,18 +1478,22 @@
             try {
                 // استخدام الدالة الآمنة التي لا تُرجع التفاصيل الشخصية الإضافية.
                 var result = await supabaseClient.rpc("get_public_approved_guest_profiles_safe");
+              console.log(result.data);
                 if (result.error) throw result.error;
 
                 // لا نحتفظ في بطاقات الزوار إلا بالبيانات الأساسية المسموح بعرضها.
                 var guestRecords = (result.data || []).map(function(item) {
-                    return {
-                        code: item.profile_code,
-                        gender: item.gender,
-                        age: item.age,
-                        city: item.city || item.governorate || "",
-                        work: item.work || "",
-                        maritalStatus: item.marital_status || ""
-                    };
+              return {
+    code: item.profile_code,
+    gender: item.gender,
+    age: item.age,
+    city: item.city || item.governorate || "",
+    work: item.work || "",
+    maritalStatus: item.marital_status || "",
+    height: item.height || "",
+    weight: item.weight || "",
+    skinTone: item.skin_tone || ""
+};
                 });
 
                 guestRecords.forEach(function(item) {
@@ -1542,12 +1546,15 @@
 
                     var list = document.createElement("ul");
                     list.className = "space-y-1.5 text-xs sm:text-sm text-gray-700 mb-3";
-                    var fields = [
-                        ["السن والحالة", (item.age || "") + " سنة (" + (item.maritalStatus || "") + ")"],
-                        ["المحافظة", item.city || ""],
-                     
-                        ["المؤهل / العمل", item.work || ""]
-                    ];
+                  var fields = [
+    ["السن والحالة", record.age + " سنة (" + record.maritalStatus + ")"],
+    ["المحافظة", record.city],
+    ["المؤهل/العمل", record.work],
+    ["الطول", (record.height || "غير محدد") + " سم"],
+    ["الوزن", (record.weight || "غير محدد") + " كجم"],
+    ["لون البشرة", record.skinTone || "غير محدد"]
+];
+               
 
                     fields.forEach(function(pair) {
                         if (!pair[1]) return;
