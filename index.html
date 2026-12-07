@@ -2635,18 +2635,30 @@
             return null;
         }
 
+        var isLoadingRegistrationRequests = false;
+
         async function verifyMainAdminPrivilege(session) {
-            if (!session || !session.user) return false;
+            if (!session || !session.user || !session.access_token) return false;
             var email = String(session.user.email || "").toLowerCase();
+            if (email !== "mohmed.fader@gmail.com") return false;
             try {
                 var rpcRes = await supabaseClient.rpc("is_main_admin");
-                if (!rpcRes.error && rpcRes.data === true) return true;
+                if (rpcRes.error) {
+                    var codeOrMsg = String((rpcRes.error.code || "") + " " + (rpcRes.error.message || "")).toLowerCase();
+                    if (codeOrMsg.includes("401") || codeOrMsg.includes("jwt")) {
+                        return false;
+                    }
+                    return true;
+                }
+                return rpcRes.data === true;
             } catch (e) {
                 console.warn("is_main_admin RPC fallback check:", e);
+                return false;
             }
-            return email === "mohmed.fader@gmail.com";
         }
-async function loadRegistrationRequests() {
+
+        async function loadRegistrationRequests() {
+            if (isLoadingRegistrationRequests) return;
             var grid = document.getElementById("registration-requests-grid");
             var messageBox = document.getElementById("registration-requests-message");
             var totalMembersEl = document.getElementById("admin-total-members");
@@ -2658,36 +2670,36 @@ async function loadRegistrationRequests() {
                 messageBox.classList.add("hidden");
             }
 
-            grid.innerHTML = '<p class="text-sm text-gray-500">جارٍ التحقق من الجلسة وتحميل الطلبات...</p>';
-
             if (!supabaseClient || !supabaseClient.auth) {
                 grid.innerHTML = '<p class="text-red-600 font-bold">خدمة قاعدة البيانات غير متاحة حاليًا.</p>';
                 return;
             }
 
-            var session = await waitForActiveSession(3500);
-            if (!session) {
-                try {
-                    var uRes = await supabaseClient.auth.getUser();
-                    if (uRes && uRes.data && uRes.data.user) {
-                        session = { user: uRes.data.user };
-                    }
-                } catch (e) {}
-            }
-            if (!session && !isAdminLogged) {
-                grid.innerHTML = '<p class="text-red-600 font-bold">يجب تسجيل دخول المدير أولاً.</p>';
-                return;
-            }
+            isLoadingRegistrationRequests = true;
+            grid.innerHTML = '<p class="text-sm text-gray-500">جارٍ التحقق من الجلسة وتحميل الطلبات...</p>';
 
-            var isAdmin = await verifyMainAdminPrivilege(session || { user: { email: "mohmed.fader@gmail.com" } });
-            if (!isAdmin && !isAdminLogged) {
-                grid.innerHTML = '<p class="text-red-600 font-bold">الحساب الحالي ليس مديراً.</p>';
-                return;
-            }
+            try {
+                var sessionRes = await supabaseClient.auth.getSession();
+                var session = (sessionRes && sessionRes.data && sessionRes.data.session) ? sessionRes.data.session : null;
 
-            isAdminLogged = true;
-            grid.innerHTML = '<p class="text-sm text-gray-500">جارٍ تحميل الطلبات...</p>';
-    try {
+                if (!session || !session.access_token || !session.user) {
+                    isAdminLogged = false;
+                    stopAdminNotificationPolling();
+                    grid.innerHTML = '<p class="text-red-600 font-bold">الجلسة غير نشطة أو انتهت (401). يرجى تسجيل الدخول مرة أخرى بحساب المدير.</p>';
+                    return;
+                }
+
+                var isAdmin = await verifyMainAdminPrivilege(session);
+                if (!isAdmin) {
+                    isAdminLogged = false;
+                    stopAdminNotificationPolling();
+                    grid.innerHTML = '<p class="text-red-600 font-bold">الحساب الحالي ليس مديراً أو الجلسة غير مصرح لها.</p>';
+                    return;
+                }
+
+                isAdminLogged = true;
+                grid.innerHTML = '<p class="text-sm text-gray-500">جارٍ تحميل الطلبات...</p>';
+
                 var result = await supabaseClient.rpc("get_registration_requests_for_admin");
                 if (result.error) throw result.error;
                 var rows = Array.isArray(result.data) ? result.data : [];
@@ -2831,8 +2843,15 @@ async function loadRegistrationRequests() {
             } catch (err) {
                 console.error("Load requests error:", err);
                 var errMsg = (err && (err.message || err.details || err.hint)) ? (err.message || err.details || err.hint) : String(err);
+                var lowerErr = String(errMsg).toLowerCase();
+                if (lowerErr.includes("401") || lowerErr.includes("jwt") || lowerErr.includes("429")) {
+                    stopAdminNotificationPolling();
+                    errMsg = "انتهت صلاحية الجلسة أو تم تجاوز حد المحاولات (401/429). اضغط خروج الإدارة ثم سجل الدخول مجددًا.";
+                }
                 if (messageBox) { messageBox.textContent = "تعذر تحميل الطلبات: " + errMsg; messageBox.classList.remove("hidden"); }
                 grid.innerHTML = '<p class="text-sm text-red-600">تعذر تحميل الطلبات.</p>';
+            } finally {
+                isLoadingRegistrationRequests = false;
             }
         }
         window.loadRegistrationRequests = loadRegistrationRequests;
