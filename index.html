@@ -1546,13 +1546,13 @@
 
                     var list = document.createElement("ul");
                     list.className = "space-y-1.5 text-xs sm:text-sm text-gray-700 mb-3";
-                  var fields = [
-    ["السن والحالة", record.age + " سنة (" + record.maritalStatus + ")"],
-    ["المحافظة", record.city],
-    ["المؤهل/العمل", record.work],
-    ["الطول", (record.height || "غير محدد") + " سم"],
-    ["الوزن", (record.weight || "غير محدد") + " كجم"],
-    ["لون البشرة", record.skinTone || "غير محدد"]
+              var fields = [
+    ["السن والحالة", item.age + " سنة (" + item.maritalStatus + ")"],
+    ["المحافظة", item.city],
+    ["المؤهل/العمل", item.work],
+    ["الطول", (item.height || "غير محدد") + " سم"],
+    ["الوزن", (item.weight || "غير محدد") + " كجم"],
+    ["لون البشرة", item.skinTone || "غير محدد"]
 ];
                
 
