@@ -1952,7 +1952,8 @@
                 return;
             }
             isAdminLogged = true;
-            document.getElementById("admin-auth-err").classList.add("hidden");
+localStorage.setItem('qismatna_admin_logged', 'true');  // ← أضف هذا السطر
+document.getElementById("admin-auth-err").classList.add("hidden");
             document.getElementById("admin-auth-box").classList.add("hidden");
             document.getElementById("admin-panel").classList.remove("hidden");
             refreshAdminUI();
@@ -1982,7 +1983,8 @@
                 if (typeof supabaseClient !== "undefined" && supabaseClient.auth) await supabaseClient.auth.signOut();
             } catch (e) { console.error(e); }
 
-            isAdminLogged = false;
+           isAdminLogged = false;
+localStorage.removeItem('qismatna_admin_logged');  // ← أضف هذا السطر
             var passwordInput = document.getElementById("adminPassword");
             var toggleBtn = document.getElementById("toggleAdminPasswordBtn");
             if (passwordInput) { passwordInput.value = ""; passwordInput.type = "password"; }
@@ -2090,69 +2092,80 @@
         function stopAdminNotificationPolling() {
             if (adminNotificationTimer) { clearInterval(adminNotificationTimer); adminNotificationTimer = null; }
         }
+async function loadRegistrationRequests() {
+    var grid = document.getElementById("registration-requests-grid");
+    var messageBox = document.getElementById("registration-requests-message");
+    var totalMembersEl = document.getElementById("admin-total-members");
+    var totalRequestsEl = document.getElementById("admin-total-requests");
+    if (!grid) return;
 
-        async function loadRegistrationRequests() {
-            var grid = document.getElementById("registration-requests-grid");
-            var messageBox = document.getElementById("registration-requests-message");
-            var totalMembersEl = document.getElementById("admin-total-members");
-            var totalRequestsEl = document.getElementById("admin-total-requests");
-            if (!grid) return;
+    grid.innerHTML = '<p class="text-sm text-gray-500">جارٍ تحميل الطلبات...</p>';
 
-            grid.innerHTML = '<p class="text-sm text-gray-500">جارٍ تحميل الطلبات...</p>';
+    try {
+        var result = await supabaseClient.from("registration_requests").select("*").order("created_at", { ascending: false });
+        if (result.error) throw result.error;
+        var rows = result.data || [];
 
-            try {
-                var result = await supabaseClient.from("registration_requests").select("*").order("created_at", { ascending: false });
-                if (result.error) throw result.error;
-                var rows = result.data || [];
+        if (totalMembersEl) totalMembersEl.textContent = rows.length;
+        if (totalRequestsEl) totalRequestsEl.textContent = rows.length;
 
-                if (totalMembersEl) totalMembersEl.textContent = rows.length;
-                if (totalRequestsEl) totalRequestsEl.textContent = rows.length;
-
-                if (!rows.length) {
-                    grid.innerHTML = '<p class="text-sm text-gray-500">لا توجد طلبات مسجلة حتى الآن.</p>';
-                    return;
-                }
-
-                grid.innerHTML = "";
-                rows.forEach(function(req) {
-                    var card = document.createElement("div");
-                    card.className = "bg-white rounded-2xl border border-cream-200 shadow-sm p-5 space-y-3";
-
-                    var statusColor = req.status === "approved" ? "bg-emerald-100 text-emerald-800" : req.status === "matched" ? "bg-blue-100 text-blue-800" : "bg-amber-100 text-amber-800";
-                    var statusText = req.status === "approved" ? "معتمد" : req.status === "matched" ? "تم التوفيق" : "قيد المراجعة";
-
-                    card.innerHTML =
-                        '<div class="flex items-center justify-between border-b border-cream-200 pb-3">' +
-                            '<div>' +
-                                '<span class="text-[11px] text-gray-500 block">كود الطلب</span>' +
-                                '<span class="font-extrabold text-emerald-950 text-lg">' + (req.profile_code || "-") + '</span>' +
-                            '</div>' +
-                            '<span class="text-xs font-bold px-3 py-1 rounded-full ' + statusColor + '">' + statusText + '</span>' +
-                        '</div>' +
-                        '<ul class="space-y-1 text-xs sm:text-sm text-gray-700">' +
-                            '<li><strong>الاسم:</strong> ' + (req.display_name || "-") + '</li>' +
-                            '<li><strong>النوع:</strong> ' + (req.gender === "male" ? "عريس" : "عروس") + '</li>' +
-                            '<li><strong>السن:</strong> ' + (req.age || "-") + '</li>' +
-                            '<li><strong>المحافظة:</strong> ' + (req.governorate || "-") + '</li>' +
-                            '<li><strong>المؤهل/العمل:</strong> ' + (req.work || "-") + '</li>' +
-                            '<li><strong>الحالة:</strong> ' + (req.marital_status || "-") + '</li>' +
-                            '<li><strong>الالتزام:</strong> ' + (req.religion || "-") + '</li>' +
-                            '<li><strong>الهاتف:</strong> <span dir="ltr">' + (req.phone || "-") + '</span></li>' +
-                        '</ul>' +
-                        '<div class="flex flex-wrap gap-2 pt-2">' +
-                            '<a href="https://wa.me/' + toEgyptianWhatsApp(req.phone) + '" target="_blank" rel="noopener noreferrer" class="bg-green-600 hover:bg-green-700 text-white text-xs font-bold px-3 py-2 rounded-xl">واتساب</a>' +
-                            (req.status === "pending" ? '<button type="button" onclick="approveRegistrationRequest(' + JSON.stringify(req.id) + ')" class="bg-emerald-900 hover:bg-emerald-950 text-white text-xs font-bold px-3 py-2 rounded-xl">اعتماد</button>' : '') +
-                            '<button type="button" onclick="deleteRegistrationRequest(' + JSON.stringify(req.id) + ')" class="bg-red-600 hover:bg-red-700 text-white text-xs font-bold px-3 py-2 rounded-xl">حذف</button>' +
-                        '</div>';
-                    grid.appendChild(card);
-                });
-
-            } catch (err) {
-                console.error("Load requests error:", err);
-                if (messageBox) { messageBox.textContent = "تعذر تحميل الطلبات: " + err.message; messageBox.classList.remove("hidden"); }
-                grid.innerHTML = '<p class="text-sm text-red-600">تعذر تحميل الطلبات.</p>';
-            }
+        if (!rows.length) {
+            grid.innerHTML = '<p class="text-sm text-gray-500">لا توجد طلبات مسجلة حتى الآن.</p>';
+            return;
         }
+
+        grid.innerHTML = "";
+        rows.forEach(function(req) {
+            var card = document.createElement("div");
+            card.className = "bg-white rounded-2xl border border-cream-200 shadow-sm p-5 space-y-3";
+
+            var statusColor = req.status === "approved" ? "bg-emerald-100 text-emerald-800" : req.status === "matched" ? "bg-blue-100 text-blue-800" : "bg-amber-100 text-amber-800";
+            var statusText = req.status === "approved" ? "معتمد" : req.status === "matched" ? "تم التوفيق" : "قيد المراجعة";
+
+            // بناء قائمة البيانات الإضافية (تظهر فقط إذا كانت موجودة)
+            var extraFields = "";
+            if (req.height) extraFields += '<li><strong>الطول:</strong> ' + req.height + ' سم</li>';
+            if (req.weight) extraFields += '<li><strong>الوزن:</strong> ' + req.weight + ' كجم</li>';
+            if (req.skin_tone) extraFields += '<li><strong>لون البشرة:</strong> ' + req.skin_tone + '</li>';
+            if (req.country) extraFields += '<li><strong>البلد:</strong> ' + req.country + '</li>';
+            if (req.area) extraFields += '<li><strong>المنطقة:</strong> ' + req.area + '</li>';
+            if (req.father_job) extraFields += '<li><strong>وظيفة الوالد:</strong> ' + req.father_job + '</li>';
+            if (req.mother_job) extraFields += '<li><strong>وظيفة الوالدة:</strong> ' + req.mother_job + '</li>';
+            if (req.children_count) extraFields += '<li><strong>عدد الأولاد:</strong> ' + req.children_count + '</li>';
+
+            card.innerHTML =
+                '<div class="flex items-center justify-between border-b border-cream-200 pb-3">' +
+                    '<div>' +
+                        '<span class="text-[11px] text-gray-500 block">كود الطلب</span>' +
+                        '<span class="font-extrabold text-emerald-950 text-lg">' + (req.profile_code || "-") + '</span>' +
+                    '</div>' +
+                    '<span class="text-xs font-bold px-3 py-1 rounded-full ' + statusColor + '">' + statusText + '</span>' +
+                '</div>' +
+                '<ul class="space-y-1 text-xs sm:text-sm text-gray-700">' +
+                    '<li><strong>الاسم:</strong> ' + (req.display_name || "-") + '</li>' +
+                    '<li><strong>النوع:</strong> ' + (req.gender === "male" ? "عريس" : "عروس") + '</li>' +
+                    '<li><strong>السن:</strong> ' + (req.age || "-") + '</li>' +
+                    '<li><strong>المحافظة:</strong> ' + (req.governorate || "-") + '</li>' +
+                    '<li><strong>المؤهل/العمل:</strong> ' + (req.work || "-") + '</li>' +
+                    '<li><strong>الحالة:</strong> ' + (req.marital_status || "-") + '</li>' +
+                    '<li><strong>الالتزام:</strong> ' + (req.religion || "-") + '</li>' +
+                    extraFields +
+                    '<li class="bg-amber-50 border border-amber-200 rounded-lg p-2 mt-2"><strong class="text-amber-700">الهاتف:</strong> <span class="phone-hidden-badge">•••• •••• ••••</span> <span class="text-[10px] text-amber-600">🔒 مخفي</span></li>' +
+                '</ul>' +
+                (req.specs ? '<div class="bg-cream-50 rounded-xl p-3 border border-cream-200"><span class="text-[11px] text-gray-500 block mb-1">النبذة / المواصفات المطلوبة:</span><p class="text-xs sm:text-sm text-gray-700 leading-relaxed">' + req.specs + '</p></div>' : '') +
+                '<div class="flex flex-wrap gap-2 pt-2">' +
+                    (req.status === "pending" ? '<button type="button" onclick="approveRegistrationRequest(' + JSON.stringify(req.id) + ')" class="bg-emerald-900 hover:bg-emerald-950 text-white text-xs font-bold px-3 py-2 rounded-xl">اعتماد</button>' : '') +
+                    '<button type="button" onclick="deleteRegistrationRequest(' + JSON.stringify(req.id) + ')" class="bg-red-600 hover:bg-red-700 text-white text-xs font-bold px-3 py-2 rounded-xl">حذف</button>' +
+                '</div>';
+            grid.appendChild(card);
+        });
+
+    } catch (err) {
+        console.error("Load requests error:", err);
+        if (messageBox) { messageBox.textContent = "تعذر تحميل الطلبات: " + err.message; messageBox.classList.remove("hidden"); }
+        grid.innerHTML = '<p class="text-sm text-red-600">تعذر تحميل الطلبات.</p>';
+    }
+}
         window.loadRegistrationRequests = loadRegistrationRequests;
 
         async function approveRegistrationRequest(id) {
@@ -2309,6 +2322,51 @@
             renderPublicApprovedList();
             loadVisitorNotifications(false);
         });
+  // ============ استعادة جلسة المدير بعد إعادة تحميل الصفحة ============
+document.addEventListener("DOMContentLoaded", async function () {
+    if (localStorage.getItem('qismatna_admin_logged') === 'true') {
+        try {
+            const { data } = await supabaseClient.auth.getSession();
+            if (data && data.session) {
+                isAdminLogged = true;
+                document.getElementById("admin-auth-box").classList.add("hidden");
+                document.getElementById("admin-panel").classList.remove("hidden");
+                document.getElementById("admin-section").classList.remove("hidden");
+                document.getElementById("visitor-section").classList.add("hidden");
+                document.getElementById("btn-mode-admin").classList.add("bg-gold-500", "text-white", "shadow");
+                document.getElementById("btn-mode-visitor").classList.remove("bg-gold-500", "text-white", "shadow");
+                refreshAdminUI();
+            } else {
+                localStorage.removeItem('qismatna_admin_logged');
+            }
+        } catch (e) {
+            console.warn("Session restore failed:", e);
+            localStorage.removeItem('qismatna_admin_logged');
+        }
+    }
+});
+document.addEventListener("DOMContentLoaded", async function () {
+    if (localStorage.getItem('qismatna_admin_logged') === 'true') {
+        try {
+            const { data } = await supabaseClient.auth.getSession();
+            if (data && data.session) {
+                isAdminLogged = true;
+                document.getElementById("admin-auth-box").classList.add("hidden");
+                document.getElementById("admin-panel").classList.remove("hidden");
+                document.getElementById("admin-section").classList.remove("hidden");
+                document.getElementById("visitor-section").classList.add("hidden");
+                document.getElementById("btn-mode-admin").classList.add("bg-gold-500", "text-white", "shadow");
+                document.getElementById("btn-mode-visitor").classList.remove("bg-gold-500", "text-white", "shadow");
+                refreshAdminUI();
+            } else {
+                localStorage.removeItem('qismatna_admin_logged');
+            }
+        } catch (e) {
+            console.warn("Session restore failed:", e);
+            localStorage.removeItem('qismatna_admin_logged');
+        }
+    }
+});
     </script>
 </body>
 </html>
