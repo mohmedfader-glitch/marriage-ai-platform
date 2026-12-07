@@ -9,7 +9,7 @@
     <title>منصة قسمتنا | التوافق والزواج الشرعي بإشراف الإدارة</title>
 
     <!-- تحميل Tailwind CSS -->
-    <link href="tailwind-built.css" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
             theme: {
@@ -780,155 +780,51 @@
             <p class="text-cream-200/80">جميع البيانات سرية وتُدار حصرياً عبر إدارة المنصة وفق الضوابط الشرعية.</p>
         </div>
     </footer>
-
-    <script>
-        var ADMIN_WA_NUMBER = "201095383936";
-        var DB_STORAGE_KEY = "mawadda_platform_records_v2";
-        var isAdminLogged = false;
-        var currentPublicFilter = "all";
-
-        var adminNotificationTimer = null;
-        var knownPendingRequestIds = null;
-        var adminNotificationsEnabled = false;
-
-        var sampleRecords = [];
-
-        function loadRecords() {
-            try {
-                var raw = localStorage.getItem(DB_STORAGE_KEY);
-                if (!raw) {
-                    localStorage.setItem(DB_STORAGE_KEY, "[]");
-                    return [];
-                }
-                var parsed = JSON.parse(raw);
-                if (!Array.isArray(parsed)) return [];
-
-                var demoIds = [1001, 1002, 1003, 2001, 2002, 2003];
-                var clean = parsed.filter(function(item) {
-                    return !item || demoIds.indexOf(Number(item.id)) === -1;
-                });
-                if (clean.length !== parsed.length) {
-                    localStorage.setItem(DB_STORAGE_KEY, JSON.stringify(clean));
-                }
-                return clean;
-            } catch (err) {
-                console.error("تعذر قراءة الطلبات المحفوظة:", err);
-                return [];
-            }
-        }
-
-        function saveRecords(list) {
-            try {
-                localStorage.setItem(DB_STORAGE_KEY, JSON.stringify(list));
-            } catch (err) {}
-        }
-
-        function toEgyptianWhatsApp(phoneStr) {
-            if (!phoneStr) return ADMIN_WA_NUMBER;
-            var digits = String(phoneStr).replace(/\D/g, "");
-            if (digits.indexOf("01") === 0 && digits.length === 11) return "2" + digits;
-            if (digits.indexOf("201") === 0) return digits;
-            return digits || ADMIN_WA_NUMBER;
-        }
-
-        function notifyUser(msg) {
-            var box = document.getElementById("toast-box");
-            var txt = document.getElementById("toast-msg");
-            if (!box || !txt) { console.log(msg); return; }
-            txt.textContent = msg;
-            box.classList.remove("hidden");
-            setTimeout(function() { box.classList.add("hidden"); }, 3500);
-        }
-
-        function calculateMatchPercentage(groom, bride) {
-            var score = 76;
-            var notes = [];
-            var diff = groom.age - bride.age;
-            if (diff >= 0 && diff <= 8) { score += 10; notes.push("فارق عمر مثالي"); }
-            else if (diff >= -2 && diff <= 12) { score += 5; notes.push("فارق عمر متقارب"); }
-            if (groom.city === bride.city) { score += 9; notes.push("نفس المحافظة (" + groom.city + ")"); }
-            else { score += 3; }
-            if (groom.religion && bride.religion) { score += 4; notes.push("توافق في الالتزام الشرعي"); }
-            if (score > 99) score = 99;
-            return { score: score, reasonText: notes.length > 0 ? notes.join(" • ") : "توافق مبدئي جيد" };
-        }
-
-        function switchMode(mode) {
-            var visitorSec = document.getElementById("visitor-section");
-            var adminSec = document.getElementById("admin-section");
-            var btnVisitor = document.getElementById("btn-mode-visitor");
-            var btnAdmin = document.getElementById("btn-mode-admin");
-
-            if (mode === "admin") {
-                visitorSec.classList.add("hidden");
-                adminSec.classList.remove("hidden");
-                btnAdmin.classList.add("bg-gold-500", "text-white", "shadow");
-                btnAdmin.classList.remove("text-cream-100");
-                btnVisitor.classList.remove("bg-gold-500", "text-white", "shadow");
-                btnVisitor.classList.add("text-cream-100");
-
-                if (isAdminLogged) {
-                    document.getElementById("admin-auth-box").classList.add("hidden");
-                    document.getElementById("admin-panel").classList.remove("hidden");
-                    refreshAdminUI();
-                } else {
-                    document.getElementById("admin-auth-box").classList.remove("hidden");
-                    document.getElementById("admin-panel").classList.add("hidden");
-                }
-            } else {
-                adminSec.classList.add("hidden");
-                visitorSec.classList.remove("hidden");
-                btnVisitor.classList.add("bg-gold-500", "text-white", "shadow");
-                btnVisitor.classList.remove("text-cream-100");
-                btnAdmin.classList.remove("bg-gold-500", "text-white", "shadow");
-                btnAdmin.classList.add("text-cream-100");
-                renderPublicApprovedList();
-            }
-            window.scrollTo({ top: 0, behavior: "smooth" });
-        }
-
-        function setMaritalStatusOptions(selectId, gender) {
-            var select = document.getElementById(selectId);
-            if (!select) return;
-            var options = gender === "female" ? ["آنسة", "عزباء", "أرملة", "مطلقة"] : ["أعزب", "منفصل", "أرمل"];
-            var previous = select.value;
-            select.innerHTML = "";
-            options.forEach(function(label) {
-                var option = document.createElement("option");
-                option.value = label;
-                option.textContent = label;
-                select.appendChild(option);
-            });
-            if (options.indexOf(previous) !== -1) select.value = previous;
-        }
-
         function toggleGuardianField() {
             var genderSelect = document.getElementById("v-gender");
             if (!genderSelect) return;
             setMaritalStatusOptions("v-status", genderSelect.value);
         }
 
-        document.getElementById("a-gender").addEventListener("change", function() {
-            setMaritalStatusOptions("a-status", this.value);
-        });
-        setMaritalStatusOptions("a-status", document.getElementById("a-gender").value);
-        setMaritalStatusOptions("v-status", document.getElementById("v-gender").value);
+        var adminGenderElement = document.getElementById("a-gender");
+        if (adminGenderElement) {
+            adminGenderElement.addEventListener("change", function() {
+                setMaritalStatusOptions("a-status", this.value);
+            });
+        }
+
+        var adminStatusGender = document.getElementById("a-gender");
+        if (adminStatusGender) {
+            setMaritalStatusOptions("a-status", adminStatusGender.value);
+        }
+
+        var visitorStatusGender = document.getElementById("v-gender");
+        if (visitorStatusGender) {
+            setMaritalStatusOptions("v-status", visitorStatusGender.value);
+        }
 
         function toggleVisitorAccount() {
             var panel = document.getElementById("visitor-account-panel");
             var button = document.getElementById("open-visitor-account-btn");
+
             if (!panel || !button) return;
+
             panel.classList.remove("hidden");
             button.setAttribute("aria-expanded", "true");
-            button.innerHTML = 'إنشاء حساب أو تسجيل الدخول';
+            button.innerHTML = "إنشاء حساب أو تسجيل الدخول";
+
             window.setTimeout(function() {
-                panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+                panel.scrollIntoView({
+                    behavior: "smooth",
+                    block: "nearest"
+                });
             }, 50);
         }
 
         function updateVisitorNotificationCount(number) {
             var badge = document.getElementById("visitor-notifications-count");
             if (!badge) return;
+
             var total = Number(number) || 0;
             badge.textContent = total > 99 ? "99+" : String(total);
             badge.classList.toggle("hidden", total === 0);
@@ -937,10 +833,15 @@
         function showVisitorNotificationMessage(message, isError) {
             var list = document.getElementById("visitor-notifications-list");
             if (!list) return;
+
             list.replaceChildren();
+
             var item = document.createElement("div");
             item.className = "rounded-xl border p-3 text-center " +
-                (isError ? "border-red-200 bg-red-50 text-red-700" : "border-emerald-100 bg-emerald-50 text-gray-600");
+                (isError
+                    ? "border-red-200 bg-red-50 text-red-700"
+                    : "border-emerald-100 bg-emerald-50 text-gray-600");
+
             item.textContent = message;
             list.appendChild(item);
         }
@@ -956,28 +857,20 @@
 
             try {
                 var userResult = await supabaseClient.auth.getUser();
+
                 if (userResult.error) throw userResult.error;
+
                 var user = userResult.data && userResult.data.user;
 
                 if (!user) {
                     updateVisitorNotificationCount(0);
                     list.replaceChildren();
+
                     var guestMessage = document.createElement("div");
                     guestMessage.className = "rounded-xl border border-emerald-100 bg-emerald-50 p-3 text-center";
                     guestMessage.textContent = "سجّل الدخول إلى حسابك لمتابعة إشعاراتك الخاصة.";
                     list.appendChild(guestMessage);
-                    var loginButton = document.createElement("button");
-                    loginButton.type = "button";
-                    loginButton.className = "w-full rounded-xl bg-emerald-900 px-3 py-3 font-bold text-white";
-                    loginButton.textContent = "تسجيل الدخول";
-                    loginButton.addEventListener("click", function () {
-                        var panel = document.getElementById("visitor-notifications-panel");
-                        if (panel) panel.classList.add("hidden");
-                        var bell = document.getElementById("visitor-notifications-btn");
-                        if (bell) bell.setAttribute("aria-expanded", "false");
-                        toggleVisitorAccount();
-                    });
-                    list.appendChild(loginButton);
+
                     return;
                 }
 
@@ -991,8 +884,13 @@
                 if (result.error) throw result.error;
 
                 var notifications = result.data || [];
-                var unread = notifications.filter(function (item) { return !item.is_read; });
-                updateVisitorNotificationCount(unread.length);
+
+                updateVisitorNotificationCount(
+                    notifications.filter(function(item) {
+                        return !item.is_read;
+                    }).length
+                );
+
                 list.replaceChildren();
 
                 if (!notifications.length) {
@@ -1003,10 +901,12 @@
                     return;
                 }
 
-                notifications.forEach(function (notification) {
+                notifications.forEach(function(notification) {
                     var card = document.createElement("div");
                     card.className = "rounded-xl border p-3 " +
-                        (notification.is_read ? "border-gray-100 bg-gray-50" : "border-emerald-200 bg-emerald-50");
+                        (notification.is_read
+                            ? "border-gray-100 bg-gray-50"
+                            : "border-emerald-200 bg-emerald-50");
 
                     var title = document.createElement("p");
                     title.className = "mb-1 font-extrabold text-emerald-950";
@@ -1025,31 +925,18 @@
                     card.appendChild(title);
                     card.appendChild(message);
                     card.appendChild(date);
+
                     list.appendChild(card);
                 });
 
-                if (markAsRead && unread.length) {
-                    var unreadIds = unread.map(function (item) { return item.id; });
-                    var updateResult = await supabaseClient
-                        .from("notifications")
-                        .update({ is_read: true })
-                        .eq("user_id", user.id)
-                        .in("id", unreadIds);
-
-                    if (updateResult.error) throw updateResult.error;
-                    updateVisitorNotificationCount(0);
-                    notifications.forEach(function (item) { item.is_read = true; });
-                    Array.from(list.children).forEach(function (card) {
-                        card.classList.remove("border-emerald-200", "bg-emerald-50");
-                        card.classList.add("border-gray-100", "bg-gray-50");
-                    });
-                }
             } catch (error) {
                 console.error("Visitor notifications error:", error);
-                showVisitorNotificationMessage("تعذر تحميل الإشعارات الآن. حاول مرة أخرى.", true);
+                showVisitorNotificationMessage(
+                    "تعذر تحميل الإشعارات الآن. حاول مرة أخرى.",
+                    true
+                );
             }
         }
-
         async function toggleVisitorNotifications() {
             var panel = document.getElementById("visitor-notifications-panel");
             var button = document.getElementById("visitor-notifications-btn");
