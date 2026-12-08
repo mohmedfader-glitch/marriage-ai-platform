@@ -1481,17 +1481,25 @@
                 if (result.error) throw result.error;
 
                 // لا نحتفظ في بطاقات الزوار إلا بالبيانات الأساسية المسموح بعرضها.
-                var guestRecords = (result.data || []).map(function(item) {
-                    return {
-                        code: item.profile_code,
-                        gender: item.gender,
-                        age: item.age,
-                        city: item.city || item.governorate || "",
-                        work: item.work || "",
-                        maritalStatus: item.marital_status || ""
-                    };
-                });
-
+        var guestRecords = (result.data || []).map(function(item) {
+    return {
+        code: item.profile_code,
+        gender: item.gender,
+        age: item.age,
+        city: item.city || item.governorate || "",
+        work: item.work || "",
+        education: item.education || "",
+        job: item.job || "",
+        maritalStatus: item.marital_status || "",
+        height: item.height,
+        weight: item.weight,
+        skinTone: item.skin_tone || "",
+        childrenCount: item.children_count,
+        religion: item.religion || "",
+        specs: item.specs || "",
+        partnerSpecs: item.partner_specs || ""
+    };
+});
                 guestRecords.forEach(function(item) {
                     item.city = item.city || item.governorate || "";
                 });
