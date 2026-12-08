@@ -3,19 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
-    <script>
-        if (window.location.protocol !== "file:") {
-            var mLink = document.createElement("link");
-            mLink.rel = "manifest";
-            mLink.href = "manifest.json";
-            document.head.appendChild(mLink);
-
-            var iLink = document.createElement("link");
-            iLink.rel = "apple-touch-icon";
-            iLink.href = "icon-192.png";
-            document.head.appendChild(iLink);
-        }
-    </script>
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icon-192.png">
     <meta name="theme-color" content="#c2185b">
     <title>منصة قسمتنا | التوافق والزواج الشرعي بإشراف الإدارة</title>
 
@@ -140,21 +129,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-24 py-3 flex flex-wrap items-center justify-between gap-4">
 
             <a href="#top" onclick="switchMode('visitor')" class="flex items-center gap-3 min-w-0">
-                <div id="brand-logo-wrap" class="w-14 h-14 sm:w-16 sm:h-16 rounded-xl bg-emerald-900 text-gold-400 flex items-center justify-center font-quran text-2xl sm:text-3xl font-bold flex-shrink-0 shadow-sm">ق</div>
-                <script>
-                    if (window.location.protocol !== "file:") {
-                        var wrap = document.getElementById("brand-logo-wrap");
-                        if (wrap) {
-                            var img = document.createElement("img");
-                            img.src = "./icon-512.png";
-                            img.alt = "شعار قسمتنا";
-                            img.className = "w-14 h-14 sm:w-16 sm:h-16 object-contain rounded-xl flex-shrink-0";
-                            img.onerror = function() { img.remove(); };
-                            wrap.textContent = "";
-                            wrap.appendChild(img);
-                        }
-                    }
-                </script>
+                <img src="./icon-512.png" alt="شعار قسمتنا" class="w-14 h-14 sm:w-16 sm:h-16 object-contain rounded-xl flex-shrink-0">
 
                 <div class="text-right">
                     <span class="font-quran text-2xl sm:text-3xl font-bold text-emerald-900 block leading-tight">قسمتنا</span>
@@ -1049,31 +1024,9 @@
             }
 
             try {
-                var sessionResult = await supabaseClient.auth.getSession();
-                if (sessionResult.error) throw sessionResult.error;
-                var activeSession = sessionResult.data && sessionResult.data.session;
-                if (!activeSession || !activeSession.user) {
-                    updateVisitorNotificationCount(0);
-                    list.replaceChildren();
-                    var guestMessage = document.createElement("div");
-                    guestMessage.className = "rounded-xl border border-emerald-100 bg-emerald-50 p-3 text-center";
-                    guestMessage.textContent = "سجّل الدخول إلى حسابك لمتابعة إشعاراتك الخاصة.";
-                    list.appendChild(guestMessage);
-                    var loginButton = document.createElement("button");
-                    loginButton.type = "button";
-                    loginButton.className = "w-full rounded-xl bg-emerald-900 px-3 py-3 font-bold text-white";
-                    loginButton.textContent = "تسجيل الدخول";
-                    loginButton.addEventListener("click", function () {
-                        var panel = document.getElementById("visitor-notifications-panel");
-                        if (panel) panel.classList.add("hidden");
-                        var bell = document.getElementById("visitor-notifications-btn");
-                        if (bell) bell.setAttribute("aria-expanded", "false");
-                        toggleVisitorAccount();
-                    });
-                    list.appendChild(loginButton);
-                    return;
-                }
-                var user = activeSession.user;
+                var userResult = await supabaseClient.auth.getUser();
+                if (userResult.error) throw userResult.error;
+                var user = userResult.data && userResult.data.user;
 
                 if (!user) {
                     updateVisitorNotificationCount(0);
@@ -2648,33 +2601,12 @@
                 }
 
                 grid.innerHTML = "";
-                function extractDetailFromSpecs(specsText, label) {
-                    if (!specsText || !label) return "";
-                    var match = String(specsText).match(new RegExp("(?:^|\n)" + label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\s*:\s*(.+)", "m"));
-                    return match ? match[1].trim() : "";
-                }
-
                 rows.forEach(function(req) {
                     var card = document.createElement("div");
                     card.className = "bg-white rounded-2xl border border-cream-200 shadow-sm p-5 space-y-3";
 
                     var statusColor = req.status === "approved" ? "bg-emerald-100 text-emerald-800" : req.status === "matched" ? "bg-blue-100 text-blue-800" : "bg-amber-100 text-amber-800";
                     var statusText = req.status === "approved" ? "معتمد" : req.status === "matched" ? "تم التوفيق" : "قيد المراجعة";
-
-                    var heightVal = req.height || extractDetailFromSpecs(req.specs, "الطول") || "-";
-                    var weightVal = req.weight || extractDetailFromSpecs(req.specs, "الوزن") || "-";
-                    var jobVal = req.job || extractDetailFromSpecs(req.specs, "الوظيفة") || "-";
-                    var skinVal = req.skin_tone || extractDetailFromSpecs(req.specs, "لون البشرة") || "-";
-                    var countryVal = req.country || extractDetailFromSpecs(req.specs, "البلد") || "-";
-                    var areaVal = req.area || extractDetailFromSpecs(req.specs, "المنطقة") || "-";
-                    var fatherJobVal = req.father_job || extractDetailFromSpecs(req.specs, "وظيفة الوالد") || "-";
-                    var motherJobVal = req.mother_job || extractDetailFromSpecs(req.specs, "وظيفة الوالدة") || "-";
-                    var childrenVal = (req.children_count !== null && req.children_count !== undefined && String(req.children_count) !== "")
-                        ? String(req.children_count)
-                        : (extractDetailFromSpecs(req.specs, "عدد الأولاد") || "-");
-                    var nicknameVal = req.nickname || "-";
-
-                    var cleanSpecs = String(req.specs || "").replace(/\n\nبيانات إضافية:[\s\S]*$/m, "").trim();
 
                     card.innerHTML =
                         '<div class="flex items-center justify-between border-b border-cream-200 pb-3">' +
@@ -2686,32 +2618,20 @@
                         '</div>' +
                         '<ul class="space-y-1 text-xs sm:text-sm text-gray-700">' +
                             '<li><strong>الاسم:</strong> ' + escapeHtml(req.display_name || "-") + '</li>' +
-                            '<li><strong>الاسم المستعار:</strong> ' + escapeHtml(nicknameVal) + '</li>' +
                             '<li><strong>النوع:</strong> ' + (req.gender === "male" ? "عريس" : "عروس") + '</li>' +
                             '<li><strong>السن:</strong> ' + escapeHtml(req.age || "-") + '</li>' +
-                            '<li><strong>الطول:</strong> ' + escapeHtml(heightVal) + (heightVal !== "-" && !String(heightVal).includes("سم") ? " سم" : "") + '</li>' +
-                            '<li><strong>الوزن:</strong> ' + escapeHtml(weightVal) + (weightVal !== "-" && !String(weightVal).includes("كجم") ? " كجم" : "") + '</li>' +
-                            '<li><strong>لون البشرة:</strong> ' + escapeHtml(skinVal) + '</li>' +
-                            '<li><strong>البلد:</strong> ' + escapeHtml(countryVal) + '</li>' +
                             '<li><strong>المحافظة:</strong> ' + escapeHtml(req.governorate || "-") + '</li>' +
-                            '<li><strong>المنطقة:</strong> ' + escapeHtml(areaVal) + '</li>' +
                             '<li><strong>المؤهل/العمل:</strong> ' + escapeHtml(req.work || "-") + '</li>' +
-                            '<li><strong>الوظيفة:</strong> ' + escapeHtml(jobVal) + '</li>' +
                             '<li><strong>الحالة:</strong> ' + escapeHtml(req.marital_status || "-") + '</li>' +
-                            '<li><strong>عدد الأولاد:</strong> ' + escapeHtml(childrenVal) + '</li>' +
-                            '<li><strong>وظيفة الوالد:</strong> ' + escapeHtml(fatherJobVal) + '</li>' +
-                            '<li><strong>وظيفة الوالدة:</strong> ' + escapeHtml(motherJobVal) + '</li>' +
                             '<li><strong>الالتزام:</strong> ' + escapeHtml(req.religion || "-") + '</li>' +
-                        '</ul>' +
-                        '<div class="text-xs sm:text-sm text-gray-700 bg-cream-50 p-3 rounded-xl border border-cream-200 whitespace-pre-line">' +
-                            '<strong>النبذة والمواصفات:</strong> ' + escapeHtml(cleanSpecs || "-") +
-                        '</div>';
+                            '<li><strong>الهاتف:</strong> <span dir="ltr">' + escapeHtml(req.phone || "-") + '</span></li>' +
+                        '</ul>';
 
                     var actionsWrap = document.createElement("div");
                     actionsWrap.className = "flex flex-wrap gap-2 pt-2";
 
                     var waLink = document.createElement("a");
-                    waLink.href = "https://wa.me/" + ADMIN_WA_NUMBER;
+                    waLink.href = "https://wa.me/" + toEgyptianWhatsApp(req.phone);
                     waLink.target = "_blank";
                     waLink.rel = "noopener noreferrer";
                     waLink.className = "bg-green-600 hover:bg-green-700 text-white text-xs font-bold px-3 py-2 rounded-xl";
@@ -2863,23 +2783,9 @@
                         '<li><strong>الاسم:</strong> ' + escapeHtml(r.name || "-") + '</li>' +
                         '<li><strong>النوع:</strong> ' + (r.gender === "male" ? "عريس" : "عروس") + '</li>' +
                         '<li><strong>السن:</strong> ' + escapeHtml(r.age || "-") + '</li>' +
-                        '<li><strong>الطول:</strong> ' + escapeHtml(r.height || "-") + (r.height ? " سم" : "") + '</li>' +
-                        '<li><strong>الوزن:</strong> ' + escapeHtml(r.weight || "-") + (r.weight ? " كجم" : "") + '</li>' +
-                        '<li><strong>لون البشرة:</strong> ' + escapeHtml(r.skinTone || "-") + '</li>' +
-                        '<li><strong>البلد:</strong> ' + escapeHtml(r.country || "-") + '</li>' +
                         '<li><strong>المحافظة:</strong> ' + escapeHtml(r.city || "-") + '</li>' +
-                        '<li><strong>المنطقة:</strong> ' + escapeHtml(r.area || "-") + '</li>' +
-                        '<li><strong>المؤهل/العمل:</strong> ' + escapeHtml(r.work || "-") + '</li>' +
-                        '<li><strong>الوظيفة:</strong> ' + escapeHtml(r.job || "-") + '</li>' +
-                        '<li><strong>الحالة:</strong> ' + escapeHtml(r.maritalStatus || "-") + '</li>' +
-                        '<li><strong>عدد الأولاد:</strong> ' + escapeHtml(r.childrenCount !== undefined && r.childrenCount !== "" ? r.childrenCount : "-") + '</li>' +
-                        '<li><strong>وظيفة الوالد:</strong> ' + escapeHtml(r.fatherJob || "-") + '</li>' +
-                        '<li><strong>وظيفة الوالدة:</strong> ' + escapeHtml(r.motherJob || "-") + '</li>' +
-                        '<li><strong>الالتزام:</strong> ' + escapeHtml(r.religion || "-") + '</li>' +
-                    '</ul>' +
-                    '<div class="text-xs sm:text-sm text-gray-700 bg-cream-50 p-3 rounded-xl border border-cream-200 whitespace-pre-line">' +
-                        '<strong>النبذة والمواصفات:</strong> ' + escapeHtml(r.specs || "-") +
-                    '</div>';
+                        '<li><strong>الهاتف:</strong> <span dir="ltr">' + escapeHtml(r.phone || "-") + '</span></li>' +
+                    '</ul>';
                 grid.appendChild(card);
             });
         }
