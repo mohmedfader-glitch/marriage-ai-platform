@@ -1542,11 +1542,19 @@
 
                     var list = document.createElement("ul");
                     list.className = "space-y-1.5 text-xs sm:text-sm text-gray-700 mb-3";
-                    var fields = [
-                        ["السن والحالة", (item.age || "") + " سنة (" + (item.maritalStatus || "") + ")"],
-                        ["المحافظة", item.city || ""],
-                        ["المؤهل / العمل", item.work || ""]
-                    ];
+                   var fields = [
+    ["السن والحالة", (item.age || "") + " سنة (" + (item.maritalStatus || "") + ")"],
+    ["المحافظة", item.city || ""],
+    ["المؤهل", item.education || ""],
+    ["الوظيفة", item.job || item.work || ""],
+    ["الطول", item.height ? item.height + " سم" : ""],
+    ["الوزن", item.weight ? item.weight + " كجم" : ""],
+    ["لون البشرة", item.skinTone || ""],
+    ["عدد الأولاد", item.childrenCount != null ? item.childrenCount : ""],
+    ["الالتزام الديني", item.religion || ""],
+    ["نبذة عن الحالة", item.specs || ""],
+    ["مواصفات شريك الحياة", item.partnerSpecs || ""]
+];
 
                     fields.forEach(function(pair) {
                         if (!pair[1]) return;
