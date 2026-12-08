@@ -1583,16 +1583,6 @@ filtered.forEach(function(item) {
 
     head.append(code, gender);
     content.appendChild(head);
-                    var code = document.createElement("span");
-                    code.className = "font-extrabold text-emerald-950 text-base";
-                    code.textContent = "الكود السري: " + (item.code || "");
-
-                    var gender = document.createElement("span");
-                    gender.className = "text-xs font-bold px-3 py-1 rounded-full " + (isMale ? "bg-emerald-900 text-white" : "bg-gold-500 text-white");
-                    gender.textContent = isMale ? "عريس" : "عروس";
-
-                    head.append(code, gender);
-                    content.appendChild(head);
 
                     var list = document.createElement("ul");
                     list.className = "space-y-1.5 text-xs sm:text-sm text-gray-700 mb-3";
