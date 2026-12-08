@@ -1534,26 +1534,55 @@
                     seen[key] = true;
                     return activeFilter === "all" || item.gender === activeFilter;
                 });
+container.innerHTML = "";
 
-                container.innerHTML = "";
-                if (!filtered.length) {
-                    container.innerHTML = '<div class="col-span-full text-center py-8 text-gray-500 bg-cream-50 rounded-2xl border border-cream-200">لا توجد حالات معتمدة في هذا التصنيف حالياً.</div>';
-                    return;
-                }
+if (!filtered.length) {
+    container.innerHTML = '<div class="col-span-full text-center py-8 text-gray-500 bg-cream-50 rounded-2xl border border-cream-200">لا توجد حالات معتمدة في هذا التصنيف حالياً.</div>';
+    return;
+}
 
-                filtered.forEach(function(item) {
-                    var isMale = item.gender === "male";
-                    var msg = "السلام عليكم ورحمة الله إدارة منصة قسمتنا،\n" +
-                        "أرغب في طلب ترشيح وتواصل شرعي بخصوص الحالة صاحبة الكود السري: *" + item.code + "*.";
-                    var waHref = "https://wa.me/" + ADMIN_WA_NUMBER + "?text=" + encodeURIComponent(msg);
+filtered.forEach(function(item) {
 
-                    var card = document.createElement("div");
-                    card.className = "bg-cream-50 rounded-2xl p-6 border border-cream-200 shadow-sm flex flex-col justify-between space-y-4";
+    // للتأكد من البيانات
+    if (item.code === "MW-293175029") {
+        console.log("الحالة:", item);
+        console.log("specs:", item.specs);
+    }
 
-                    var content = document.createElement("div");
-                    var head = document.createElement("div");
-                    head.className = "flex items-center justify-between border-b border-cream-200 pb-3 mb-3";
+    var isMale = item.gender === "male";
 
+    var msg =
+        "السلام عليكم ورحمة الله إدارة منصة قسمتنا،\n" +
+        "أرغب في طلب ترشيح وتواصل شرعي بخصوص الحالة صاحبة الكود السري: *" +
+        item.code +
+        "*.";
+
+    var waHref =
+        "https://wa.me/" +
+        ADMIN_WA_NUMBER +
+        "?text=" +
+        encodeURIComponent(msg);
+
+    var card = document.createElement("div");
+    card.className =
+        "bg-cream-50 rounded-2xl p-6 border border-cream-200 shadow-sm flex flex-col justify-between space-y-4";
+
+    var content = document.createElement("div");
+
+    var head = document.createElement("div");
+    head.className = "flex items-center justify-between border-b border-cream-200 pb-3 mb-3";
+
+    var code = document.createElement("span");
+    code.className = "font-extrabold text-emerald-950 text-base";
+    code.textContent = "الكود السري: " + (item.code || "");
+
+    var gender = document.createElement("span");
+    gender.className = "text-xs font-bold px-3 py-1 rounded-full " +
+        (isMale ? "bg-emerald-900 text-white" : "bg-gold-500 text-white");
+    gender.textContent = isMale ? "عريس" : "عروس";
+
+    head.append(code, gender);
+    content.appendChild(head);
                     var code = document.createElement("span");
                     code.className = "font-extrabold text-emerald-950 text-base";
                     code.textContent = "الكود السري: " + (item.code || "");
