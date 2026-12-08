@@ -2,35 +2,21 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <link rel="manifest" href="manifest.json">
     <link rel="apple-touch-icon" href="icon-192.png">
     <meta name="theme-color" content="#c2185b">
     <title>منصة قسمتنا | التوافق والزواج الشرعي بإشراف الإدارة</title>
 
-    <!-- تحميل Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
-                        emerald: {
-                            850: '#064e3b',
-                            900: '#064e3b',
-                            950: '#022c22',
-                        },
-                        gold: {
-                            100: '#fef3c7',
-                            400: '#fbbf24',
-                            500: '#d97706',
-                            600: '#b45309',
-                        },
-                        cream: {
-                            50: '#fdfbf7',
-                            100: '#f7f3eb',
-                            200: '#ede5d5',
-                        }
+                        emerald: { 850: '#064e3b', 900: '#064e3b', 950: '#022c22' },
+                        gold: { 100: '#fef3c7', 400: '#fbbf24', 500: '#d97706', 600: '#b45309' },
+                        cream: { 50: '#fdfbf7', 100: '#f7f3eb', 200: '#ede5d5' }
                     }
                 }
             }
@@ -39,46 +25,13 @@
 
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700;800&display=swap');
-
-        body {
-            font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
-            background-color: #fdfbf7;
-            color: #1f2937;
-            margin: 0;
-            padding: 0;
-        }
-
-        .font-quran {
-            font-family: 'Amiri', Georgia, serif;
-        }
-
-        .hero-pattern {
-            background-color: #fdfbf7;
-            background-image: radial-gradient(#d97706 0.6px, transparent 0.6px), radial-gradient(#064e3b 0.6px, #fdfbf7 0.6px);
-            background-size: 28px 28px;
-            background-position: 0 0, 14px 14px;
-        }
-
-        .fade-in {
-            animation: fadeIn 0.35s ease-in-out;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(8px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        html {
-            font-size: 16px;
-            -webkit-text-size-adjust: 100%;
-        }
-
-        body {
-            font-size: 1rem;
-            line-height: 1.7;
-            overflow-x: hidden;
-        }
-
+        body { font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif; background-color: #fdfbf7; color: #1f2937; margin: 0; padding: 0; }
+        .font-quran { font-family: 'Amiri', Georgia, serif; }
+        .hero-pattern { background-color: #fdfbf7; background-image: radial-gradient(#d97706 0.6px, transparent 0.6px), radial-gradient(#064e3b 0.6px, #fdfbf7 0.6px); background-size: 28px 28px; background-position: 0 0, 14px 14px; }
+        .fade-in { animation: fadeIn 0.35s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        html { font-size: 16px; -webkit-text-size-adjust: 100%; }
+        body { font-size: 1rem; line-height: 1.7; overflow-x: hidden; }
         @media (max-width: 640px) {
             html { font-size: 17px; }
             h1 { font-size: 1.5rem !important; line-height: 1.35 !important; }
@@ -89,12 +42,8 @@
             .text-xs { font-size: 0.875rem !important; }
             .text-sm { font-size: 1rem !important; }
         }
-
         .journey-entry-hint { animation: journeyHintPulse 1.8s ease-in-out infinite; }
-        @keyframes journeyHintPulse {
-            0%, 100% { transform: translateY(0); opacity: 1; }
-            50% { transform: translateY(4px); opacity: .78; }
-        }
+        @keyframes journeyHintPulse { 0%, 100% { transform: translateY(0); opacity: 1; } 50% { transform: translateY(4px); opacity: .78; } }
     </style>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -108,15 +57,12 @@
                 <span class="text-cream-200">إدارة المنصة:</span>
                 <a href="https://wa.me/201095383936" target="_blank" rel="noopener noreferrer" dir="ltr" class="font-bold text-gold-400 hover:underline">01095383936</a>
             </div>
-
             <div class="flex items-center gap-1.5 bg-emerald-900 p-1 rounded-xl border border-gold-500/30">
-                <button type="button" id="btn-mode-visitor" onclick="switchMode('visitor')"
-                        class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-gold-500 text-white shadow transition flex items-center gap-1.5">
+                <button type="button" id="btn-mode-visitor" onclick="switchMode('visitor')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-gold-500 text-white shadow transition flex items-center gap-1.5">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
                     <span>واجهة المتقدمين (الزوار)</span>
                 </button>
-                <button type="button" id="btn-mode-admin" onclick="switchMode('admin')"
-                        class="px-3 py-1.5 rounded-lg text-xs font-extrabold text-cream-100 hover:text-gold-400 transition flex items-center gap-1.5">
+                <button type="button" id="btn-mode-admin" onclick="switchMode('admin')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold text-cream-100 hover:text-gold-400 transition flex items-center gap-1.5">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
                     <span>لوحة تحكم الإدارة (الخاطبة)</span>
                 </button>
@@ -127,43 +73,29 @@
     <!-- الهيدر -->
     <header class="bg-white border-b border-cream-200 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-24 py-3 flex flex-wrap items-center justify-between gap-4">
-
             <a href="#top" onclick="switchMode('visitor')" class="flex items-center gap-3 min-w-0">
                 <img src="./icon-512.png" alt="شعار قسمتنا" class="w-14 h-14 sm:w-16 sm:h-16 object-contain rounded-xl flex-shrink-0">
-
                 <div class="text-right">
                     <span class="font-quran text-2xl sm:text-3xl font-bold text-emerald-900 block leading-tight">قسمتنا</span>
                     <span class="text-xs sm:text-sm text-gold-600 font-bold block mt-1">للتوافق والزواج الشرعي</span>
                     <span class="text-sm font-bold text-emerald-800 block mt-1" dir="ltr">01095383936</span>
                 </div>
             </a>
-
             <div class="flex items-center gap-2">
-
                 <div class="relative">
-                    <button type="button" id="visitor-notifications-btn" onclick="toggleVisitorNotifications()" aria-label="إشعارات الزوار" aria-expanded="false"
-                        class="relative flex items-center justify-center w-11 h-11 bg-emerald-50 hover:bg-emerald-100 text-emerald-900 rounded-xl border border-emerald-200 shadow-sm transition">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/>
-                        </svg>
+                    <button type="button" id="visitor-notifications-btn" onclick="toggleVisitorNotifications()" aria-label="إشعارات الزوار" aria-expanded="false" class="relative flex items-center justify-center w-11 h-11 bg-emerald-50 hover:bg-emerald-100 text-emerald-900 rounded-xl border border-emerald-200 shadow-sm transition">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
                         <span id="visitor-notifications-count" class="absolute -top-1.5 -right-1.5 min-w-5 h-5 px-1 bg-red-600 text-white text-[10px] font-bold rounded-full flex items-center justify-center">1</span>
                     </button>
-
                     <div id="visitor-notifications-panel" class="hidden absolute top-full right-0 mt-3 w-72 sm:w-80 bg-white border border-emerald-100 rounded-2xl shadow-xl z-50 p-4 text-right">
                         <h3 class="font-extrabold text-emerald-950 text-base mb-3">إشعاراتك 🔔</h3>
                         <div id="visitor-notifications-list" class="text-sm text-gray-600 space-y-3" aria-live="polite">
-                            <div class="bg-emerald-50 border border-emerald-100 rounded-xl p-3 text-center">
-                                جارٍ تحميل إشعاراتك...
-                            </div>
+                            <div class="bg-emerald-50 border border-emerald-100 rounded-xl p-3 text-center">جارٍ تحميل إشعاراتك...</div>
                         </div>
                     </div>
                 </div>
-
-                <a href="https://wa.me/201095383936?text=السلام%20عليكم%20ورحمة%20الله%20إدارة%20منصة%20قسمتنا،%20أرغب%20في%20الاستفسار%20عن%20التسجيل%20للزواج%20الشرعي"
-                    target="_blank" rel="noopener noreferrer"
-                    class="flex items-center gap-2 bg-emerald-900 hover:bg-emerald-950 text-white px-3 sm:px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm shadow transition border border-gold-500/40">
-                    <span class="text-green-400">●</span>
-                    <span>واتساب الإدارة</span>
+                <a href="https://wa.me/201095383936?text=السلام%20عليكم%20ورحمة%20الله%20إدارة%20منصة%20قسمتنا،%20أرغب%20في%20الاستفسار%20عن%20التسجيل%20للزواج%20الشرعي" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 bg-emerald-900 hover:bg-emerald-950 text-white px-3 sm:px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm shadow transition border border-gold-500/40">
+                    <span class="text-green-400">●</span><span>واتساب الإدارة</span>
                 </a>
             </div>
         </div>
@@ -171,42 +103,21 @@
 
     <!-- واجهة الزوار -->
     <main id="visitor-section" class="flex-grow fade-in">
-
         <section class="relative hero-pattern py-12 sm:py-20 border-b border-cream-200">
             <div class="absolute inset-0 bg-gradient-to-b from-cream-50/90 via-cream-50/85 to-cream-50"></div>
             <div class="relative max-w-5xl mx-auto px-4 sm:px-6 text-center">
                 <div class="inline-block bg-gold-100 border border-gold-500/30 rounded-full px-5 py-1.5 mb-5">
-                    <p class="font-quran text-emerald-900 text-base sm:text-lg">
-                        ﴿ وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ﴾
-                    </p>
+                    <p class="font-quran text-emerald-900 text-base sm:text-lg">﴿ وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ﴾</p>
                 </div>
-
-                <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-emerald-950 leading-tight mb-5">
-                    طريقك الآمن والشرعي للبحث عن <span class="text-gold-500">شريك الحياة</span>
-                </h1>
-
-                <p class="text-sm sm:text-lg text-gray-600 max-w-2xl mx-auto mb-8 leading-relaxed">
-                    منصة <strong class="text-emerald-900">قسمتنا</strong> تعمل بنظام الوساطة الشرعية الخاضعة لإشراف الإدارة الكامل؛ لا تُنشر أي أسماء أو أرقام هواتف أو صور للعامة، ويتم تبادل البيانات حصرياً عبر الإدارة بعد موافقة الطرفين.
-                </p>
-
+                <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-emerald-950 leading-tight mb-5">طريقك الآمن والشرعي للبحث عن <span class="text-gold-500">شريك الحياة</span></h1>
+                <p class="text-sm sm:text-lg text-gray-600 max-w-2xl mx-auto mb-8 leading-relaxed">منصة <strong class="text-emerald-900">قسمتنا</strong> تعمل بنظام الوساطة الشرعية الخاضعة لإشراف الإدارة الكامل؛ لا تُنشر أي أسماء أو أرقام هواتف أو صور للعامة، ويتم تبادل البيانات حصرياً عبر الإدارة بعد موافقة الطرفين.</p>
                 <div class="flex flex-col gap-3 w-full max-w-5xl mx-auto">
                     <div class="flex flex-row gap-2 w-full">
-                        <button type="button" id="open-visitor-account-btn" onclick="toggleVisitorAccount()" aria-expanded="false" aria-controls="visitor-account-panel"
-                            class="flex-1 min-w-0 bg-emerald-900 hover:bg-emerald-950 text-white font-bold text-[11px] sm:text-base px-2 sm:px-5 py-3 sm:py-4 rounded-xl sm:rounded-2xl shadow transition">
-                            إنشاء حساب جديد أو تسجيل الدخول
-                        </button>
-
-                        <a href="https://wa.me/201095383936" target="_blank" rel="noopener noreferrer"
-                            class="flex-1 min-w-0 bg-white hover:bg-gold-100 text-emerald-900 font-bold text-[11px] sm:text-base px-2 sm:px-5 py-3 sm:py-4 rounded-xl sm:rounded-2xl shadow border-2 border-gold-500 transition flex items-center justify-center text-center">
-                            تواصل مباشر مع الخاطبة
-                        </a>
+                        <button type="button" id="open-visitor-account-btn" onclick="toggleVisitorAccount()" aria-expanded="false" aria-controls="visitor-account-panel" class="flex-1 min-w-0 bg-emerald-900 hover:bg-emerald-950 text-white font-bold text-[11px] sm:text-base px-2 sm:px-5 py-3 sm:py-4 rounded-xl sm:rounded-2xl shadow transition">إنشاء حساب جديد أو تسجيل الدخول</button>
+                        <a href="https://wa.me/201095383936" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-0 bg-white hover:bg-gold-100 text-emerald-900 font-bold text-[11px] sm:text-base px-2 sm:px-5 py-3 sm:py-4 rounded-xl sm:rounded-2xl shadow border-2 border-gold-500 transition flex items-center justify-center text-center">تواصل مباشر مع الخاطبة</a>
                     </div>
-
                     <div class="w-full text-center">
-                        <button type="button" id="open-visitor-form-btn" onclick="showVisitorForm()"
-                            class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-base px-6 py-4 rounded-xl shadow-lg transition">
-                            ابدأ التقديم الآن ←
-                        </button>
+                        <button type="button" id="open-visitor-form-btn" onclick="showVisitorForm()" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-base px-6 py-4 rounded-xl shadow-lg transition">ابدأ التقديم الآن ←</button>
                     </div>
                 </div>
             </div>
@@ -217,96 +128,42 @@
             <div class="max-w-2xl mx-auto px-4 sm:px-6">
                 <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-5 sm:p-7 text-center">
                     <h2 class="text-xl sm:text-2xl font-extrabold text-emerald-950 mb-2">حسابك المجاني على قسمتنا</h2>
-                    <p class="text-sm text-gray-600 mb-5">
-                        أنشئ حسابًا مجانيًا لمتابعة طلبك والرجوع إلى بياناتك بسهولة.
-                        إنشاء الحساب مجاني ومطلوب للتقديم، ويمكنك الرجوع إلى بياناتك ومتابعة طلبك بعد تسجيل الدخول.
-                    </p>
-
+                    <p class="text-sm text-gray-600 mb-5">أنشئ حسابًا مجانيًا لمتابعة طلبك والرجوع إلى بياناتك بسهولة. إنشاء الحساب مجاني ومطلوب للتقديم، ويمكنك الرجوع إلى بياناتك ومتابعة طلبك بعد تسجيل الدخول.</p>
                     <div id="visitor-account-panel" class="hidden mt-5 text-right">
                         <div class="space-y-3 text-right">
-
                             <div id="visitor-registration-fields" class="hidden space-y-3">
-                                <div>
-                                    <label for="visitor-display-name" class="block text-sm font-bold text-emerald-950 mb-1">الاسم بالكامل</label>
-                                    <input id="visitor-display-name" type="text" autocomplete="name" placeholder="اكتب اسمك" class="w-full p-3 rounded-xl border border-gray-300 bg-white">
-                                </div>
-                                <div>
-                                    <label for="visitor-nickname" class="block text-sm font-bold text-emerald-950 mb-1">الاسم المستعار (يظهر للزوار)</label>
-                                    <input id="visitor-nickname" type="text" autocomplete="nickname" placeholder="اختر اسمًا مستعارًا" class="w-full p-3 rounded-xl border border-gray-300 bg-white">
-                                    <p class="text-xs text-emerald-700 mt-1">هذا الاسم هو الذي سيظهر على صفحتك بدلًا من اسمك الحقيقي.</p>
-                                </div>
-                                <div>
-                                    <label for="visitor-role" class="block text-sm font-bold text-emerald-950 mb-1">نوع الحساب</label>
-                                    <select id="visitor-role" class="w-full p-3 rounded-xl border border-gray-300 bg-white">
-                                        <option value="" selected disabled>اختر نوع الحساب</option>
-                                        <option value="groom">شاب / رجل</option>
-                                        <option value="bride">فتاة / سيدة</option>
-                                    </select>
-                                </div>
-                                <div>
-                                    <label for="visitor-birth-date" class="block text-sm font-bold text-emerald-950 mb-1">تاريخ الميلاد</label>
-                                    <input id="visitor-birth-date" type="date" autocomplete="bday" class="w-full p-3 rounded-xl border border-gray-300 bg-white text-left" dir="ltr">
-                                </div>
+                                <div><label for="visitor-display-name" class="block text-sm font-bold text-emerald-950 mb-1">الاسم بالكامل</label><input id="visitor-display-name" type="text" autocomplete="name" placeholder="اكتب اسمك" class="w-full p-3 rounded-xl border border-gray-300 bg-white"></div>
+                                <div><label for="visitor-nickname" class="block text-sm font-bold text-emerald-950 mb-1">الاسم المستعار (يظهر للزوار)</label><input id="visitor-nickname" type="text" autocomplete="nickname" placeholder="اختر اسمًا مستعارًا" class="w-full p-3 rounded-xl border border-gray-300 bg-white"><p class="text-xs text-emerald-700 mt-1">هذا الاسم هو الذي سيظهر على صفحتك بدلًا من اسمك الحقيقي.</p></div>
+                                <div><label for="visitor-role" class="block text-sm font-bold text-emerald-950 mb-1">نوع الحساب</label><select id="visitor-role" class="w-full p-3 rounded-xl border border-gray-300 bg-white"><option value="" selected disabled>اختر نوع الحساب</option><option value="groom">شاب / رجل</option><option value="bride">فتاة / سيدة</option></select></div>
+                                <div><label for="visitor-birth-date" class="block text-sm font-bold text-emerald-950 mb-1">تاريخ الميلاد</label><input id="visitor-birth-date" type="date" autocomplete="bday" class="w-full p-3 rounded-xl border border-gray-300 bg-white text-left" dir="ltr"></div>
                             </div>
-
-                            <div>
-                                <label for="visitor-email" class="block text-sm font-bold text-emerald-950 mb-1">البريد الإلكتروني</label>
-                                <input id="visitor-email" type="email" autocomplete="email" placeholder="أدخل بريدك الإلكتروني" class="w-full p-3 rounded-xl border border-gray-300 bg-white text-left" dir="ltr">
-                            </div>
-
-                            <div>
-                                <label for="visitor-password" class="block text-sm font-bold text-emerald-950 mb-1">كلمة المرور التي تختارها</label>
-                                <input id="visitor-password" type="password" autocomplete="new-password" minlength="6" required placeholder="6 أحرف على الأقل" class="w-full p-3 rounded-xl border border-gray-300 bg-white text-left" dir="ltr">
-                            </div>
-
-                            <div id="visitor-confirm-password-wrap" class="hidden">
-                                <label for="visitor-password-confirm" class="block text-sm font-bold text-emerald-950 mb-1">تأكيد كلمة المرور</label>
-                                <input id="visitor-password-confirm" type="password" autocomplete="new-password" minlength="6" required placeholder="أعد كتابة كلمة المرور" class="w-full p-3 rounded-xl border border-gray-300 bg-white text-left" dir="ltr">
-                            </div>
+                            <div><label for="visitor-email" class="block text-sm font-bold text-emerald-950 mb-1">البريد الإلكتروني</label><input id="visitor-email" type="email" autocomplete="email" placeholder="أدخل بريدك الإلكتروني" class="w-full p-3 rounded-xl border border-gray-300 bg-white text-left" dir="ltr"></div>
+                            <div><label for="visitor-password" class="block text-sm font-bold text-emerald-950 mb-1">كلمة المرور التي تختارها</label><input id="visitor-password" type="password" autocomplete="new-password" minlength="6" required placeholder="6 أحرف على الأقل" class="w-full p-3 rounded-xl border border-gray-300 bg-white text-left" dir="ltr"></div>
+                            <div id="visitor-confirm-password-wrap" class="hidden"><label for="visitor-password-confirm" class="block text-sm font-bold text-emerald-950 mb-1">تأكيد كلمة المرور</label><input id="visitor-password-confirm" type="password" autocomplete="new-password" minlength="6" required placeholder="أعد كتابة كلمة المرور" class="w-full p-3 rounded-xl border border-gray-300 bg-white text-left" dir="ltr"></div>
                         </div>
-
                         <div class="mt-5 space-y-4">
-                            <button type="button" onclick="visitorSignIn()" class="w-full bg-emerald-800 hover:bg-emerald-900 text-white font-extrabold py-4 px-4 rounded-xl shadow-md transition">
-                                تسجيل الدخول بالبريد الإلكتروني
-                            </button>
-
-                            <button type="button" id="visitor-google-signin-btn" onclick="visitorGoogleSignIn()"
-                                class="w-full mt-3 bg-white hover:bg-gray-50 text-gray-800 font-extrabold py-3.5 px-4 rounded-xl shadow-sm border border-gray-300 transition flex items-center justify-center gap-3">
-                                <svg aria-hidden="true" class="w-5 h-5" viewBox="0 0 48 48">
-                                    <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
-                                    <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.25 5.48-4.72 7.18l7.62 5.91c4.45-4.11 7.14-10.17 7.14-17.56z"/>
-                                    <path fill="#FBBC05" d="M10.54 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.88.93 7.55 2.56 10.78l7.98-6.19z"/>
-                                    <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.9-5.89l-7.62-5.91c-2.12 1.42-4.84 2.27-8.28 2.27-6.26 0-11.57-4.22-13.46-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
-                                </svg>
+                            <button type="button" onclick="visitorSignIn()" class="w-full bg-emerald-800 hover:bg-emerald-900 text-white font-extrabold py-4 px-4 rounded-xl shadow-md transition">تسجيل الدخول بالبريد الإلكتروني</button>
+                            <button type="button" id="visitor-google-signin-btn" onclick="visitorGoogleSignIn()" class="w-full mt-3 bg-white hover:bg-gray-50 text-gray-800 font-extrabold py-3.5 px-4 rounded-xl shadow-sm border border-gray-300 transition flex items-center justify-center gap-3">
+                                <svg aria-hidden="true" class="w-5 h-5" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.25 5.48-4.72 7.18l7.62 5.91c4.45-4.11 7.14-10.17 7.14-17.56z"/><path fill="#FBBC05" d="M10.54 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.88.93 7.55 2.56 10.78l7.98-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.9-5.89l-7.62-5.91c-2.12 1.42-4.84 2.27-8.28 2.27-6.26 0-11.57-4.22-13.46-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
                                 <span>المتابعة باستخدام Google</span>
                             </button>
-
                             <div class="flex items-center justify-center gap-6 text-sm font-bold">
                                 <button type="button" onclick="toggleRegistrationFields()" id="visitor-signup-toggle-btn" class="text-emerald-800 hover:text-emerald-950 underline">إنشاء حساب جديد</button>
                                 <span class="text-gray-300">|</span>
                                 <button type="button" onclick="visitorForgotPassword()" class="text-amber-700 hover:text-amber-800 underline">هل نسيت كلمة السر؟</button>
                             </div>
                         </div>
-
-                        <button type="button" id="visitor-google-profile-save" onclick="saveGoogleProfile()"
-                            class="hidden w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-3 px-4 rounded-xl">
-                            حفظ بيانات الحساب ومتابعة
-                        </button>
-
+                        <button type="button" id="visitor-google-profile-save" onclick="saveGoogleProfile()" class="hidden w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-3 px-4 rounded-xl">حفظ بيانات الحساب ومتابعة</button>
                         <p id="visitor-account-message" class="text-sm font-bold mt-4" role="status" aria-live="polite"></p>
-
-                        <div class="border-t border-emerald-200 mt-5 pt-4">
-                            <p class="text-sm text-gray-500 text-center">التقديم متاح بعد إنشاء حساب مجاني وتسجيل الدخول.</p>
-                        </div>
+                        <div class="border-t border-emerald-200 mt-5 pt-4"><p class="text-sm text-gray-500 text-center">التقديم متاح بعد إنشاء حساب مجاني وتسجيل الدخول.</p></div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- صفحة الترحيب بعد تسجيل الدخول -->
+        <!-- صفحة الترحيب -->
         <div id="visitor-welcome-panel" class="hidden my-8">
             <div class="rounded-3xl overflow-hidden shadow-xl border border-emerald-100 bg-white max-w-4xl mx-auto">
-
                 <div class="bg-gradient-to-br from-emerald-950 via-emerald-800 to-emerald-700 text-white text-center p-8 sm:p-12">
                     <div class="text-5xl mb-5">💚</div>
                     <p class="text-gold-300 font-bold text-sm mb-3">أهلًا وسهلًا بك في قسمتنا</p>
@@ -314,34 +171,16 @@
                     <p class="text-emerald-50 leading-8 max-w-xl mx-auto">كل حكاية جميلة تبدأ بخطوة، وربما تكون خطوتك اليوم بداية أجمل حكاية في حياتك.</p>
                     <div class="text-3xl mt-5">💍 🌷 💍</div>
                 </div>
-
                 <div class="p-6 sm:p-8 text-center">
                     <h3 class="text-xl font-extrabold text-emerald-950 mb-3">رحلتك نحو التوافق تبدأ من هنا</h3>
                     <p class="text-gray-600 leading-7 mb-6">أكمل بياناتك بسرية تامة، ودع إدارة قسمتنا تساعدك في البحث عن شريك الحياة المناسب.</p>
-
-                    <!-- زر إيقاف الموسيقى -->
-                    <button type="button" id="welcome-music-stop-btn" onclick="stopWelcomeMusic()" class="hidden mb-4 text-xs text-emerald-700 hover:text-emerald-900 underline">
-                        🔇 إيقاف الموسيقى
-                    </button>
-
-                    <!-- زر تشغيل الموسيقى الاحتياطي -->
-                    <button type="button" id="welcome-music-fallback" onclick="startWelcomeMusic()" class="hidden mb-4 text-xs text-emerald-700 hover:text-emerald-900 underline">
-                        ▶ تشغيل الموسيقى الهادئة
-                    </button>
-
-                    <!-- سهم واضح يشير مباشرة إلى زر بدء الرحلة -->
+                    <button type="button" id="welcome-music-stop-btn" onclick="stopWelcomeMusic()" class="hidden mb-4 text-xs text-emerald-700 hover:text-emerald-900 underline">🔇 إيقاف الموسيقى</button>
+                    <button type="button" id="welcome-music-fallback" onclick="startWelcomeMusic()" class="hidden mb-4 text-xs text-emerald-700 hover:text-emerald-900 underline">▶ تشغيل الموسيقى الهادئة</button>
                     <div class="journey-entry-hint flex flex-col items-center justify-center mb-3" aria-label="السهم يشير إلى زر ابدأ رحلة التوافق">
                         <span class="text-rose-700 font-extrabold text-xl">ابدأ رحلتك من هنا</span>
-                        <svg class="w-14 h-14 text-rose-600 animate-bounce mt-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 2v18m-8-8 8 8 8-8"/>
-                        </svg>
+                        <svg class="w-14 h-14 text-rose-600 animate-bounce mt-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2v18m-8-8 8 8 8-8"/></svg>
                     </div>
-
-                    <button type="button" onclick="showCompatibilityQuestions()"
-                        class="w-full sm:w-auto bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-lg px-10 py-4 rounded-2xl shadow-lg transition">
-                        ابدأ رحلة التوافق <span class="text-2xl text-amber-300" aria-hidden="true">↓</span> 💚
-                    </button>
-
+                    <button type="button" onclick="showCompatibilityQuestions()" class="w-full sm:w-auto bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-lg px-10 py-4 rounded-2xl shadow-lg transition">ابدأ رحلة التوافق <span class="text-2xl text-amber-300" aria-hidden="true">↓</span> 💚</button>
                     <p class="text-xs text-gray-500 mt-5">🔒 بياناتك سرية ولا تظهر للزوار</p>
                 </div>
             </div>
@@ -399,9 +238,7 @@
                         <p class="text-xs text-gray-500 leading-6">🔒 إجاباتك محفوظة في حسابك بشكل خاص، ولا تظهر في ملفات المرشحين أو للزوار. الاختبار للمتعة والتعرّف على اهتماماتك، وليس تقييمًا أو شرطًا للقبول.</p>
                         <p id="journey-questions-message" class="text-sm" aria-live="polite"></p>
                         <button id="journey-questions-submit" type="submit" class="w-full bg-emerald-800 hover:bg-emerald-900 text-white font-extrabold py-4 rounded-xl shadow">احفظ إجاباتي واكتشف النتيجة 🌟</button>
-                        <button type="button" onclick="return continueToJourneyCandidates(event)" class="w-full mt-3 bg-white hover:bg-emerald-50 text-emerald-900 border-2 border-emerald-700 font-extrabold py-4 rounded-xl shadow-sm">
-                            تخطي الأسئلة ومشاهدة المرشحين مباشرةً <span aria-hidden="true">←</span>
-                        </button>
+                        <button type="button" onclick="return continueToJourneyCandidates(event)" class="w-full mt-3 bg-white hover:bg-emerald-50 text-emerald-900 border-2 border-emerald-700 font-extrabold py-4 rounded-xl shadow-sm">تخطي الأسئلة ومشاهدة المرشحين مباشرةً <span aria-hidden="true">←</span></button>
                     </form>
                     <div id="journey-result" class="hidden mt-6 rounded-2xl bg-gradient-to-br from-emerald-50 to-rose-50 border border-emerald-100 p-6 text-center">
                         <div class="text-4xl mb-2">🎉 💚 🎉</div>
@@ -428,144 +265,50 @@
                     <h2 class="text-2xl sm:text-3xl font-extrabold text-emerald-950 mt-2">استمارة طلب التوافق والزواج الشرعي</h2>
                     <p class="text-xs sm:text-sm text-gray-600 mt-1">أدخل بياناتك بدقة؛ فور الإرسال ستحصل على كودك السري وتظهر لك الحالات المتوافقة المعتمدة من الإدارة.</p>
                 </div>
-
                 <div id="visitor-form-panel" class="hidden">
                     <div class="bg-white rounded-3xl shadow-xl border border-cream-200 overflow-hidden">
                         <div class="bg-emerald-900 px-6 py-4 text-white flex items-center justify-between">
                             <span class="font-bold text-sm sm:text-base">بيانات المتقدم (محفوظة لدى الإدارة فقط)</span>
                             <span class="text-xs text-gold-400 font-bold">إدارة:01095383936</span>
                         </div>
-
                         <form id="visitor-form" class="p-6 sm:p-8 space-y-5">
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                                <div>
-                                    <label for="v-name" class="block text-sm font-bold text-gray-700 mb-1.5">الاسم الكامل (يظهر للإدارة فقط) <span class="text-red-600">*</span></label>
-                                    <input type="text" id="v-name" required placeholder="مثال: عبد الله محمد / سارة محمود" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-emerald-900 outline-none text-sm">
-                                </div>
-                                <div>
-                                    <label for="v-gender" class="block text-sm font-bold text-gray-700 mb-1.5">النوع <span class="text-red-600">*</span></label>
-                                    <select id="v-gender" onchange="toggleGuardianField()" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-emerald-900 outline-none bg-white text-sm font-semibold">
-                                        <option value="male">شاب / رجل (أبحث عن زوجة)</option>
-                                        <option value="female">فتاة / سيدة (أبحث عن زوج)</option>
-                                    </select>
-                                </div>
-                                <div>
-                                    <label for="v-age" class="block text-sm font-bold text-gray-700 mb-1.5">السن (بالسنوات) <span class="text-red-600">*</span></label>
-                                    <input type="number" id="v-age" min="18" max="75" required placeholder="مثال: 28" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-emerald-900 outline-none text-sm">
-                                </div>
-                                <div>
-                                    <label for="v-city" class="block text-sm font-bold text-gray-700 mb-1.5">المحافظة <span class="text-red-600">*</span></label>
-                                    <select id="v-city" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-emerald-900 outline-none bg-white text-sm">
-                                        <option value="القاهرة">القاهرة</option>
-                                        <option value="الجيزة">الجيزة</option>
-                                        <option value="الإسكندرية">الإسكندرية</option>
-                                        <option value="الدقهلية">الدقهلية</option>
-                                        <option value="الشرقية">الشرقية</option>
-                                        <option value="المنوفية">المنوفية</option>
-                                        <option value="الغربية">الغربية</option>
-                                        <option value="أسيوط">أسيوط</option>
-                                        <option value="سوهاج">سوهاج</option>
-                                        <option value="المنيا">المنيا</option>
-                                        <option value="محافظة أخرى">محافظة أخرى</option>
-                                    </select>
-                                </div>
-                                <div>
-                                    <label for="v-work" class="block text-sm font-bold text-gray-700 mb-1.5">المؤهل الدراسي والعمل <span class="text-red-600">*</span></label>
-                                    <input type="text" id="v-work" required placeholder="مثال: بكالوريوس هندسة - مهندس مدني" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-emerald-900 outline-none text-sm">
-                                </div>
-                                <div>
-                                    <label for="v-status" class="block text-sm font-bold text-gray-700 mb-1.5">الحالة الاجتماعية <span class="text-red-600">*</span></label>
-                                    <select id="v-status" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-emerald-900 outline-none bg-white text-sm"></select>
-                                </div>
-                                <div class="min-w-0">
-                                    <label for="v-job" class="block text-sm font-bold text-gray-700 mb-1.5">الوظيفة <span class="text-red-600">*</span></label>
-                                    <input type="text" id="v-job" required placeholder="مثال: مهندس - طبيب - معلم - محاسب" class="block w-full min-w-0 px-4 py-3 rounded-xl border border-gray-300 focus:border-emerald-900 outline-none text-sm">
-                                </div>
-                                <div class="min-w-0">
-                                    <label for="v-height" class="block text-sm font-bold text-gray-700 mb-1.5">الطول (سم)</label>
-                                    <input type="number" id="v-height" min="100" max="230" inputmode="numeric" placeholder="مثال: 170" class="block w-full min-w-0 px-4 py-3 rounded-xl border border-gray-300 bg-white focus:border-emerald-900 outline-none text-sm">
-                                </div>
-                                <div class="min-w-0">
-                                    <label for="v-weight" class="block text-sm font-bold text-gray-700 mb-1.5">الوزن (كجم)</label>
-                                    <input type="number" id="v-weight" min="30" max="300" inputmode="numeric" placeholder="مثال: 75" class="block w-full min-w-0 px-4 py-3 rounded-xl border border-gray-300 bg-white focus:border-emerald-900 outline-none text-sm">
-                                </div>
-                                <div>
-                                    <label for="v-skin-tone" class="block text-sm font-bold text-gray-700 mb-1.5">لون البشرة</label>
-                                    <select id="v-skin-tone" class="w-full px-4 py-3 rounded-xl border border-gray-300 bg-white outline-none text-sm">
-                                        <option value="">اختر لون البشرة</option><option>أبيض</option><option>قمحي</option><option>خمري</option><option>أسمر</option><option>أسود</option>
-                                    </select>
-                                </div>
-                                <div>
-                                    <label for="v-country" class="block text-sm font-bold text-gray-700 mb-1.5">البلد</label>
-                                    <input type="text" id="v-country" value="مصر" class="w-full px-4 py-3 rounded-xl border border-gray-300 outline-none text-sm">
-                                </div>
-                                <div>
-                                    <label for="v-area" class="block text-sm font-bold text-gray-700 mb-1.5">المنطقة / المركز / القرية</label>
-                                    <input type="text" id="v-area" placeholder="مثال: أسيوط - مركز القوصية" class="w-full px-4 py-3 rounded-xl border border-gray-300 outline-none text-sm">
-                                </div>
-                                <div>
-                                    <label for="v-father-job" class="block text-sm font-bold text-gray-700 mb-1.5">وظيفة الوالد</label>
-                                    <input type="text" id="v-father-job" placeholder="وظيفة الأب" class="w-full px-4 py-3 rounded-xl border border-gray-300 outline-none text-sm">
-                                </div>
-                                <div>
-                                    <label for="v-mother-job" class="block text-sm font-bold text-gray-700 mb-1.5">وظيفة الوالدة</label>
-                                    <input type="text" id="v-mother-job" placeholder="وظيفة الأم" class="w-full px-4 py-3 rounded-xl border border-gray-300 outline-none text-sm">
-                                </div>
-                                <div>
-                                    <label for="v-children-count" class="block text-sm font-bold text-gray-700 mb-1.5">عدد الأولاد</label>
-                                    <input type="number" id="v-children-count" min="0" max="30" value="0" class="w-full px-4 py-3 rounded-xl border border-gray-300 outline-none text-sm">
-                                </div>
-                                <div>
-                                    <label for="v-religion" class="block text-sm font-bold text-gray-700 mb-1.5">الالتزام الديني والأخلاقي <span class="text-red-600">*</span></label>
-                                    <select id="v-religion" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-emerald-900 outline-none bg-white text-sm">
-                                        <option value="محافظ على الصلوات والفرائض">محافظ على الصلوات والفرائض</option>
-                                        <option value="ملتزم بالسنة (لحية / نقاب أو خمار شرعي)">ملتزم بالسنة (لحية / نقاب أو خمار شرعي)</option>
-                                        <option value="وسطي وأسعى لزيادة الالتزام">وسطي وأسعى لزيادة الالتزام</option>
-                                    </select>
-                                </div>
-                                <div>
-                                    <label for="v-phone" class="block text-sm font-bold text-gray-700 mb-1.5">رقم الواتساب الشخصي <span class="text-red-600">*</span></label>
-                                    <input type="tel" id="v-phone" dir="ltr" required placeholder="010xxxxxxxx" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-emerald-900 outline-none text-sm text-right">
-                                </div>
+                                <div><label for="v-name" class="block text-sm font-bold text-gray-700 mb-1.5">الاسم الكامل (يظهر للإدارة فقط) <span class="text-red-600">*</span></label><input type="text" id="v-name" required placeholder="مثال: عبد الله محمد / سارة محمود" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-emerald-900 outline-none text-sm"></div>
+                                <div><label for="v-gender" class="block text-sm font-bold text-gray-700 mb-1.5">النوع <span class="text-red-600">*</span></label><select id="v-gender" onchange="toggleGuardianField()" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-emerald-900 outline-none bg-white text-sm font-semibold"><option value="male">شاب / رجل (أبحث عن زوجة)</option><option value="female">فتاة / سيدة (أبحث عن زوج)</option></select></div>
+                                <div><label for="v-age" class="block text-sm font-bold text-gray-700 mb-1.5">السن (بالسنوات) <span class="text-red-600">*</span></label><input type="number" id="v-age" min="18" max="75" required placeholder="مثال: 28" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-emerald-900 outline-none text-sm"></div>
+                                <div><label for="v-city" class="block text-sm font-bold text-gray-700 mb-1.5">المحافظة <span class="text-red-600">*</span></label><select id="v-city" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-emerald-900 outline-none bg-white text-sm"><option value="القاهرة">القاهرة</option><option value="الجيزة">الجيزة</option><option value="الإسكندرية">الإسكندرية</option><option value="الدقهلية">الدقهلية</option><option value="الشرقية">الشرقية</option><option value="المنوفية">المنوفية</option><option value="الغربية">الغربية</option><option value="أسيوط">أسيوط</option><option value="سوهاج">سوهاج</option><option value="المنيا">المنيا</option><option value="محافظة أخرى">محافظة أخرى</option></select></div>
+                                <div><label for="v-work" class="block text-sm font-bold text-gray-700 mb-1.5">المؤهل الدراسي والعمل <span class="text-red-600">*</span></label><input type="text" id="v-work" required placeholder="مثال: بكالوريوس هندسة - مهندس مدني" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-emerald-900 outline-none text-sm"></div>
+                                <div><label for="v-status" class="block text-sm font-bold text-gray-700 mb-1.5">الحالة الاجتماعية <span class="text-red-600">*</span></label><select id="v-status" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-emerald-900 outline-none bg-white text-sm"></select></div>
+                                <div class="min-w-0"><label for="v-job" class="block text-sm font-bold text-gray-700 mb-1.5">الوظيفة <span class="text-red-600">*</span></label><input type="text" id="v-job" required placeholder="مثال: مهندس - طبيب - معلم - محاسب" class="block w-full min-w-0 px-4 py-3 rounded-xl border border-gray-300 focus:border-emerald-900 outline-none text-sm"></div>
+                                <div class="min-w-0"><label for="v-height" class="block text-sm font-bold text-gray-700 mb-1.5">الطول (سم)</label><input type="number" id="v-height" min="100" max="230" inputmode="numeric" placeholder="مثال: 170" class="block w-full min-w-0 px-4 py-3 rounded-xl border border-gray-300 bg-white focus:border-emerald-900 outline-none text-sm"></div>
+                                <div class="min-w-0"><label for="v-weight" class="block text-sm font-bold text-gray-700 mb-1.5">الوزن (كجم)</label><input type="number" id="v-weight" min="30" max="300" inputmode="numeric" placeholder="مثال: 75" class="block w-full min-w-0 px-4 py-3 rounded-xl border border-gray-300 bg-white focus:border-emerald-900 outline-none text-sm"></div>
+                                <div><label for="v-skin-tone" class="block text-sm font-bold text-gray-700 mb-1.5">لون البشرة</label><select id="v-skin-tone" class="w-full px-4 py-3 rounded-xl border border-gray-300 bg-white outline-none text-sm"><option value="">اختر لون البشرة</option><option>أبيض</option><option>قمحي</option><option>خمري</option><option>أسمر</option><option>أسود</option></select></div>
+                                <div><label for="v-country" class="block text-sm font-bold text-gray-700 mb-1.5">البلد</label><input type="text" id="v-country" value="مصر" class="w-full px-4 py-3 rounded-xl border border-gray-300 outline-none text-sm"></div>
+                                <div><label for="v-area" class="block text-sm font-bold text-gray-700 mb-1.5">المنطقة / المركز / القرية</label><input type="text" id="v-area" placeholder="مثال: أسيوط - مركز القوصية" class="w-full px-4 py-3 rounded-xl border border-gray-300 outline-none text-sm"></div>
+                                <div><label for="v-father-job" class="block text-sm font-bold text-gray-700 mb-1.5">وظيفة الوالد</label><input type="text" id="v-father-job" placeholder="وظيفة الأب" class="w-full px-4 py-3 rounded-xl border border-gray-300 outline-none text-sm"></div>
+                                <div><label for="v-mother-job" class="block text-sm font-bold text-gray-700 mb-1.5">وظيفة الوالدة</label><input type="text" id="v-mother-job" placeholder="وظيفة الأم" class="w-full px-4 py-3 rounded-xl border border-gray-300 outline-none text-sm"></div>
+                                <div><label for="v-children-count" class="block text-sm font-bold text-gray-700 mb-1.5">عدد الأولاد</label><input type="number" id="v-children-count" min="0" max="30" value="0" class="w-full px-4 py-3 rounded-xl border border-gray-300 outline-none text-sm"></div>
+                                <div><label for="v-religion" class="block text-sm font-bold text-gray-700 mb-1.5">الالتزام الديني والأخلاقي <span class="text-red-600">*</span></label><select id="v-religion" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-emerald-900 outline-none bg-white text-sm"><option value="محافظ على الصلوات والفرائض">محافظ على الصلوات والفرائض</option><option value="ملتزم بالسنة (لحية / نقاب أو خمار شرعي)">ملتزم بالسنة (لحية / نقاب أو خمار شرعي)</option><option value="وسطي وأسعى لزيادة الالتزام">وسطي وأسعى لزيادة الالتزام</option></select></div>
+                                <div><label for="v-phone" class="block text-sm font-bold text-gray-700 mb-1.5">رقم الواتساب الشخصي <span class="text-red-600">*</span></label><input type="tel" id="v-phone" dir="ltr" required placeholder="010xxxxxxxx" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-emerald-900 outline-none text-sm text-right"></div>
                             </div>
-
-                            <div>
-                                <label for="v-specs" class="block text-sm font-bold text-gray-700 mb-1.5">نبذة عنك ومواصفات شريك الحياة المطلوب <span class="text-red-600">*</span></label>
-                                <textarea id="v-specs" rows="3" required placeholder="اذكر ظروفك باختصار وأهم الصفات التي تتمناها في شريك حياتك..." class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-emerald-900 outline-none text-sm"></textarea>
-                            </div>
-
+                            <div><label for="v-specs" class="block text-sm font-bold text-gray-700 mb-1.5">نبذة عنك ومواصفات شريك الحياة المطلوب <span class="text-red-600">*</span></label><textarea id="v-specs" rows="3" required placeholder="اذكر ظروفك باختصار وأهم الصفات التي تتمناها في شريك حياتك..." class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-emerald-900 outline-none text-sm"></textarea></div>
                             <div class="flex items-start gap-2.5 bg-cream-50 p-3.5 rounded-xl border border-cream-200">
                                 <input type="checkbox" id="v-pledge" required class="mt-1 w-4 h-4 accent-emerald-900 cursor-pointer">
-                                <label for="v-pledge" class="text-xs sm:text-sm text-gray-700 cursor-pointer leading-relaxed">
-                                    <strong>أُقسم بالله العظيم</strong> أنني جاد في طلب الزواج الشرعي، وأن بياناتي صحيحة، وأفوّض إدارة منصه قسمتنا بمراجعتها والربط الشرعي.
-                                </label>
+                                <label for="v-pledge" class="text-xs sm:text-sm text-gray-700 cursor-pointer leading-relaxed"><strong>أُقسم بالله العظيم</strong> أنني جاد في طلب الزواج الشرعي، وأن بياناتي صحيحة، وأفوّض إدارة منصه قسمتنا بمراجعتها والربط الشرعي.</label>
                             </div>
-
-                            <div class="text-center pt-2">
-                                <button type="submit" class="w-full sm:w-auto bg-emerald-900 hover:bg-emerald-950 text-white font-bold text-base px-10 py-4 rounded-2xl shadow-lg transition">
-                                    إرسال البيانات وعرض المرشحين المتوافقين
-                                </button>
-                            </div>
+                            <div class="text-center pt-2"><button type="submit" class="w-full sm:w-auto bg-emerald-900 hover:bg-emerald-950 text-white font-bold text-base px-10 py-4 rounded-2xl shadow-lg transition">إرسال البيانات وعرض المرشحين المتوافقين</button></div>
                         </form>
-
                         <div id="visitor-results-box" class="hidden p-6 sm:p-8 bg-cream-50 border-t-4 border-gold-500 space-y-6">
                             <div class="bg-emerald-950 text-white p-6 rounded-2xl text-center space-y-3 shadow">
                                 <span class="inline-block bg-gold-500 text-white text-xs font-bold px-3 py-1 rounded-full">تم الحفظ في سجل الإدارة</span>
                                 <h3 class="text-xl sm:text-2xl font-bold text-gold-400">تم تسجيل استمارتك بنجاح!</h3>
                                 <p class="text-xs sm:text-sm text-cream-100">احتفظ بكودك السري للمتابعة مع إدارة المنصة:</p>
-                                <div class="inline-block bg-emerald-900 border-2 border-gold-400 px-8 py-2.5 rounded-xl">
-                                    <span id="v-result-code" class="text-2xl sm:text-3xl font-extrabold text-gold-400 tracking-widest">MW-105</span>
-                                </div>
+                                <div class="inline-block bg-emerald-900 border-2 border-gold-400 px-8 py-2.5 rounded-xl"><span id="v-result-code" class="text-2xl sm:text-3xl font-extrabold text-gold-400 tracking-widest">MW-105</span></div>
                                 <div class="pt-2 flex flex-wrap justify-center gap-3">
-                                    <a id="v-confirm-admin-wa" href="#" target="_blank" rel="noopener noreferrer" class="bg-green-600 hover:bg-green-700 text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-xl shadow transition">
-                                        إرسال تأكيد الجدية لواتساب الإدارة (01095383936)
-                                    </a>
-                                    <button type="button" onclick="resetVisitorForm()" class="bg-emerald-850 hover:bg-emerald-900 text-cream-100 text-xs font-bold px-4 py-3 rounded-xl border border-emerald-700">
-                                        تسجيل طلب آخر
-                                    </button>
+                                    <a id="v-confirm-admin-wa" href="#" target="_blank" rel="noopener noreferrer" class="bg-green-600 hover:bg-green-700 text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-xl shadow transition">إرسال تأكيد الجدية لواتساب الإدارة (01095383936)</a>
+                                    <button type="button" onclick="resetVisitorForm()" class="bg-emerald-850 hover:bg-emerald-900 text-cream-100 text-xs font-bold px-4 py-3 rounded-xl border border-emerald-700">تسجيل طلب آخر</button>
                                 </div>
                             </div>
-
                             <div>
                                 <h4 class="text-lg sm:text-xl font-extrabold text-emerald-950 mb-1">المرشحون المعتمدون المتوافقون معك (بأكواد سرية):</h4>
                                 <p class="text-xs text-gray-600 mb-4">تم إخفاء الأسماء وأرقام الهواتف للسرية التامة. اختر الكود المناسب لطلب الترشيح عبر الإدارة.</p>
@@ -591,7 +334,6 @@
                         <button type="button" onclick="setPublicFilter('female')" id="flt-female" class="px-4 py-1.5 rounded-lg text-xs font-bold text-gray-700">عرائس</button>
                     </div>
                 </div>
-
                 <div id="public-approved-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
             </div>
         </section>
@@ -600,7 +342,6 @@
     <!-- لوحة الإدارة -->
     <section id="admin-section" class="hidden flex-grow bg-cream-100 py-8 sm:py-12 fade-in">
         <div class="max-w-7xl mx-auto px-4 sm:px-6">
-
             <div id="admin-auth-box" class="bg-white rounded-3xl shadow-lg border border-cream-200 max-w-md mx-auto p-6 sm:p-8">
                 <form id="admin-login-form" onsubmit="event.preventDefault(); loginAdmin();" class="space-y-4">
                     <div class="text-center">
@@ -611,16 +352,11 @@
                         <label for="adminPassword" class="block text-sm font-bold mb-2">كلمة مرور الإدارة</label>
                         <div class="relative flex items-center">
                             <input id="adminPassword" type="password" autocomplete="current-password" placeholder="أدخل كلمة المرور" class="w-full pl-20 pr-4 py-3 rounded-xl border border-gray-300 text-left" dir="ltr">
-                            <button type="button" id="toggleAdminPasswordBtn" onclick="togglePasswordVisibility('adminPassword', 'toggleAdminPasswordBtn')" aria-label="إظهار أو إخفاء كلمة المرور"
-                                class="absolute left-2.5 px-2.5 py-1 text-xs font-bold text-emerald-900 bg-cream-100 hover:bg-cream-200 rounded-lg border border-cream-200 transition">
-                                إظهار
-                            </button>
+                            <button type="button" id="toggleAdminPasswordBtn" onclick="togglePasswordVisibility('adminPassword', 'toggleAdminPasswordBtn')" aria-label="إظهار أو إخفاء كلمة المرور" class="absolute left-2.5 px-2.5 py-1 text-xs font-bold text-emerald-900 bg-cream-100 hover:bg-cream-200 rounded-lg border border-cream-200 transition">إظهار</button>
                         </div>
                     </div>
                     <p id="admin-auth-err" class="hidden text-xs text-red-600 font-bold text-center">كلمة المرور غير صحيحة!</p>
-                    <button type="submit" class="w-full bg-emerald-900 hover:bg-emerald-950 text-white font-bold py-3.5 rounded-xl shadow transition">
-                        دخول إلى لوحة الإدارة
-                    </button>
+                    <button type="submit" class="w-full bg-emerald-900 hover:bg-emerald-950 text-white font-bold py-3.5 rounded-xl shadow transition">دخول إلى لوحة الإدارة</button>
                     <a href="#" onclick="forgotPassword(); return false;" class="block mt-3 text-sm text-emerald-700 text-center hover:underline">هل نسيت كلمة السر؟</a>
                 </form>
             </div>
@@ -632,16 +368,10 @@
                         <h1 class="text-xl sm:text-2xl font-extrabold mt-0.5">لوحة التحكم والمطابقة وإرسال البيانات</h1>
                     </div>
                     <div class="flex flex-wrap items-center gap-2.5">
-                        <button type="button" id="enable-admin-notifications-btn" onclick="enableAdminNotifications()" class="bg-white/10 hover:bg-white/20 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl border border-gold-400/50">
-                            🔔 تفعيل إشعارات الطلبات
-                        </button>
+                        <button type="button" id="enable-admin-notifications-btn" onclick="enableAdminNotifications()" class="bg-white/10 hover:bg-white/20 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl border border-gold-400/50">🔔 تفعيل إشعارات الطلبات</button>
                         <span id="admin-notification-status" class="text-xs text-cream-100" role="status" aria-live="polite">الإشعارات غير مفعّلة</span>
-                        <button type="button" onclick="toggleAddMemberModal(true)" class="bg-gold-500 hover:bg-gold-600 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow transition">
-                            + إضافة عضو جديد يدوياً
-                        </button>
-                        <button type="button" onclick="logoutAdmin()" class="bg-emerald-900 hover:bg-emerald-800 text-cream-100 text-xs font-bold px-4 py-2.5 rounded-xl border border-emerald-700">
-                            خروج الإدارة
-                        </button>
+                        <button type="button" onclick="toggleAddMemberModal(true)" class="bg-gold-500 hover:bg-gold-600 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow transition">+ إضافة عضو جديد يدوياً</button>
+                        <button type="button" onclick="logoutAdmin()" class="bg-emerald-900 hover:bg-emerald-800 text-cream-100 text-xs font-bold px-4 py-2.5 rounded-xl border border-emerald-700">خروج الإدارة</button>
                     </div>
                 </div>
 
@@ -657,45 +387,25 @@
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-emerald-100 text-center">
-                        <div class="text-sm font-bold text-gray-500 mb-2">إجمالي المشتركين</div>
-                        <div id="admin-total-members" class="text-3xl font-extrabold text-emerald-800">جارٍ التحميل...</div>
-                    </div>
-                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-gold-200 text-center">
-                        <div class="text-sm font-bold text-gray-500 mb-2">إجمالي طلبات الزواج</div>
-                        <div id="admin-total-requests" class="text-3xl font-extrabold text-amber-600">جارٍ التحميل...</div>
-                    </div>
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-emerald-100 text-center"><div class="text-sm font-bold text-gray-500 mb-2">إجمالي المشتركين</div><div id="admin-total-members" class="text-3xl font-extrabold text-emerald-800">جارٍ التحميل...</div></div>
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-gold-200 text-center"><div class="text-sm font-bold text-gray-500 mb-2">إجمالي طلبات الزواج</div><div id="admin-total-requests" class="text-3xl font-extrabold text-amber-600">جارٍ التحميل...</div></div>
                 </div>
 
                 <div class="bg-white rounded-3xl shadow-lg border border-cream-200 overflow-hidden">
                     <div class="bg-emerald-950 px-6 py-4 text-white flex flex-wrap items-center justify-between gap-3">
-                        <div>
-                            <h2 class="font-bold text-base sm:text-lg">طلبات التسجيل الجديدة</h2>
-                            <p class="text-xs text-cream-200 mt-1">طلبات الزوار المحفوظة في قاعدة البيانات — تظهر للإدارة فقط</p>
-                        </div>
+                        <div><h2 class="font-bold text-base sm:text-lg">طلبات التسجيل الجديدة</h2><p class="text-xs text-cream-200 mt-1">طلبات الزوار المحفوظة في قاعدة البيانات — تظهر للإدارة فقط</p></div>
                         <button type="button" onclick="loadRegistrationRequests()" class="bg-gold-500 hover:bg-gold-600 text-white text-xs font-bold px-4 py-2 rounded-xl">تحديث الطلبات</button>
                     </div>
                     <div id="registration-requests-message" class="hidden px-6 pt-4 text-sm font-bold"></div>
-                    <div id="registration-requests-grid" class="p-6 grid grid-cols-1 lg:grid-cols-2 gap-5">
-                        <p class="text-sm text-gray-500">جارٍ تحميل الطلبات...</p>
-                    </div>
+                    <div id="registration-requests-grid" class="p-6 grid grid-cols-1 lg:grid-cols-2 gap-5"><p class="text-sm text-gray-500">جارٍ تحميل الطلبات...</p></div>
                 </div>
 
                 <div class="bg-white rounded-3xl shadow-lg border border-cream-200 overflow-hidden">
                     <div class="bg-emerald-950 px-6 py-4 text-white flex flex-wrap items-center justify-between gap-3">
                         <h2 class="font-bold text-base sm:text-lg">سجل الطلبات الكامل (الأسماء والأرقام السرية)</h2>
                         <div class="flex items-center gap-2">
-                            <select id="adm-filter-status" onchange="renderAdminList()" class="bg-emerald-900 text-white text-xs font-bold px-3 py-2 rounded-xl border border-emerald-700 outline-none">
-                                <option value="all">جميع الحالات</option>
-                                <option value="pending">قيد المراجعة</option>
-                                <option value="approved">معتمدة ومنشورة</option>
-                                <option value="matched">تم التوفيق</option>
-                            </select>
-                            <select id="adm-filter-gender" onchange="renderAdminList()" class="bg-emerald-900 text-white text-xs font-bold px-3 py-2 rounded-xl border border-emerald-700 outline-none">
-                                <option value="all">الكل</option>
-                                <option value="male">العرسان فقط</option>
-                                <option value="female">العرائس فقط</option>
-                            </select>
+                            <select id="adm-filter-status" onchange="renderAdminList()" class="bg-emerald-900 text-white text-xs font-bold px-3 py-2 rounded-xl border border-emerald-700 outline-none"><option value="all">جميع الحالات</option><option value="pending">قيد المراجعة</option><option value="approved">معتمدة ومنشورة</option><option value="matched">تم التوفيق</option></select>
+                            <select id="adm-filter-gender" onchange="renderAdminList()" class="bg-emerald-900 text-white text-xs font-bold px-3 py-2 rounded-xl border border-emerald-700 outline-none"><option value="all">الكل</option><option value="male">العرسان فقط</option><option value="female">العرائس فقط</option></select>
                         </div>
                     </div>
                     <div id="admin-records-grid" class="p-6 grid grid-cols-1 lg:grid-cols-2 gap-5"></div>
@@ -733,14 +443,8 @@
                     <div><label class="block font-bold text-gray-700 mb-1" for="a-mother-job">وظيفة الوالدة</label><input type="text" id="a-mother-job" class="w-full px-3 py-2.5 rounded-xl border border-gray-300 outline-none"></div>
                     <div><label class="block font-bold text-gray-700 mb-1" for="a-children-count">عدد الأولاد</label><input type="number" id="a-children-count" min="0" max="30" value="0" class="w-full px-3 py-2.5 rounded-xl border border-gray-300 outline-none"></div>
                 </div>
-                <div>
-                    <label class="block font-bold text-gray-700 mb-1">الالتزام الديني *</label>
-                    <input type="text" id="a-religion" required value="محافظ على الصلوات والضوابط الشرعية" class="w-full px-3 py-2.5 rounded-xl border border-gray-300 outline-none">
-                </div>
-                <div>
-                    <label class="block font-bold text-gray-700 mb-1">نبذة والمواصفات المطلوبة *</label>
-                    <textarea id="a-specs" rows="2" required class="w-full px-3 py-2.5 rounded-xl border border-gray-300 outline-none"></textarea>
-                </div>
+                <div><label class="block font-bold text-gray-700 mb-1">الالتزام الديني *</label><input type="text" id="a-religion" required value="محافظ على الصلوات والضوابط الشرعية" class="w-full px-3 py-2.5 rounded-xl border border-gray-300 outline-none"></div>
+                <div><label class="block font-bold text-gray-700 mb-1">نبذة والمواصفات المطلوبة *</label><textarea id="a-specs" rows="2" required class="w-full px-3 py-2.5 rounded-xl border border-gray-300 outline-none"></textarea></div>
                 <div class="flex justify-end gap-2 pt-2">
                     <button type="button" onclick="toggleAddMemberModal(false)" class="px-4 py-2 rounded-xl border border-gray-300 font-bold text-gray-600">إلغاء</button>
                     <button type="submit" class="px-6 py-2 rounded-xl bg-emerald-900 text-white font-bold">حفظ واعتماد</button>
@@ -749,9 +453,7 @@
         </div>
     </div>
 
-    <div id="toast-box" class="hidden fixed bottom-6 right-6 z-50 bg-emerald-950 text-white px-5 py-3.5 rounded-2xl shadow-2xl border-2 border-gold-500 text-sm font-bold">
-        <span id="toast-msg">تم الحفظ بنجاح</span>
-    </div>
+    <div id="toast-box" class="hidden fixed bottom-6 right-6 z-50 bg-emerald-950 text-white px-5 py-3.5 rounded-2xl shadow-2xl border-2 border-gold-500 text-sm font-bold"><span id="toast-msg">تم الحفظ بنجاح</span></div>
 
     <section id="office-location" class="py-12 sm:py-14 bg-cream-50 border-t border-cream-200">
         <div class="max-w-5xl mx-auto px-4 sm:px-6">
@@ -762,10 +464,7 @@
                         <h2 class="text-xl sm:text-2xl font-extrabold text-emerald-950 mt-2">موقع المكتب</h2>
                         <p id="office-address-text" class="text-sm text-gray-600 mt-1">مصر — محافظة أسيوط، قسم ثان أسيوط، تقسيم الحقوقيين (يُرجى إضافة رقم العمارة أو الشارع الداخلي إن وُجد).</p>
                     </div>
-                    <a id="office-map-link" href="https://maps.google.com/?q=تقسيم الحقوقيين، قسم ثان أسيوط، محافظة أسيوط، مصر" target="_blank" rel="noopener noreferrer"
-                        class="bg-emerald-900 hover:bg-emerald-950 text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-xl shadow transition text-center whitespace-nowrap">
-                        فتح الموقع على خرائط Google
-                    </a>
+                    <a id="office-map-link" href="https://maps.google.com/?q=تقسيم الحقوقيين، قسم ثان أسيوط، محافظة أسيوط، مصر" target="_blank" rel="noopener noreferrer" class="bg-emerald-900 hover:bg-emerald-950 text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-xl shadow transition text-center whitespace-nowrap">فتح الموقع على خرائط Google</a>
                 </div>
                 <div class="rounded-2xl overflow-hidden border border-cream-200 bg-cream-100">
                     <iframe id="office-map-iframe" title="خريطة موقع المكتب" src="https://www.google.com/maps?q=تقسيم الحقوقيين، قسم ثان أسيوط، محافظة أسيوط، مصر&output=embed" class="w-full h-64 sm:h-72 border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
@@ -782,45 +481,38 @@
     </footer>
 
     <script>
+        // ============ المتغيرات العامة ============
         var ADMIN_WA_NUMBER = "201095383936";
         var DB_STORAGE_KEY = "mawadda_platform_records_v2";
         var isAdminLogged = false;
         var currentPublicFilter = "all";
+        var activeFilter = "all";
 
         var adminNotificationTimer = null;
         var knownPendingRequestIds = null;
         var adminNotificationsEnabled = false;
 
-        var sampleRecords = [];
+        // ============ Supabase Client ============
+        const SUPABASE_URL = "https://sgjbfycgelvhatwahxhq.supabase.co";
+        const SUPABASE_ANON_KEY = "sb_publishable_2VKHFXedPqNQXuhombNpSA_hOf1FNU2";
+        const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
+        // ============ أدوات مساعدة ============
         function loadRecords() {
             try {
                 var raw = localStorage.getItem(DB_STORAGE_KEY);
-                if (!raw) {
-                    localStorage.setItem(DB_STORAGE_KEY, "[]");
-                    return [];
-                }
+                if (!raw) { localStorage.setItem(DB_STORAGE_KEY, "[]"); return []; }
                 var parsed = JSON.parse(raw);
                 if (!Array.isArray(parsed)) return [];
-
                 var demoIds = [1001, 1002, 1003, 2001, 2002, 2003];
-                var clean = parsed.filter(function(item) {
-                    return !item || demoIds.indexOf(Number(item.id)) === -1;
-                });
-                if (clean.length !== parsed.length) {
-                    localStorage.setItem(DB_STORAGE_KEY, JSON.stringify(clean));
-                }
+                var clean = parsed.filter(function(item) { return !item || demoIds.indexOf(Number(item.id)) === -1; });
+                if (clean.length !== parsed.length) localStorage.setItem(DB_STORAGE_KEY, JSON.stringify(clean));
                 return clean;
-            } catch (err) {
-                console.error("تعذر قراءة الطلبات المحفوظة:", err);
-                return [];
-            }
+            } catch (err) { console.error("تعذر قراءة الطلبات المحفوظة:", err); return []; }
         }
 
         function saveRecords(list) {
-            try {
-                localStorage.setItem(DB_STORAGE_KEY, JSON.stringify(list));
-            } catch (err) {}
+            try { localStorage.setItem(DB_STORAGE_KEY, JSON.stringify(list)); } catch (err) {}
         }
 
         function toEgyptianWhatsApp(phoneStr) {
@@ -840,25 +532,34 @@
             setTimeout(function() { box.classList.add("hidden"); }, 3500);
         }
 
+        function togglePasswordVisibility(inputId, btnId) {
+            var input = document.getElementById(inputId);
+            var btn = document.getElementById(btnId);
+            if (!input || !btn) return;
+            if (input.type === "password") { input.type = "text"; btn.textContent = "إخفاء"; }
+            else { input.type = "password"; btn.textContent = "إظهار"; }
+        }
+
         function calculateMatchPercentage(groom, bride) {
-            var score = 76;
-            var notes = [];
-            var diff = groom.age - bride.age;
+            var score = 76; var notes = [];
+            var diff = (Number(groom.age) || 0) - (Number(bride.age) || 0);
             if (diff >= 0 && diff <= 8) { score += 10; notes.push("فارق عمر مثالي"); }
             else if (diff >= -2 && diff <= 12) { score += 5; notes.push("فارق عمر متقارب"); }
-            if (groom.city === bride.city) { score += 9; notes.push("نفس المحافظة (" + groom.city + ")"); }
+            var gCity = groom.city || groom.governorate || "";
+            var bCity = bride.city || bride.governorate || "";
+            if (gCity && bCity && gCity === bCity) { score += 9; notes.push("نفس المحافظة (" + gCity + ")"); }
             else { score += 3; }
             if (groom.religion && bride.religion) { score += 4; notes.push("توافق في الالتزام الشرعي"); }
             if (score > 99) score = 99;
             return { score: score, reasonText: notes.length > 0 ? notes.join(" • ") : "توافق مبدئي جيد" };
         }
 
+        // ============ التبديل بين الأوضاع ============
         function switchMode(mode) {
             var visitorSec = document.getElementById("visitor-section");
             var adminSec = document.getElementById("admin-section");
             var btnVisitor = document.getElementById("btn-mode-visitor");
             var btnAdmin = document.getElementById("btn-mode-admin");
-
             if (mode === "admin") {
                 visitorSec.classList.add("hidden");
                 adminSec.classList.remove("hidden");
@@ -866,7 +567,6 @@
                 btnAdmin.classList.remove("text-cream-100");
                 btnVisitor.classList.remove("bg-gold-500", "text-white", "shadow");
                 btnVisitor.classList.add("text-cream-100");
-
                 if (isAdminLogged) {
                     document.getElementById("admin-auth-box").classList.add("hidden");
                     document.getElementById("admin-panel").classList.remove("hidden");
@@ -893,12 +593,7 @@
             var options = gender === "female" ? ["آنسة", "عزباء", "أرملة", "مطلقة"] : ["أعزب", "منفصل", "أرمل"];
             var previous = select.value;
             select.innerHTML = "";
-            options.forEach(function(label) {
-                var option = document.createElement("option");
-                option.value = label;
-                option.textContent = label;
-                select.appendChild(option);
-            });
+            options.forEach(function(label) { var option = document.createElement("option"); option.value = label; option.textContent = label; select.appendChild(option); });
             if (options.indexOf(previous) !== -1) select.value = previous;
         }
 
@@ -908,24 +603,29 @@
             setMaritalStatusOptions("v-status", genderSelect.value);
         }
 
-        document.getElementById("a-gender").addEventListener("change", function() {
-            setMaritalStatusOptions("a-status", this.value);
+        // ============ تهيئة الحالة الاجتماعية ============
+        document.addEventListener("DOMContentLoaded", function() {
+            var aGender = document.getElementById("a-gender");
+            if (aGender) {
+                aGender.addEventListener("change", function() { setMaritalStatusOptions("a-status", this.value); });
+                setMaritalStatusOptions("a-status", aGender.value);
+            }
+            var vGender = document.getElementById("v-gender");
+            if (vGender) setMaritalStatusOptions("v-status", vGender.value);
+            renderPublicApprovedList();
         });
-        setMaritalStatusOptions("a-status", document.getElementById("a-gender").value);
-        setMaritalStatusOptions("v-status", document.getElementById("v-gender").value);
 
+        // ============ حساب الزوار ============
         function toggleVisitorAccount() {
             var panel = document.getElementById("visitor-account-panel");
             var button = document.getElementById("open-visitor-account-btn");
             if (!panel || !button) return;
             panel.classList.remove("hidden");
             button.setAttribute("aria-expanded", "true");
-            button.innerHTML = 'إنشاء حساب أو تسجيل الدخول';
-            window.setTimeout(function() {
-                panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
-            }, 50);
+            window.setTimeout(function() { panel.scrollIntoView({ behavior: "smooth", block: "nearest" }); }, 50);
         }
 
+        // ============ إشعارات الزوار ============
         function updateVisitorNotificationCount(number) {
             var badge = document.getElementById("visitor-notifications-count");
             if (!badge) return;
@@ -939,8 +639,7 @@
             if (!list) return;
             list.replaceChildren();
             var item = document.createElement("div");
-            item.className = "rounded-xl border p-3 text-center " +
-                (isError ? "border-red-200 bg-red-50 text-red-700" : "border-emerald-100 bg-emerald-50 text-gray-600");
+            item.className = "rounded-xl border p-3 text-center " + (isError ? "border-red-200 bg-red-50 text-red-700" : "border-emerald-100 bg-emerald-50 text-gray-600");
             item.textContent = message;
             list.appendChild(item);
         }
@@ -948,17 +647,11 @@
         async function loadVisitorNotifications(markAsRead) {
             var list = document.getElementById("visitor-notifications-list");
             if (!list) return;
-
-            if (!supabaseClient) {
-                showVisitorNotificationMessage("خدمة الإشعارات غير متاحة حاليًا.", true);
-                return;
-            }
-
+            if (!supabaseClient) { showVisitorNotificationMessage("خدمة الإشعارات غير متاحة حاليًا.", true); return; }
             try {
                 var userResult = await supabaseClient.auth.getUser();
                 if (userResult.error) throw userResult.error;
                 var user = userResult.data && userResult.data.user;
-
                 if (!user) {
                     updateVisitorNotificationCount(0);
                     list.replaceChildren();
@@ -968,7 +661,7 @@
                     list.appendChild(guestMessage);
                     var loginButton = document.createElement("button");
                     loginButton.type = "button";
-                    loginButton.className = "w-full rounded-xl bg-emerald-900 px-3 py-3 font-bold text-white";
+                    loginButton.className = "w-full rounded-xl bg-emerald-900 px-3 py-3 font-bold text-white mt-2";
                     loginButton.textContent = "تسجيل الدخول";
                     loginButton.addEventListener("click", function () {
                         var panel = document.getElementById("visitor-notifications-panel");
@@ -980,21 +673,12 @@
                     list.appendChild(loginButton);
                     return;
                 }
-
-                var result = await supabaseClient
-                    .from("notifications")
-                    .select("id,title,message,notification_type,is_read,created_at")
-                    .eq("user_id", user.id)
-                    .order("created_at", { ascending: false })
-                    .limit(50);
-
+                var result = await supabaseClient.from("notifications").select("id,title,message,notification_type,is_read,created_at").eq("user_id", user.id).order("created_at", { ascending: false }).limit(50);
                 if (result.error) throw result.error;
-
                 var notifications = result.data || [];
-                var unread = notifications.filter(function (item) { return !item.is_read; });
+                var unread = notifications.filter(function(item) { return !item.is_read; });
                 updateVisitorNotificationCount(unread.length);
                 list.replaceChildren();
-
                 if (!notifications.length) {
                     var empty = document.createElement("div");
                     empty.className = "rounded-xl border border-emerald-100 bg-emerald-50 p-3 text-center";
@@ -1002,44 +686,25 @@
                     list.appendChild(empty);
                     return;
                 }
-
-                notifications.forEach(function (notification) {
+                notifications.forEach(function(notification) {
                     var card = document.createElement("div");
-                    card.className = "rounded-xl border p-3 " +
-                        (notification.is_read ? "border-gray-100 bg-gray-50" : "border-emerald-200 bg-emerald-50");
-
+                    card.className = "rounded-xl border p-3 " + (notification.is_read ? "border-gray-100 bg-gray-50" : "border-emerald-200 bg-emerald-50");
                     var title = document.createElement("p");
                     title.className = "mb-1 font-extrabold text-emerald-950";
                     title.textContent = notification.title || "إشعار من قسمتنا";
-
                     var message = document.createElement("p");
                     message.className = "text-sm leading-6 text-gray-700";
                     message.textContent = notification.message || "";
-
                     var date = document.createElement("p");
                     date.className = "mt-2 text-xs text-gray-400";
-                    date.textContent = notification.created_at
-                        ? new Date(notification.created_at).toLocaleString("ar-EG")
-                        : "";
-
-                    card.appendChild(title);
-                    card.appendChild(message);
-                    card.appendChild(date);
-                    list.appendChild(card);
+                    date.textContent = notification.created_at ? new Date(notification.created_at).toLocaleString("ar-EG") : "";
+                    card.appendChild(title); card.appendChild(message); card.appendChild(date); list.appendChild(card);
                 });
-
                 if (markAsRead && unread.length) {
-                    var unreadIds = unread.map(function (item) { return item.id; });
-                    var updateResult = await supabaseClient
-                        .from("notifications")
-                        .update({ is_read: true })
-                        .eq("user_id", user.id)
-                        .in("id", unreadIds);
-
-                    if (updateResult.error) throw updateResult.error;
+                    var unreadIds = unread.map(function(item) { return item.id; });
+                    await supabaseClient.from("notifications").update({ is_read: true }).eq("user_id", user.id).in("id", unreadIds);
                     updateVisitorNotificationCount(0);
-                    notifications.forEach(function (item) { item.is_read = true; });
-                    Array.from(list.children).forEach(function (card) {
+                    Array.from(list.children).forEach(function(card) {
                         card.classList.remove("border-emerald-200", "bg-emerald-50");
                         card.classList.add("border-gray-100", "bg-gray-50");
                     });
@@ -1054,18 +719,13 @@
             var panel = document.getElementById("visitor-notifications-panel");
             var button = document.getElementById("visitor-notifications-btn");
             if (!panel || !button) return;
-
             var isOpening = panel.classList.contains("hidden");
             panel.classList.toggle("hidden");
             button.setAttribute("aria-expanded", isOpening ? "true" : "false");
-
-            if (isOpening) {
-                showVisitorNotificationMessage("جارٍ تحميل إشعاراتك...");
-                await loadVisitorNotifications(true);
-            }
+            if (isOpening) { showVisitorNotificationMessage("جارٍ تحميل إشعاراتك..."); await loadVisitorNotifications(true); }
         }
 
-        // ============ الموسيقى الهادئة بعد تسجيل الدخول ============
+        // ============ الموسيقى الهادئة ============
         let welcomeAudioContext = null;
         let welcomeMusicTimer = null;
         let welcomeMusicStep = 0;
@@ -1075,19 +735,10 @@
             if (welcomeMusicStarted) return;
             try {
                 const AudioCtx = window.AudioContext || window.webkitAudioContext;
-                if (!AudioCtx) {
-                    console.warn("المتصفح لا يدعم تشغيل الموسيقى.");
-                    return;
-                }
+                if (!AudioCtx) { console.warn("المتصفح لا يدعم تشغيل الموسيقى."); return; }
                 welcomeAudioContext = welcomeAudioContext || new AudioCtx();
-                if (welcomeAudioContext.state === "suspended") {
-                    welcomeAudioContext.resume().catch(function() {
-                        console.warn("الموسيقى تحتاج تفاعل المستخدم للتشغيل.");
-                    });
-                }
-
+                if (welcomeAudioContext.state === "suspended") welcomeAudioContext.resume().catch(function() {});
                 const notes = [261.63, 329.63, 392.00, 523.25, 440.00, 392.00, 329.63, 293.66];
-
                 const playNote = () => {
                     if (!welcomeAudioContext) return;
                     const now = welcomeAudioContext.currentTime;
@@ -1098,42 +749,26 @@
                     gain.gain.setValueAtTime(0.0001, now);
                     gain.gain.exponentialRampToValueAtTime(0.04, now + 0.15);
                     gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.2);
-                    osc.connect(gain);
-                    gain.connect(welcomeAudioContext.destination);
-                    osc.start(now);
-                    osc.stop(now + 1.3);
+                    osc.connect(gain); gain.connect(welcomeAudioContext.destination);
+                    osc.start(now); osc.stop(now + 1.3);
                     welcomeMusicStep++;
                 };
-
                 playNote();
                 welcomeMusicTimer = setInterval(playNote, 900);
                 welcomeMusicStarted = true;
-
-                const stopBtn = document.getElementById("welcome-music-stop-btn");
-                const fallbackBtn = document.getElementById("welcome-music-fallback");
+                var stopBtn = document.getElementById("welcome-music-stop-btn");
+                var fallbackBtn = document.getElementById("welcome-music-fallback");
                 if (stopBtn) stopBtn.classList.remove("hidden");
                 if (fallbackBtn) fallbackBtn.classList.add("hidden");
-
-                // إظهار زر احتياطي إذا لم تعمل الموسيقى
-                setTimeout(function() {
-                    if (fallbackBtn && !welcomeMusicStarted) {
-                        fallbackBtn.classList.remove("hidden");
-                    }
-                }, 800);
-
-            } catch (error) {
-                console.warn("تعذر تشغيل الموسيقى الترحيبية:", error);
-            }
+                setTimeout(function() { if (fallbackBtn && !welcomeMusicStarted) fallbackBtn.classList.remove("hidden"); }, 800);
+            } catch (error) { console.warn("تعذر تشغيل الموسيقى الترحيبية:", error); }
         }
 
         function stopWelcomeMusic() {
-            if (welcomeMusicTimer) {
-                clearInterval(welcomeMusicTimer);
-                welcomeMusicTimer = null;
-            }
+            if (welcomeMusicTimer) { clearInterval(welcomeMusicTimer); welcomeMusicTimer = null; }
             welcomeMusicStarted = false;
-            const stopBtn = document.getElementById("welcome-music-stop-btn");
-            const fallbackBtn = document.getElementById("welcome-music-fallback");
+            var stopBtn = document.getElementById("welcome-music-stop-btn");
+            var fallbackBtn = document.getElementById("welcome-music-fallback");
             if (stopBtn) stopBtn.classList.add("hidden");
             if (fallbackBtn) fallbackBtn.classList.remove("hidden");
         }
@@ -1145,8 +780,7 @@
         function toggleJourneyMusic() {
             const button = document.getElementById("journey-music-toggle");
             if (journeyMusicTimer) {
-                clearInterval(journeyMusicTimer);
-                journeyMusicTimer = null;
+                clearInterval(journeyMusicTimer); journeyMusicTimer = null;
                 if (button) button.textContent = "▶ تشغيل الموسيقى";
                 return;
             }
@@ -1173,18 +807,13 @@
                 playNote();
                 journeyMusicTimer = setInterval(playNote, 650);
                 if (button) button.textContent = "⏸ إيقاف الموسيقى";
-            } catch (error) {
-                alert(error.message || "تعذر تشغيل الموسيقى على هذا المتصفح.");
-            }
+            } catch (error) { alert(error.message || "تعذر تشغيل الموسيقى على هذا المتصفح."); }
         }
 
+        // ============ رحلة التوافق ============
         function showCompatibilityQuestions() {
             supabaseClient.auth.getUser().then(function(result) {
-                if (result.error || !result.data.user) {
-                    alert("سجل الدخول أولاً لبدء رحلتك.");
-                    toggleVisitorAccount();
-                    return;
-                }
+                if (result.error || !result.data.user) { alert("سجل الدخول أولاً لبدء رحلتك."); toggleVisitorAccount(); return; }
                 var welcome = document.getElementById("visitor-welcome-panel");
                 var questions = document.getElementById("visitor-journey-questions");
                 var candidates = document.getElementById("visitor-journey-candidates");
@@ -1192,10 +821,7 @@
                 if (welcome) welcome.classList.add("hidden");
                 if (candidates) candidates.classList.add("hidden");
                 if (resultBox) resultBox.classList.add("hidden");
-                if (questions) {
-                    questions.classList.remove("hidden");
-                    questions.scrollIntoView({ behavior: "smooth", block: "start" });
-                }
+                if (questions) { questions.classList.remove("hidden"); questions.scrollIntoView({ behavior: "smooth", block: "start" }); }
             }).catch(function(error) { console.error("Journey start error:", error); alert("تعذر بدء الرحلة. حاول تسجيل الدخول مرة أخرى."); });
         }
 
@@ -1207,22 +833,14 @@
             var answers = {};
             fieldIds.forEach(function(id) { const el = document.getElementById(id); answers[id.replace("journey-", "")] = el ? el.value.trim() : ""; });
             answers.submitted_at = new Date().toISOString();
-            var answeredCount = fieldIds.filter(function(id) {
-                return !!answers[id.replace("journey-", "")];
-            }).length;
-            if (answeredCount === 0) {
-                message.textContent = "مفيش إجابات للحفظ. تقدر تجاوب على أي سؤال أو تتخطى الأسئلة مباشرةً 😊";
-                message.style.color = "#047857";
-                return;
-            }
+            var answeredCount = fieldIds.filter(function(id) { return !!answers[id.replace("journey-", "")]; }).length;
+            if (answeredCount === 0) { message.textContent = "مفيش إجابات للحفظ. تقدر تجاوب على أي سؤال أو تتخطى الأسئلة مباشرةً 😊"; message.style.color = "#047857"; return; }
             if (button) { button.disabled = true; button.textContent = "بنحفظ إجاباتك..."; }
             try {
                 var authResult = await supabaseClient.auth.getUser();
                 if (authResult.error) throw authResult.error;
                 var user = authResult.data.user;
                 if (!user) throw new Error("انتهت جلسة الدخول. سجل الدخول مرة أخرى.");
-                var role = user.user_metadata && user.user_metadata.role;
-                if (!["groom", "bride"].includes(role)) throw new Error("نوع الحساب غير محدد. أكمل بيانات حسابك أولاً.");
                 var update = await supabaseClient.auth.updateUser({ data: { journey_answers: answers } });
                 if (update.error) throw update.error;
                 const resultBox = document.getElementById("journey-result");
@@ -1240,34 +858,31 @@
             }
         }
 
-        function continueToJourneyCandidates(event) {
+        async function continueToJourneyCandidates(event) {
             if (event) { event.preventDefault(); event.stopPropagation(); }
-
-            (async function () {
-                try {
-                    const authResult = await supabaseClient.auth.getUser();
-                    if (authResult.error) throw authResult.error;
-                    const user = authResult.data.user;
-                    if (!user) throw new Error("سجل الدخول أولاً لمتابعة الرحلة.");
-                    const role = user.user_metadata && user.user_metadata.role;
-                    if (!["groom", "bride"].includes(role)) throw new Error("نوع الحساب غير مكتمل. راجع بيانات حسابك.");
-                    const oppositeGender = role === "groom" ? "female" : "male";
-                    const questions = document.getElementById("visitor-journey-questions");
-                    const candidates = document.getElementById("visitor-journey-candidates");
-                    if (questions) questions.classList.add("hidden");
-                    if (!candidates) throw new Error("قسم المرشحين غير موجود في الصفحة.");
-                    candidates.classList.remove("hidden");
-                    candidates.scrollIntoView({ behavior: "smooth", block: "start" });
-                    await renderPublicApprovedList(oppositeGender, "journey-approved-grid");
-                } catch (error) {
-                    console.error("Journey candidates error:", error);
-                    alert(error.message || "تعذر عرض المرشحين الآن.");
-                }
-            })();
-
+            try {
+                const authResult = await supabaseClient.auth.getUser();
+                if (authResult.error) throw authResult.error;
+                const user = authResult.data.user;
+                if (!user) throw new Error("سجل الدخول أولاً لمتابعة الرحلة.");
+                const role = user.user_metadata && user.user_metadata.role;
+                if (!["groom", "bride"].includes(role)) throw new Error("نوع الحساب غير مكتمل. راجع بيانات حسابك.");
+                const oppositeGender = role === "groom" ? "female" : "male";
+                const questions = document.getElementById("visitor-journey-questions");
+                const candidates = document.getElementById("visitor-journey-candidates");
+                if (questions) questions.classList.add("hidden");
+                if (!candidates) throw new Error("قسم المرشحين غير موجود في الصفحة.");
+                candidates.classList.remove("hidden");
+                candidates.scrollIntoView({ behavior: "smooth", block: "start" });
+                await renderPublicApprovedList(oppositeGender, "journey-approved-grid");
+            } catch (error) {
+                console.error("Journey candidates error:", error);
+                alert(error.message || "تعذر عرض المرشحين الآن.");
+            }
             return false;
         }
 
+        // ============ استمارة التقديم ============
         function showVisitorForm() {
             const panel = document.getElementById("visitor-form-panel");
             const welcomePanel = document.getElementById("visitor-welcome-panel");
@@ -1284,21 +899,17 @@
             var submitButton = form.querySelector('button[type="submit"]');
             var originalButtonText = submitButton ? submitButton.textContent : "إرسال البيانات";
             if (submitButton) { submitButton.disabled = true; submitButton.textContent = "جارٍ إرسال طلبك..."; }
-
             try {
                 const { data: sessionData, error: sessionError } = await supabaseClient.auth.getSession();
                 if (sessionError) throw sessionError;
                 const currentUser = sessionData?.session?.user;
                 if (!currentUser) throw new Error("يجب إنشاء حساب أو تسجيل الدخول أولاً قبل إرسال الاستمارة.");
-
                 var gender = document.getElementById("v-gender").value;
                 var age = parseInt(document.getElementById("v-age").value, 10);
                 var phone = (document.getElementById("v-phone")?.value || "").trim();
                 if (!phone) throw new Error("من فضلك أدخل رقم الواتساب الشخصي.");
-
                 var prefix = gender === "male" ? "MW-1" : "MW-2";
                 var generatedCode = prefix + Date.now().toString().slice(-6) + Math.floor(10 + Math.random() * 90);
-
                 var name = document.getElementById("v-name").value.trim();
                 var governorate = document.getElementById("v-city").value;
                 var educationWork = document.getElementById("v-work").value.trim();
@@ -1307,83 +918,40 @@
                 var maritalStatus = document.getElementById("v-status").value;
                 var religion = document.getElementById("v-religion").value;
                 var specs = document.getElementById("v-specs").value.trim();
-
                 var extraDetails = [];
                 [
-                    ["الوظيفة", job],
-                    ["الطول", document.getElementById("v-height")?.value],
-                    ["الوزن", document.getElementById("v-weight")?.value],
-                    ["لون البشرة", document.getElementById("v-skin-tone")?.value],
-                    ["البلد", document.getElementById("v-country")?.value],
-                    ["المنطقة", document.getElementById("v-area")?.value],
-                    ["وظيفة الوالد", document.getElementById("v-father-job")?.value],
-                    ["وظيفة الوالدة", document.getElementById("v-mother-job")?.value],
+                    ["الوظيفة", job], ["الطول", document.getElementById("v-height")?.value],
+                    ["الوزن", document.getElementById("v-weight")?.value], ["لون البشرة", document.getElementById("v-skin-tone")?.value],
+                    ["البلد", document.getElementById("v-country")?.value], ["المنطقة", document.getElementById("v-area")?.value],
+                    ["وظيفة الوالد", document.getElementById("v-father-job")?.value], ["وظيفة الوالدة", document.getElementById("v-mother-job")?.value],
                     ["عدد الأولاد", document.getElementById("v-children-count")?.value]
-                ].forEach(function(pair) {
-                    var value = String(pair[1] || "").trim();
-                    if (value) extraDetails.push(pair[0] + ": " + value);
-                });
-
+                ].forEach(function(pair) { var value = String(pair[1] || "").trim(); if (value) extraDetails.push(pair[0] + ": " + value); });
                 var fullSpecs = specs;
                 if (extraDetails.length) fullSpecs += (fullSpecs ? "\n\n" : "") + "بيانات إضافية:\n" + extraDetails.join("\n");
-
-                const { error } = await supabaseClient
-                    .from("registration_requests")
-                    .insert({
-                        profile_code: generatedCode,
-                        user_id: currentUser.id,
-                        display_name: name,
-                        nickname: currentUser.user_metadata?.nickname || null,
-                        gender: gender,
-                        age: age,
-                        governorate: governorate,
-                        work: [educationWork, job].filter(Boolean).join(" - "),
-                        marital_status: maritalStatus,
-                        religion: religion,
-                        phone: phone,
-                        specs: fullSpecs,
-                        height: document.getElementById("v-height")?.value.trim() || null,
-                        weight: document.getElementById("v-weight")?.value.trim() || null,
-                        skin_tone: document.getElementById("v-skin-tone")?.value.trim() || null,
-                        job: job || null,
-                        country: document.getElementById("v-country")?.value.trim() || null,
-                        area: document.getElementById("v-area")?.value.trim() || null,
-                        father_job: document.getElementById("v-father-job")?.value.trim() || null,
-                        mother_job: document.getElementById("v-mother-job")?.value.trim() || null,
-                        children_count: document.getElementById("v-children-count")?.value.trim() || null
-                    });
-
+                const { error } = await supabaseClient.from("registration_requests").insert({
+                    profile_code: generatedCode, user_id: currentUser.id, display_name: name,
+                    nickname: currentUser.user_metadata?.nickname || null, gender: gender, age: age,
+                    governorate: governorate, work: [educationWork, job].filter(Boolean).join(" - "),
+                    marital_status: maritalStatus, religion: religion, phone: phone, specs: fullSpecs,
+                    height: document.getElementById("v-height")?.value.trim() || null,
+                    weight: document.getElementById("v-weight")?.value.trim() || null,
+                    skin_tone: document.getElementById("v-skin-tone")?.value.trim() || null,
+                    job: job || null, country: document.getElementById("v-country")?.value.trim() || null,
+                    area: document.getElementById("v-area")?.value.trim() || null,
+                    father_job: document.getElementById("v-father-job")?.value.trim() || null,
+                    mother_job: document.getElementById("v-mother-job")?.value.trim() || null,
+                    children_count: document.getElementById("v-children-count")?.value.trim() || null
+                });
                 if (error) throw error;
-
-                var newEntry = {
-                    code: generatedCode,
-                    name: name,
-                    gender: gender,
-                    age: age,
-                    city: governorate,
-                    work: [educationWork, job].filter(Boolean).join(" - "),
-                    maritalStatus: maritalStatus,
-                    religion: religion,
-                    phone: phone,
-                    specs: fullSpecs,
-                    status: "pending"
-                };
-
+                var newEntry = { code: generatedCode, name: name, gender: gender, age: age, city: governorate, work: [educationWork, job].filter(Boolean).join(" - "), maritalStatus: maritalStatus, religion: religion, phone: phone, specs: fullSpecs, status: "pending" };
                 var roleLabel = gender === "male" ? "عريس" : "عروس";
-                var confirmText = "السلام عليكم ورحمة الله إدارة منصة قسمتنا،\n" +
-                    "قمت بتسجيل استمارتي وأؤكد جديتي في طلب الزواج الشرعي:\n" +
-                    "- كود الطلب: *" + generatedCode + "*\n" +
-                    "- الصفة: " + roleLabel + " (" + age + " سنة - " + governorate + ")\n" +
-                    "يرجى مراجعة طلبي واعتماده.";
-
+                var confirmText = "السلام عليكم ورحمة الله إدارة منصة قسمتنا،\nقمت بتسجيل استمارتي وأؤكد جديتي في طلب الزواج الشرعي:\n- كود الطلب: *" + generatedCode + "*\n- الصفة: " + roleLabel + " (" + age + " سنة - " + governorate + ")\nيرجى مراجعة طلبي واعتماده.";
                 document.getElementById("v-result-code").textContent = generatedCode;
                 document.getElementById("v-confirm-admin-wa").href = "https://wa.me/" + ADMIN_WA_NUMBER + "?text=" + encodeURIComponent(confirmText);
-
                 renderMatchedCandidatesForVisitor(newEntry, []);
                 form.classList.add("hidden");
                 document.getElementById("visitor-results-box").classList.remove("hidden");
                 notifyUser("تم إرسال طلبك إلى الإدارة بنجاح. كودك: " + generatedCode);
-
             } catch (err) {
                 console.error("Registration error:", err);
                 alert("تعذر إرسال الطلب: " + (err.message || "حدث خطأ غير معروف"));
@@ -1404,12 +972,10 @@
                 toggleGuardianField();
                 if (resultsBox) resultsBox.classList.add("hidden");
                 await showVisitorForm();
-            } catch (error) {
-                console.error("Reset form error:", error);
-                alert("تعذر فتح الاستمارة. سجّل الدخول وحاول مرة أخرى.");
-            }
+            } catch (error) { console.error("Reset form error:", error); alert("تعذر فتح الاستمارة. سجّل الدخول وحاول مرة أخرى."); }
         }
 
+        // ============ عرض المرشحين للزائر بعد التقديم ============
         function renderMatchedCandidatesForVisitor(userEntry, candidates) {
             var grid = document.getElementById("matched-candidates-grid");
             if (!grid) return;
@@ -1418,149 +984,146 @@
                 grid.innerHTML = '<div class="col-span-full text-center py-6 text-gray-500 bg-white rounded-xl border border-cream-200">تم استلام طلبك بنجاح. ستظهر الترشيحات المعتمدة المناسبة عند توفرها.</div>';
                 return;
             }
-
             candidates.forEach(function(cand) {
                 var groomObj = userEntry.gender === "male" ? userEntry : cand;
                 var brideObj = userEntry.gender === "female" ? userEntry : cand;
                 var matchInfo = calculateMatchPercentage(groomObj, brideObj);
-                var reqMsg = "السلام عليكم ورحمة الله إدارة منصة قسمتنا،\n" +
-                    "أنا صاحب الكود: *" + userEntry.code + "*\n" +
-                    "أرغب في طلب ترشيح وتواصل شرعي بخصوص الحالة صاحبة الكود السري: *" + cand.code + "* (نسبة التوافق: " + matchInfo.score + "%).";
+                var reqMsg = "السلام عليكم ورحمة الله إدارة منصة قسمتنا،\nأنا صاحب الكود: *" + userEntry.code + "*\nأرغب في طلب ترشيح وتواصل شرعي بخصوص الحالة صاحبة الكود السري: *" + cand.code + "* (نسبة التوافق: " + matchInfo.score + "%).";
                 var waUrl = "https://wa.me/" + ADMIN_WA_NUMBER + "?text=" + encodeURIComponent(reqMsg);
+                var card = document.createElement("div");
+                card.className = "bg-white rounded-2xl p-5 border border-cream-200 shadow-sm space-y-3";
+                card.innerHTML = '<div class="flex items-center justify-between border-b border-cream-200 pb-2"><span class="font-extrabold text-emerald-950">الكود: ' + (cand.code || "") + '</span><span class="text-xs font-bold px-3 py-1 rounded-full bg-gold-500 text-white">' + (cand.gender === "male" ? "عريس" : "عروس") + '</span></div>' +
+                    '<p class="text-sm text-gray-700">نسبة التوافق: <strong class="text-emerald-800">' + matchInfo.score + '%</strong></p>' +
+                    '<p class="text-xs text-gray-500">' + (matchInfo.reasonText || "") + '</p>' +
+                    '<a href="' + waUrl + '" target="_blank" rel="noopener noreferrer" class="block w-full bg-emerald-900 hover:bg-emerald-950 text-white font-bold text-xs py-3 rounded-xl text-center">طلب ترشيح هذا الكود عبر الإدارة</a>';
+                grid.appendChild(card);
+            });
+        }
 
-               // لا نحتفظ في بطاقات الزوار إلا بالبيانات المسموح بعرضها.
-var guestRecords = (result.data || []).map(function(item) {
+        // ============ عرض الحالات المعتمدة (تم إصلاحه) ============
+        async function renderPublicApprovedList(genderFilter, targetGridId) {
+            var gridId = targetGridId || "public-approved-grid";
+            var container = document.getElementById(gridId);
+            if (!container) { console.error("renderPublicApprovedList: العنصر غير موجود:", gridId); return; }
 
-    var education = "";
-    var work = item.work || "";
+            var filter = genderFilter || currentPublicFilter || "all";
+            activeFilter = filter;
 
-    // إذا كان work بالشكل: "بكالوريوس تجارة - محاسب"
-    if (work.indexOf(" - ") !== -1) {
-        var parts = work.split(" - ");
-        education = parts[0].trim();
-        work = parts.slice(1).join(" - ").trim();
-    }
+            container.innerHTML = '<div class="col-span-full text-center py-6 text-gray-500">جارٍ تحميل الحالات المعتمدة...</div>';
 
-    return {
-        code: item.profile_code || "",
-        gender: item.gender || "",
-        age: item.age || "",
-        city: item.city || item.governorate || "",
-        education: education,
-        work: work,
-        job: item.job || "",
-        maritalStatus: item.marital_status || "",
-        religion: item.religion || "",
-        specs: (item.specs || "").replace(/بيانات إضافية[\s\S]*/i, "").trim(),
-        height: item.height || "",
-        weight: item.weight || "",
-        skinTone: item.skin_tone || "",
-        childrenCount: item.children_count || "",
-        partnerSpecs: item.partner_specs || ""
-    };
-});
-                guestRecords.forEach(function(item) {
-                    item.city = item.city || item.governorate || "";
+            try {
+                // ✅ إصلاح: حذف city وeducation من select (غير موجودة في الجدول)
+                // نستخدم فقط الأعمدة التي يتم إرسالها فعلاً في الاستمارة
+                var selectColumns = "profile_code,gender,age,governorate,work,job,marital_status,religion,specs,height,weight,skin_tone,children_count";
+                var result = await supabaseClient
+                    .from("registration_requests")
+                    .select(selectColumns)
+                    .eq("status", "approved")
+                    .order("created_at", { ascending: false });
+
+                if (result.error) throw result.error;
+
+                // تحويل البيانات: استخراج education من work، واستخدام governorate كـ city
+                var guestRecords = (result.data || []).map(function(item) {
+                    var education = "";
+                    var work = item.work || "";
+                    if (work.indexOf(" - ") !== -1) {
+                        var parts = work.split(" - ");
+                        education = parts[0].trim();
+                        work = parts.slice(1).join(" - ").trim();
+                    }
+                    return {
+                        code: item.profile_code || "",
+                        gender: item.gender || "",
+                        age: item.age || "",
+                        city: item.governorate || "",       // ✅ governorate بدل city
+                        education: education,
+                        work: work,
+                        job: item.job || "",
+                        maritalStatus: item.marital_status || "",
+                        religion: item.religion || "",
+                        specs: (item.specs || "").replace(/بيانات إضافية[\s\S]*/i, "").trim(),
+                        height: item.height || "",
+                        weight: item.weight || "",
+                        skinTone: item.skin_tone || "",
+                        childrenCount: item.children_count || "",
+                        partnerSpecs: ""
+                    };
                 });
 
-                // الاحتفاظ بالحالات المعتمدة القديمة من السجل المحلي، مع عرض الحقول الأساسية فقط.
-             var localRecords = loadRecords()
-    .filter(function(item) {
-        return item.status === "approved";
-    })
-    .map(function(item) {
-        return {
-            code: item.code,
-            gender: item.gender,
-            age: item.age,
-            city: item.city || item.governorate || "",
-            education: item.education || "",
-            work: item.work || "",
-            job: item.job || "",
-            maritalStatus: item.maritalStatus || item.marital_status || "",
-            religion: item.religion || "",
-            specs: (item.specs || "").split("بيانات إضافية:")[0].trim(),
-            height: item.height || "",
-            weight: item.weight || "",
-            skinTone: item.skinTone || item.skin_tone || "",
-            childrenCount: item.childrenCount || item.children_count || ""
-        };
-    });
+                // السجلات المحلية المعتمدة
+                var localRecords = loadRecords()
+                    .filter(function(item) { return item.status === "approved"; })
+                    .map(function(item) {
+                        return {
+                            code: item.code,
+                            gender: item.gender,
+                            age: item.age,
+                            city: item.city || item.governorate || "",
+                            education: item.education || "",
+                            work: item.work || "",
+                            job: item.job || "",
+                            maritalStatus: item.maritalStatus || item.marital_status || "",
+                            religion: item.religion || "",
+                            specs: (item.specs || "").split("بيانات إضافية:")[0].trim(),
+                            height: item.height || "",
+                            weight: item.weight || "",
+                            skinTone: item.skinTone || item.skin_tone || "",
+                            childrenCount: item.childrenCount || item.children_count || "",
+                            partnerSpecs: item.partnerSpecs || ""
+                        };
+                    });
+
                 var allRecords = guestRecords.concat(localRecords);
 
+                // إزالة التكرار
                 var seen = {};
                 var filtered = allRecords.filter(function(item) {
                     var key = item.code || "";
-                    if (seen[key]) return false;
+                    if (!key || seen[key]) return false;
                     seen[key] = true;
-                    return activeFilter === "all" || item.gender === activeFilter;
+                    return filter === "all" || item.gender === filter;
                 });
-container.innerHTML = "";
 
-if (!filtered.length) {
-    container.innerHTML = '<div class="col-span-full text-center py-8 text-gray-500 bg-cream-50 rounded-2xl border border-cream-200">لا توجد حالات معتمدة في هذا التصنيف حالياً.</div>';
-    return;
-}
+                container.innerHTML = "";
 
-filtered.forEach(function(item) {
+                if (!filtered.length) {
+                    container.innerHTML = '<div class="col-span-full text-center py-8 text-gray-500 bg-cream-50 rounded-2xl border border-cream-200">لا توجد حالات معتمدة في هذا التصنيف حالياً.</div>';
+                    return;
+                }
 
-    // للتأكد من البيانات
-    if (item.code === "MW-293175029") {
-        console.log("الحالة:", item);
-        console.log("specs:", item.specs);
-    }
-
-    var isMale = item.gender === "male";
-
-    var msg =
-        "السلام عليكم ورحمة الله إدارة منصة قسمتنا،\n" +
-        "أرغب في طلب ترشيح وتواصل شرعي بخصوص الحالة صاحبة الكود السري: *" +
-        item.code +
-        "*.";
-
-    var waHref =
-        "https://wa.me/" +
-        ADMIN_WA_NUMBER +
-        "?text=" +
-        encodeURIComponent(msg);
-
-    var card = document.createElement("div");
-    card.className =
-        "bg-cream-50 rounded-2xl p-6 border border-cream-200 shadow-sm flex flex-col justify-between space-y-4";
-
-    var content = document.createElement("div");
-
-    var head = document.createElement("div");
-    head.className = "flex items-center justify-between border-b border-cream-200 pb-3 mb-3";
-
-    var code = document.createElement("span");
-    code.className = "font-extrabold text-emerald-950 text-base";
-    code.textContent = "الكود السري: " + (item.code || "");
-
-    var gender = document.createElement("span");
-    gender.className = "text-xs font-bold px-3 py-1 rounded-full " +
-        (isMale ? "bg-emerald-900 text-white" : "bg-gold-500 text-white");
-    gender.textContent = isMale ? "عريس" : "عروس";
-
-    head.append(code, gender);
-    content.appendChild(head);
-
+                filtered.forEach(function(item) {
+                    var isMale = item.gender === "male";
+                    var msg = "السلام عليكم ورحمة الله إدارة منصة قسمتنا،\nأرغب في طلب ترشيح وتواصل شرعي بخصوص الحالة صاحبة الكود السري: *" + item.code + "*.";
+                    var waHref = "https://wa.me/" + ADMIN_WA_NUMBER + "?text=" + encodeURIComponent(msg);
+                    var card = document.createElement("div");
+                    card.className = "bg-cream-50 rounded-2xl p-6 border border-cream-200 shadow-sm flex flex-col justify-between space-y-4";
+                    var content = document.createElement("div");
+                    var head = document.createElement("div");
+                    head.className = "flex items-center justify-between border-b border-cream-200 pb-3 mb-3";
+                    var code = document.createElement("span");
+                    code.className = "font-extrabold text-emerald-950 text-base";
+                    code.textContent = "الكود السري: " + (item.code || "");
+                    var genderBadge = document.createElement("span");
+                    genderBadge.className = "text-xs font-bold px-3 py-1 rounded-full " + (isMale ? "bg-emerald-900 text-white" : "bg-gold-500 text-white");
+                    genderBadge.textContent = isMale ? "عريس" : "عروس";
+                    head.append(code, genderBadge);
+                    content.appendChild(head);
                     var list = document.createElement("ul");
                     list.className = "space-y-1.5 text-xs sm:text-sm text-gray-700 mb-3";
-                   var fields = [
-    ["السن والحالة", (item.age || "") + " سنة (" + (item.maritalStatus || "") + ")"],
-    ["المحافظة", item.city || ""],
-    ["المؤهل", item.education || ""],
-    ["الوظيفة", item.job || item.work || ""],
-    ["الطول", item.height ? item.height + " سم" : ""],
-    ["الوزن", item.weight ? item.weight + " كجم" : ""],
-    ["لون البشرة", item.skinTone || ""],
-    ["عدد الأولاد", item.childrenCount != null ? item.childrenCount : ""],
-    ["الالتزام الديني", item.religion || ""],
-   ["نبذة عن الحالة", (item.specs || "").split("بيانات إضافية:")[0].trim()],
-    ["مواصفات شريك الحياة", item.partnerSpecs || ""]
-];
-
+                    var fields = [
+                        ["السن والحالة", (item.age || "") + " سنة (" + (item.maritalStatus || "") + ")"],
+                        ["المحافظة", item.city || ""],
+                        ["المؤهل", item.education || ""],
+                        ["الوظيفة", item.job || item.work || ""],
+                        ["الطول", item.height ? item.height + " سم" : ""],
+                        ["الوزن", item.weight ? item.weight + " كجم" : ""],
+                        ["لون البشرة", item.skinTone || ""],
+                        ["عدد الأولاد", item.childrenCount != null ? item.childrenCount : ""],
+                        ["الالتزام الديني", item.religion || ""],
+                        ["نبذة عن الحالة", (item.specs || "").split("بيانات إضافية:")[0].trim()],
+                        ["مواصفات شريك الحياة", item.partnerSpecs || ""]
+                    ];
                     fields.forEach(function(pair) {
                         if (!pair[1]) return;
                         var li = document.createElement("li");
@@ -1569,65 +1132,54 @@ filtered.forEach(function(item) {
                         li.append(strong, document.createTextNode(String(pair[1])));
                         list.appendChild(li);
                     });
-
                     content.appendChild(list);
-
                     var link = document.createElement("a");
                     link.href = waHref;
                     link.target = "_blank";
                     link.rel = "noopener noreferrer";
                     link.className = "w-full bg-emerald-900 hover:bg-emerald-950 text-white font-bold text-xs sm:text-sm py-3 px-4 rounded-xl text-center shadow transition block";
                     link.textContent = "طلب ترشيح هذا الكود عبر الإدارة";
-
                     card.append(content, link);
                     container.appendChild(card);
                 });
-
             } catch (err) {
                 console.error("Public approved profiles error:", err);
-                container.textContent = "تعذر تحميل الحالات المعتمدة: " + (err.message || "خطأ غير معروف");
+                container.innerHTML = '<div class="col-span-full text-center py-6 text-red-600">تعذر تحميل الحالات المعتمدة: ' + (err.message || "خطأ غير معروف") + '</div>';
             }
         }
 
-        const SUPABASE_URL = "https://sgjbfycgelvhatwahxhq.supabase.co";
-        const SUPABASE_ANON_KEY = "sb_publishable_2VKHFXedPqNQXuhombNpSA_hOf1FNU2";
-
-        const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
-        function showPasswordRecoveryPanel() {
-            const panel = document.getElementById("reset-password-panel");
-            if (!panel) { console.error("لم يتم العثور على نموذج تغيير كلمة المرور"); return; }
-            Array.from(document.body.children).forEach((element) => {
-                if (element !== panel && element.tagName !== "SCRIPT") element.classList.add("hidden");
+        // ============ فلترة الحالات العامة ============
+        function setPublicFilter(filter) {
+            currentPublicFilter = filter;
+            activeFilter = filter;
+            ["all", "male", "female"].forEach(function(f) {
+                var btn = document.getElementById("flt-" + f);
+                if (!btn) return;
+                if (f === filter) { btn.classList.add("bg-emerald-900", "text-white"); btn.classList.remove("text-gray-700"); }
+                else { btn.classList.remove("bg-emerald-900", "text-white"); btn.classList.add("text-gray-700"); }
             });
-            panel.classList.remove("hidden");
+            renderPublicApprovedList(filter, "public-approved-grid");
         }
 
+        // ============ Supabase Auth ============
         supabaseClient.auth.onAuthStateChange((event, session) => {
             if (event === "PASSWORD_RECOVERY") {
-                if (document.readyState === "loading") {
-                    document.addEventListener("DOMContentLoaded", showPasswordRecoveryPanel, { once: true });
-                } else {
-                    showPasswordRecoveryPanel();
-                }
+                if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", showPasswordRecoveryPanel, { once: true });
+                else showPasswordRecoveryPanel();
             }
-
-            if ((event === "SIGNED_IN" || event === "INITIAL_SESSION") &&
-                session && sessionStorage.getItem("qesmtona_google_pending") === "1") {
+            if ((event === "SIGNED_IN" || event === "INITIAL_SESSION") && session && sessionStorage.getItem("qesmtona_google_pending") === "1") {
                 setTimeout(function () {
                     const rawProfile = sessionStorage.getItem("qesmtona_google_profile");
                     let profile = {};
                     try { profile = rawProfile ? JSON.parse(rawProfile) : {}; } catch (e) { profile = {}; }
                     sessionStorage.removeItem("qesmtona_google_pending");
                     sessionStorage.removeItem("qesmtona_google_profile");
-
                     const user = session.user;
                     const existing = user.user_metadata || {};
                     const displayName = profile.display_name || existing.display_name || existing.full_name || existing.name || "";
                     const nickname = profile.nickname || existing.nickname || "";
                     const role = profile.role || existing.role || "";
                     const birthDate = profile.birth_date || existing.birth_date || "";
-
                     const nameInput = document.getElementById("visitor-display-name");
                     const nicknameInput = document.getElementById("visitor-nickname");
                     const roleInput = document.getElementById("visitor-role");
@@ -1638,7 +1190,6 @@ filtered.forEach(function(item) {
                     if (roleInput) roleInput.value = ["bride", "groom"].includes(role) ? role : "";
                     if (birthDateInput && birthDate) birthDateInput.value = birthDate;
                     if (emailInput && user.email) emailInput.value = user.email;
-
                     const accountPanel = document.getElementById("visitor-account-panel");
                     const saveButton = document.getElementById("visitor-google-profile-save");
                     const message = document.getElementById("visitor-account-message");
@@ -1651,24 +1202,26 @@ filtered.forEach(function(item) {
                         if (welcomeName) welcomeName.textContent = nickname;
                         if (accountPanel) accountPanel.classList.add("hidden");
                         if (formPanel) formPanel.classList.add("hidden");
-                        if (welcomePanel) {
-                            welcomePanel.classList.remove("hidden");
-                            welcomePanel.scrollIntoView({ behavior: "smooth", block: "start" });
-                            startWelcomeMusic();
-                        }
+                        if (welcomePanel) { welcomePanel.classList.remove("hidden"); welcomePanel.scrollIntoView({ behavior: "smooth", block: "start" }); startWelcomeMusic(); }
                     } else {
                         if (accountPanel) accountPanel.classList.remove("hidden");
                         const registrationFields = document.getElementById("visitor-registration-fields");
                         if (registrationFields) registrationFields.classList.remove("hidden");
                         if (saveButton) saveButton.classList.remove("hidden");
-                        if (message) {
-                            message.textContent = "أكمل بيانات ملفك لأول مرة: الاسم والاسم المستعار والنوع وتاريخ الميلاد.";
-                            message.style.color = "#047857";
-                        }
+                        if (message) { message.textContent = "أكمل بيانات ملفك لأول مرة: الاسم والاسم المستعار والنوع وتاريخ الميلاد."; message.style.color = "#047857"; }
                     }
                 }, 0);
             }
         });
+
+        function showPasswordRecoveryPanel() {
+            const panel = document.getElementById("reset-password-panel");
+            if (!panel) { console.error("لم يتم العثور على نموذج تغيير كلمة المرور"); return; }
+            Array.from(document.body.children).forEach((element) => {
+                if (element !== panel && element.tagName !== "SCRIPT") element.classList.add("hidden");
+            });
+            panel.classList.remove("hidden");
+        }
 
         async function visitorGoogleSignIn() {
             const message = document.getElementById("visitor-account-message");
@@ -1678,10 +1231,7 @@ filtered.forEach(function(item) {
             sessionStorage.setItem("qesmtona_google_pending", "1");
             sessionStorage.removeItem("qesmtona_google_profile");
             try {
-                const { error } = await supabaseClient.auth.signInWithOAuth({
-                    provider: "google",
-                    options: { redirectTo: window.location.origin + window.location.pathname }
-                });
+                const { error } = await supabaseClient.auth.signInWithOAuth({ provider: "google", options: { redirectTo: window.location.origin + window.location.pathname } });
                 if (error) throw error;
             } catch (error) {
                 sessionStorage.removeItem("qesmtona_google_pending");
@@ -1696,20 +1246,11 @@ filtered.forEach(function(item) {
             const role = document.getElementById("visitor-role")?.value || "";
             const birthDate = document.getElementById("visitor-birth-date")?.value || "";
             const message = document.getElementById("visitor-account-message");
-            if (!name || !nickname || !["bride", "groom"].includes(role) || !birthDate) {
-                if (message) { message.textContent = "أكمل الاسم والاسم المستعار والنوع وتاريخ الميلاد."; message.style.color = "#dc2626"; }
-                return;
-            }
+            if (!name || !nickname || !["bride", "groom"].includes(role) || !birthDate) { if (message) { message.textContent = "أكمل الاسم والاسم المستعار والنوع وتاريخ الميلاد."; message.style.color = "#dc2626"; } return; }
             const button = document.getElementById("visitor-google-profile-save");
             if (button) { button.disabled = true; button.textContent = "جارٍ حفظ البيانات..."; }
-            const { error } = await supabaseClient.auth.updateUser({
-                data: { display_name: name, nickname: nickname, role: role, birth_date: birthDate }
-            });
-            if (error) {
-                if (message) { message.textContent = "تعذر حفظ البيانات: " + error.message; message.style.color = "#dc2626"; }
-                if (button) { button.disabled = false; button.textContent = "حفظ بيانات الحساب ومتابعة"; }
-                return;
-            }
+            const { error } = await supabaseClient.auth.updateUser({ data: { display_name: name, nickname: nickname, role: role, birth_date: birthDate } });
+            if (error) { if (message) { message.textContent = "تعذر حفظ البيانات: " + error.message; message.style.color = "#dc2626"; } if (button) { button.disabled = false; button.textContent = "حفظ بيانات الحساب ومتابعة"; } return; }
             const visitorNameField = document.getElementById("v-name");
             const welcomeName = document.getElementById("visitor-welcome-name");
             const accountPanel = document.getElementById("visitor-account-panel");
@@ -1719,11 +1260,7 @@ filtered.forEach(function(item) {
             if (welcomeName) welcomeName.textContent = nickname;
             if (accountPanel) accountPanel.classList.add("hidden");
             if (formPanel) formPanel.classList.add("hidden");
-            if (welcomePanel) {
-                welcomePanel.classList.remove("hidden");
-                welcomePanel.scrollIntoView({ behavior: "smooth", block: "start" });
-                startWelcomeMusic();
-            }
+            if (welcomePanel) { welcomePanel.classList.remove("hidden"); welcomePanel.scrollIntoView({ behavior: "smooth", block: "start" }); startWelcomeMusic(); }
         }
 
         function toggleRegistrationFields() {
@@ -1752,12 +1289,7 @@ filtered.forEach(function(item) {
             const passwordInput = document.getElementById("visitor-password");
             const confirmInput = document.getElementById("visitor-password-confirm");
             const message = document.getElementById("visitor-account-message");
-
-            if (!nameInput || !nicknameInput || !roleInput || !birthDateInput || !emailInput || !passwordInput || !confirmInput || !message) {
-                alert("بعض حقول التسجيل غير موجودة في الصفحة.");
-                return;
-            }
-
+            if (!nameInput || !nicknameInput || !roleInput || !birthDateInput || !emailInput || !passwordInput || !confirmInput || !message) { alert("بعض حقول التسجيل غير موجودة في الصفحة."); return; }
             const name = nameInput.value.trim();
             const nickname = nicknameInput.value.trim();
             const role = roleInput.value;
@@ -1765,84 +1297,37 @@ filtered.forEach(function(item) {
             const email = emailInput.value.trim().toLowerCase();
             const password = passwordInput.value;
             const confirmPassword = confirmInput.value;
-
-            if (!name || !nickname || !role || !birthDate || !email || !password || !confirmPassword) {
-                message.textContent = "من فضلك أكمل جميع البيانات، بما فيها تاريخ الميلاد.";
-                message.style.color = "#dc2626";
-                return;
-            }
-            if (!["bride", "groom"].includes(role)) {
-                message.textContent = "اختر نوع الحساب بشكل صحيح.";
-                message.style.color = "#dc2626";
-                return;
-            }
-            if (password.length < 6) {
-                message.textContent = "كلمة المرور يجب ألا تقل عن 6 أحرف.";
-                message.style.color = "#dc2626";
-                return;
-            }
-            if (password !== confirmPassword) {
-                message.textContent = "كلمتا المرور غير متطابقتين.";
-                message.style.color = "#dc2626";
-                confirmInput.focus();
-                return;
-            }
-            if (typeof supabaseClient === "undefined" || !supabaseClient) {
-                message.textContent = "خدمة الحسابات غير متاحة حالياً.";
-                message.style.color = "#dc2626";
-                return;
-            }
-
+            if (!name || !nickname || !role || !birthDate || !email || !password || !confirmPassword) { message.textContent = "من فضلك أكمل جميع البيانات، بما فيها تاريخ الميلاد."; message.style.color = "#dc2626"; return; }
+            if (!["bride", "groom"].includes(role)) { message.textContent = "اختر نوع الحساب بشكل صحيح."; message.style.color = "#dc2626"; return; }
+            if (password.length < 6) { message.textContent = "كلمة المرور يجب ألا تقل عن 6 أحرف."; message.style.color = "#dc2626"; return; }
+            if (password !== confirmPassword) { message.textContent = "كلمتا المرور غير متطابقتين."; message.style.color = "#dc2626"; confirmInput.focus(); return; }
+            if (typeof supabaseClient === "undefined" || !supabaseClient) { message.textContent = "خدمة الحسابات غير متاحة حالياً."; message.style.color = "#dc2626"; return; }
             const button = document.querySelector('button[onclick="visitorSignUp()"]');
             const oldText = button ? button.textContent : "";
             if (button) { button.disabled = true; button.textContent = "جارٍ إنشاء الحساب..."; }
-            message.textContent = "جارٍ إنشاء الحساب...";
-            message.style.color = "#047857";
-
+            message.textContent = "جارٍ إنشاء الحساب..."; message.style.color = "#047857";
             try {
-                const { data, error } = await supabaseClient.auth.signUp({
-                    email: email,
-                    password: password,
-                    options: {
-                        data: { display_name: name, nickname: nickname, role: role, birth_date: birthDate },
-                        emailRedirectTo: window.location.origin + window.location.pathname
-                    }
-                });
-
+                const { data, error } = await supabaseClient.auth.signUp({ email: email, password: password, options: { data: { display_name: name, nickname: nickname, role: role, birth_date: birthDate }, emailRedirectTo: window.location.origin + window.location.pathname } });
                 if (error) throw error;
-
                 if (data && data.session) {
-                    message.textContent = "تم إنشاء الحساب وتسجيل الدخول بنجاح.";
-                    message.style.color = "#047857";
-
+                    message.textContent = "تم إنشاء الحساب وتسجيل الدخول بنجاح."; message.style.color = "#047857";
                     const visitorNameField = document.getElementById("v-name");
                     if (visitorNameField) visitorNameField.value = name;
-
                     const accountPanel = document.getElementById("visitor-account-panel");
                     const formPanel = document.getElementById("visitor-form-panel");
                     const welcomePanel = document.getElementById("visitor-welcome-panel");
                     const welcomeName = document.getElementById("visitor-welcome-name");
-
                     if (welcomeName) welcomeName.textContent = nickname || "ضيفنا العزيز";
                     if (accountPanel) accountPanel.classList.add("hidden");
                     if (formPanel) formPanel.classList.add("hidden");
-
-                    if (welcomePanel) {
-                        welcomePanel.classList.remove("hidden");
-                        welcomePanel.scrollIntoView({ behavior: "smooth", block: "start" });
-                        startWelcomeMusic();
-                    }
+                    if (welcomePanel) { welcomePanel.classList.remove("hidden"); welcomePanel.scrollIntoView({ behavior: "smooth", block: "start" }); startWelcomeMusic(); }
                 } else {
-                    message.textContent = "تم إنشاء الحساب. افتح بريدك الإلكتروني واضغط رابط التأكيد، ثم ارجع وسجّل الدخول.";
-                    message.style.color = "#047857";
+                    message.textContent = "تم إنشاء الحساب. افتح بريدك الإلكتروني واضغط رابط التأكيد، ثم ارجع وسجّل الدخول."; message.style.color = "#047857";
                 }
             } catch (error) {
                 console.error("Visitor sign-up error:", error);
-                message.textContent = "تعذر إنشاء الحساب: " + (error.message || "حدث خطأ غير معروف.");
-                message.style.color = "#dc2626";
-            } finally {
-                if (button) { button.disabled = false; button.textContent = oldText || "إنشاء حساب مجاني"; }
-            }
+                message.textContent = "تعذر إنشاء الحساب: " + (error.message || "حدث خطأ غير معروف."); message.style.color = "#dc2626";
+            } finally { if (button) { button.disabled = false; button.textContent = oldText || "إنشاء حساب مجاني"; } }
         }
 
         async function visitorSignIn() {
@@ -1850,57 +1335,30 @@ filtered.forEach(function(item) {
             const passwordInput = document.getElementById("visitor-password");
             const message = document.getElementById("visitor-account-message");
             const loginButton = document.querySelector('button[onclick="visitorSignIn()"]');
-
-            if (!emailInput || !passwordInput || !message) {
-                alert("حقول تسجيل الدخول غير موجودة.");
-                return;
-            }
-
+            if (!emailInput || !passwordInput || !message) { alert("حقول تسجيل الدخول غير موجودة."); return; }
             const email = emailInput.value.trim().toLowerCase();
             const password = passwordInput.value;
-
-            if (!email || !password) {
-                message.textContent = "أدخل البريد الإلكتروني وكلمة المرور أولاً.";
-                message.style.color = "#dc2626";
-                return;
-            }
-            if (!supabaseClient) {
-                message.textContent = "خدمة تسجيل الدخول غير متاحة حالياً.";
-                message.style.color = "#dc2626";
-                return;
-            }
-
+            if (!email || !password) { message.textContent = "أدخل البريد الإلكتروني وكلمة المرور أولاً."; message.style.color = "#dc2626"; return; }
+            if (!supabaseClient) { message.textContent = "خدمة تسجيل الدخول غير متاحة حالياً."; message.style.color = "#dc2626"; return; }
             const oldText = loginButton ? loginButton.textContent : "";
             if (loginButton) { loginButton.disabled = true; loginButton.textContent = "جارٍ تسجيل الدخول..."; }
-            message.textContent = "جارٍ تسجيل الدخول...";
-            message.style.color = "#047857";
-
+            message.textContent = "جارٍ تسجيل الدخول..."; message.style.color = "#047857";
             try {
                 const { data, error } = await supabaseClient.auth.signInWithPassword({ email: email, password: password });
                 if (error) throw error;
                 if (!data || !data.session) throw new Error("لم تكتمل عملية تسجيل الدخول.");
-
-                message.textContent = "أهلاً بك في قسمتنا 💚 نتمنى لك رحلة سعيدة.";
-                message.style.color = "#047857";
-
+                message.textContent = "أهلاً بك في قسمتنا 💚 نتمنى لك رحلة سعيدة."; message.style.color = "#047857";
                 setTimeout(async function() {
                     const accountPanel = document.getElementById("visitor-account-panel");
                     const formPanel = document.getElementById("visitor-form-panel");
                     const welcomePanel = document.getElementById("visitor-welcome-panel");
                     const welcomeName = document.getElementById("visitor-welcome-name");
                     const accountName = data.session.user.user_metadata?.nickname;
-
                     if (welcomeName) welcomeName.textContent = accountName || "ضيفنا العزيز";
                     if (accountPanel) accountPanel.classList.add("hidden");
                     if (formPanel) formPanel.classList.add("hidden");
-
-                    if (welcomePanel) {
-                        welcomePanel.classList.remove("hidden");
-                        welcomePanel.scrollIntoView({ behavior: "smooth", block: "start" });
-                        startWelcomeMusic();
-                    }
+                    if (welcomePanel) { welcomePanel.classList.remove("hidden"); welcomePanel.scrollIntoView({ behavior: "smooth", block: "start" }); startWelcomeMusic(); }
                 }, 500);
-
             } catch (error) {
                 console.error("Visitor sign-in error:", error);
                 const raw = (error.message || "").toLowerCase();
@@ -1908,62 +1366,32 @@ filtered.forEach(function(item) {
                 if (raw.includes("invalid login credentials")) friendlyMessage = "البريد الإلكتروني أو كلمة المرور غير صحيحة.";
                 else if (raw.includes("email not confirmed")) friendlyMessage = "يجب تأكيد البريد الإلكتروني من الرسالة المرسلة إليك أولاً.";
                 else if (raw.includes("too many requests")) friendlyMessage = "محاولات كثيرة. انتظر قليلاً ثم حاول مجدداً.";
-                message.textContent = friendlyMessage;
-                message.style.color = "#dc2626";
-            } finally {
-                if (loginButton) { loginButton.disabled = false; loginButton.textContent = oldText || "تسجيل الدخول"; }
-            }
+                message.textContent = friendlyMessage; message.style.color = "#dc2626";
+            } finally { if (loginButton) { loginButton.disabled = false; loginButton.textContent = oldText || "تسجيل الدخول"; } }
         }
 
         async function visitorForgotPassword() {
             const email = document.getElementById("visitor-email").value.trim();
             const message = document.getElementById("visitor-account-message");
-            if (!email) {
-                message.textContent = "اكتب بريدك الإلكتروني أولاً";
-                message.style.color = "#dc2626";
-                return;
-            }
+            if (!email) { message.textContent = "اكتب بريدك الإلكتروني أولاً"; message.style.color = "#dc2626"; return; }
             let resetResult;
             try {
-                resetResult = await supabaseClient.auth.resetPasswordForEmail(email, {
-                    redirectTo: window.location.origin + window.location.pathname
-                });
-            } catch (networkError) {
-                message.textContent = "تعذر الاتصال بخدمة استعادة كلمة المرور. حاول مرة أخرى.";
-                message.style.color = "#dc2626";
-                return;
-            }
+                resetResult = await supabaseClient.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin + window.location.pathname });
+            } catch (networkError) { message.textContent = "تعذر الاتصال بخدمة استعادة كلمة المرور. حاول مرة أخرى."; message.style.color = "#dc2626"; return; }
             const { error } = resetResult;
-            if (error) {
-                message.textContent = "تعذر إرسال الرابط: " + error.message;
-                message.style.color = "#dc2626";
-                return;
-            }
-            message.textContent = "تم إرسال رابط استعادة كلمة المرور إلى بريدك الإلكتروني";
-            message.style.color = "#047857";
+            if (error) { message.textContent = "تعذر إرسال الرابط: " + error.message; message.style.color = "#dc2626"; return; }
+            message.textContent = "تم إرسال رابط استعادة كلمة المرور إلى بريدك الإلكتروني"; message.style.color = "#047857";
         }
 
+        // ============ لوحة الإدارة ============
         async function loginAdmin() {
             const email = "mohmed.fader@gmail.com";
             const password = document.getElementById("adminPassword").value;
             if (!password) { alert("من فضلك أدخل كلمة المرور"); return; }
-
             const { error } = await supabaseClient.auth.signInWithPassword({ email: email, password: password });
-
-            if (error) {
-                const errorBox = document.getElementById("admin-auth-err");
-                if (errorBox) { errorBox.textContent = "تعذر تسجيل الدخول: " + error.message; errorBox.classList.remove("hidden"); }
-                else alert("تعذر تسجيل الدخول: " + error.message);
-                return;
-            }
-
+            if (error) { const errorBox = document.getElementById("admin-auth-err"); if (errorBox) { errorBox.textContent = "تعذر تسجيل الدخول: " + error.message; errorBox.classList.remove("hidden"); } else alert("تعذر تسجيل الدخول: " + error.message); return; }
             const { data: isAdmin, error: adminError } = await supabaseClient.rpc("is_main_admin");
-
-            if (adminError || isAdmin !== true) {
-                await supabaseClient.auth.signOut();
-                alert("هذا الحساب ليس لديه صلاحية المدير الرئيسي");
-                return;
-            }
+            if (adminError || isAdmin !== true) { await supabaseClient.auth.signOut(); alert("هذا الحساب ليس لديه صلاحية المدير الرئيسي"); return; }
             isAdminLogged = true;
             document.getElementById("admin-auth-err").classList.add("hidden");
             document.getElementById("admin-auth-box").classList.add("hidden");
@@ -1983,18 +1411,13 @@ filtered.forEach(function(item) {
         async function forgotPassword() {
             const email = prompt("أدخل البريد الإلكتروني للمدير:");
             if (!email || !email.trim()) { alert("يرجى إدخال البريد الإلكتروني"); return; }
-            const { error } = await supabaseClient.auth.resetPasswordForEmail(email.trim(), {
-                redirectTo: "https://mohmedfader-glitch.github.io/marriage-ai-platform/"
-            });
+            const { error } = await supabaseClient.auth.resetPasswordForEmail(email.trim(), { redirectTo: "https://mohmedfader-glitch.github.io/marriage-ai-platform/" });
             if (error) alert("خطأ: " + error.message);
             else alert("تم إرسال رابط تغيير كلمة المرور إلى بريدك الإلكتروني");
         }
 
         async function logoutAdmin() {
-            try {
-                if (typeof supabaseClient !== "undefined" && supabaseClient.auth) await supabaseClient.auth.signOut();
-            } catch (e) { console.error(e); }
-
+            try { if (typeof supabaseClient !== "undefined" && supabaseClient.auth) await supabaseClient.auth.signOut(); } catch (e) { console.error(e); }
             isAdminLogged = false;
             var passwordInput = document.getElementById("adminPassword");
             var toggleBtn = document.getElementById("toggleAdminPasswordBtn");
@@ -2011,10 +1434,7 @@ filtered.forEach(function(item) {
             notifyUser("تم الخروج من لوحة الإدارة");
         }
 
-        function refreshAdminUI() {
-            renderAdminList();
-            loadRegistrationRequests();
-        }
+        function refreshAdminUI() { renderAdminList(); loadRegistrationRequests(); }
 
         async function enableAdminNotifications() {
             var status = document.getElementById("admin-notification-status");
@@ -2031,11 +1451,7 @@ filtered.forEach(function(item) {
                 notifyUser("تم تفعيل إشعارات الطلبات الجديدة");
                 await checkForNewAdminRequests(true);
                 startAdminNotificationPolling();
-            } catch (err) {
-                console.error("Notification permission error:", err);
-                if (status) status.textContent = "تعذر تفعيل الإشعارات";
-                notifyUser("تعذر تفعيل الإشعارات. تحقق من إعدادات المتصفح");
-            }
+            } catch (err) { console.error("Notification permission error:", err); if (status) status.textContent = "تعذر تفعيل الإشعارات"; notifyUser("تعذر تفعيل الإشعارات. تحقق من إعدادات المتصفح"); }
         }
         window.enableAdminNotifications = enableAdminNotifications;
 
@@ -2043,12 +1459,8 @@ filtered.forEach(function(item) {
             if (!adminNotificationsEnabled || !isAdminLogged || Notification.permission !== "granted") return;
             try {
                 var options = { body: body, icon: "./icon-192.png", badge: "./icon-192.png", tag: "qesmetna-new-registration", renotify: true };
-                if ("serviceWorker" in navigator) {
-                    var registration = await navigator.serviceWorker.ready;
-                    await registration.showNotification(title, options);
-                } else {
-                    new Notification(title, options);
-                }
+                if ("serviceWorker" in navigator) { var registration = await navigator.serviceWorker.ready; await registration.showNotification(title, options); }
+                else { new Notification(title, options); }
             } catch (err) { console.warn("تعذر عرض إشعار المتصفح:", err); }
         }
 
@@ -2062,18 +1474,12 @@ filtered.forEach(function(item) {
                 resultBox.textContent = "جارٍ إرسال الإشعار...";
                 var sessionResult = await supabaseClient.auth.getSession();
                 if (sessionResult.error || !sessionResult.data.session) throw new Error("انتهت جلسة الإدارة. سجّل الدخول مرة أخرى.");
-                var response = await supabaseClient.functions.invoke("send-visitor-notifications", {
-                    body: { title: title, body: message, url: "/marriage-ai-platform/" },
-                    headers: { Authorization: "Bearer " + sessionResult.data.session.access_token }
-                });
+                var response = await supabaseClient.functions.invoke("send-visitor-notifications", { body: { title: title, body: message, url: "/marriage-ai-platform/" }, headers: { Authorization: "Bearer " + sessionResult.data.session.access_token } });
                 if (response.error) throw response.error;
                 if (response.data && response.data.error) throw new Error(response.data.error);
                 var data = response.data || {};
                 resultBox.textContent = "تم الإرسال: " + data.sent + " | فشل: " + data.failed + " | إجمالي الأجهزة: " + data.total;
-            } catch (error) {
-                console.error("Send visitor notification error:", error);
-                resultBox.textContent = "تعذر الإرسال: " + error.message;
-            }
+            } catch (error) { console.error("Send visitor notification error:", error); resultBox.textContent = "تعذر الإرسال: " + error.message; }
         }
         window.sendVisitorNotification = sendVisitorNotification;
 
@@ -2089,8 +1495,7 @@ filtered.forEach(function(item) {
                 knownPendingRequestIds = currentIds;
                 if (fresh.length) {
                     var count = fresh.length;
-                    await showAdminBrowserNotification("قسمتنا — طلب تسجيل جديد",
-                        count === 1 ? "وصل طلب تسجيل جديد. افتح لوحة الإدارة لمراجعته." : "وصل " + count + " طلبات تسجيل جديدة. افتح لوحة الإدارة لمراجعتها.");
+                    await showAdminBrowserNotification("قسمتنا — طلب تسجيل جديد", count === 1 ? "وصل طلب تسجيل جديد. افتح لوحة الإدارة لمراجعته." : "وصل " + count + " طلبات تسجيل جديدة. افتح لوحة الإدارة لمراجعتها.");
                 }
             } catch (err) { console.warn("Check new requests error:", err); }
         }
@@ -2104,42 +1509,30 @@ filtered.forEach(function(item) {
             if (adminNotificationTimer) { clearInterval(adminNotificationTimer); adminNotificationTimer = null; }
         }
 
+        // ============ عرض طلبات التسجيل في لوحة الإدارة ============
         async function loadRegistrationRequests() {
             var grid = document.getElementById("registration-requests-grid");
             var messageBox = document.getElementById("registration-requests-message");
             var totalMembersEl = document.getElementById("admin-total-members");
             var totalRequestsEl = document.getElementById("admin-total-requests");
             if (!grid) return;
-
             grid.innerHTML = '<p class="text-sm text-gray-500">جارٍ تحميل الطلبات...</p>';
-
             try {
                 var result = await supabaseClient.from("registration_requests").select("*").order("created_at", { ascending: false });
                 if (result.error) throw result.error;
                 var rows = result.data || [];
-
                 if (totalMembersEl) totalMembersEl.textContent = rows.length;
                 if (totalRequestsEl) totalRequestsEl.textContent = rows.length;
-
-                if (!rows.length) {
-                    grid.innerHTML = '<p class="text-sm text-gray-500">لا توجد طلبات مسجلة حتى الآن.</p>';
-                    return;
-                }
-
+                if (!rows.length) { grid.innerHTML = '<p class="text-sm text-gray-500">لا توجد طلبات مسجلة حتى الآن.</p>'; return; }
                 grid.innerHTML = "";
                 rows.forEach(function(req) {
                     var card = document.createElement("div");
                     card.className = "bg-white rounded-2xl border border-cream-200 shadow-sm p-5 space-y-3";
-
                     var statusColor = req.status === "approved" ? "bg-emerald-100 text-emerald-800" : req.status === "matched" ? "bg-blue-100 text-blue-800" : "bg-amber-100 text-amber-800";
                     var statusText = req.status === "approved" ? "معتمد" : req.status === "matched" ? "تم التوفيق" : "قيد المراجعة";
-
                     card.innerHTML =
                         '<div class="flex items-center justify-between border-b border-cream-200 pb-3">' +
-                            '<div>' +
-                                '<span class="text-[11px] text-gray-500 block">كود الطلب</span>' +
-                                '<span class="font-extrabold text-emerald-950 text-lg">' + (req.profile_code || "-") + '</span>' +
-                            '</div>' +
+                            '<div><span class="text-[11px] text-gray-500 block">كود الطلب</span><span class="font-extrabold text-emerald-950 text-lg">' + (req.profile_code || "-") + '</span></div>' +
                             '<span class="text-xs font-bold px-3 py-1 rounded-full ' + statusColor + '">' + statusText + '</span>' +
                         '</div>' +
                         '<ul class="space-y-1 text-xs sm:text-sm text-gray-700">' +
@@ -2148,179 +1541,133 @@ filtered.forEach(function(item) {
                             '<li><strong>السن:</strong> ' + (req.age || "-") + '</li>' +
                             '<li><strong>المحافظة:</strong> ' + (req.governorate || "-") + '</li>' +
                             '<li><strong>المؤهل/العمل:</strong> ' + (req.work || "-") + '</li>' +
-                            '<li><strong>الحالة:</strong> ' + (req.marital_status || "-") + '</li>' +
-                            '<li><strong>الالتزام:</strong> ' + (req.religion || "-") + '</li>' +
-                            '<li><strong>الهاتف:</strong> <span dir="ltr">' + (req.phone || "-") + '</span></li>' +
+                            '<li><strong>الحالة الاجتماعية:</strong> ' + (req.marital_status || "-") + '</li>' +
+                            '<li><strong>الالتزام الديني:</strong> ' + (req.religion || "-") + '</li>' +
+                            '<li><strong>الواتساب:</strong> ' + (req.phone || "-") + '</li>' +
                         '</ul>' +
+                        (req.specs ? '<div class="text-xs text-gray-600 bg-cream-50 p-2 rounded-lg"><strong>نبذة:</strong> ' + req.specs + '</div>' : '') +
                         '<div class="flex flex-wrap gap-2 pt-2">' +
-                            '<a href="https://wa.me/' + toEgyptianWhatsApp(req.phone) + '" target="_blank" rel="noopener noreferrer" class="bg-green-600 hover:bg-green-700 text-white text-xs font-bold px-3 py-2 rounded-xl">واتساب</a>' +
-                            (req.status === "pending" ? '<button type="button" onclick="approveRegistrationRequest(' + JSON.stringify(req.id) + ')" class="bg-emerald-900 hover:bg-emerald-950 text-white text-xs font-bold px-3 py-2 rounded-xl">اعتماد</button>' : '') +
-                            '<button type="button" onclick="deleteRegistrationRequest(' + JSON.stringify(req.id) + ')" class="bg-red-600 hover:bg-red-700 text-white text-xs font-bold px-3 py-2 rounded-xl">حذف</button>' +
+                            (req.status === "pending" ? '<button onclick="approveRequest(\'' + req.id + '\')" class="bg-emerald-700 text-white text-xs font-bold px-3 py-2 rounded-lg">اعتماد</button>' : '') +
+                            (req.status === "approved" ? '<button onclick="rejectRequest(\'' + req.id + '\')" class="bg-red-600 text-white text-xs font-bold px-3 py-2 rounded-lg">إلغاء الاعتماد</button>' : '') +
+                            '<button onclick="markMatched(\'' + req.id + '\')" class="bg-blue-600 text-white text-xs font-bold px-3 py-2 rounded-lg">تم التوفيق</button>' +
+                            '<a href="https://wa.me/' + toEgyptianWhatsApp(req.phone) + '" target="_blank" class="bg-green-600 text-white text-xs font-bold px-3 py-2 rounded-lg">واتساب</a>' +
                         '</div>';
                     grid.appendChild(card);
                 });
-
             } catch (err) {
-                console.error("Load requests error:", err);
-                if (messageBox) { messageBox.textContent = "تعذر تحميل الطلبات: " + err.message; messageBox.classList.remove("hidden"); }
-                grid.innerHTML = '<p class="text-sm text-red-600">تعذر تحميل الطلبات.</p>';
+                console.error("Load registration requests error:", err);
+                grid.innerHTML = '<p class="text-sm text-red-600">تعذر تحميل الطلبات: ' + (err.message || "خطأ غير معروف") + '</p>';
             }
         }
-        window.loadRegistrationRequests = loadRegistrationRequests;
 
-        async function approveRegistrationRequest(id) {
-            if (!id) { alert("رقم الطلب غير صحيح"); return; }
-            if (!confirm("هل تريد اعتماد هذا الطلب ونشره للزوار؟")) return;
+        // ============ اعتماد / رفض / توفيق ============
+        async function approveRequest(id) {
+            if (!confirm("هل تريد اعتماد هذا الطلب ونشره في الحالات المتاحة؟")) return;
             try {
-                var result = await supabaseClient.rpc("admin_approve_registration_request", {
-                    p_request_id: id
-                });
+                var result = await supabaseClient.from("registration_requests").update({ status: "approved" }).eq("id", id);
                 if (result.error) throw result.error;
-                notifyUser("تم اعتماد الطلب بنجاح ونشر الملف العام وإرسال إشعار للعضو");
-                await loadRegistrationRequests();
-                if (typeof renderPublicApprovedList === "function") {
-                    await renderPublicApprovedList();
-                }
-            } catch (err) {
-                console.error("Approve registration request error:", err);
-                alert("تعذر اعتماد الطلب: " + (err.message || "خطأ غير معروف"));
-            }
-        }
-        window.approveRegistrationRequest = approveRegistrationRequest;
-
-        async function deleteRegistrationRequest(id) {
-            if (!confirm("هل تريد حذف هذا الطلب نهائياً؟")) return;
-            try {
-                var result = await supabaseClient.from("registration_requests").delete().eq("id", id);
-                if (result.error) throw result.error;
-                notifyUser("تم حذف الطلب بنجاح");
+                notifyUser("تم اعتماد الطلب بنجاح");
                 loadRegistrationRequests();
-            } catch (err) { alert("تعذر حذف الطلب: " + err.message); }
+            } catch (err) { alert("تعذر الاعتماد: " + err.message); }
         }
-        window.deleteRegistrationRequest = deleteRegistrationRequest;
 
-        function renderAdminList() {
+        async function rejectRequest(id) {
+            if (!confirm("هل تريد إلغاء اعتماد هذا الطلب؟")) return;
+            try {
+                var result = await supabaseClient.from("registration_requests").update({ status: "pending" }).eq("id", id);
+                if (result.error) throw result.error;
+                notifyUser("تم إلغاء الاعتماد");
+                loadRegistrationRequests();
+            } catch (err) { alert("تعذر إلغاء الاعتماد: " + err.message); }
+        }
+
+        async function markMatched(id) {
+            if (!confirm("هل تريد تعيين هذا الطلب كـ 'تم التوفيق'؟")) return;
+            try {
+                var result = await supabaseClient.from("registration_requests").update({ status: "matched" }).eq("id", id);
+                if (result.error) throw result.error;
+                notifyUser("تم التوفيق بنجاح");
+                loadRegistrationRequests();
+            } catch (err) { alert("تعذر تعيين الحالة: " + err.message); }
+        }
+
+        // ============ عرض السجل الكامل في الإدارة ============
+        async function renderAdminList() {
             var grid = document.getElementById("admin-records-grid");
             if (!grid) return;
-            var records = loadRecords();
-            var statusFilter = document.getElementById("adm-filter-status")?.value || "all";
-            var genderFilter = document.getElementById("adm-filter-gender")?.value || "all";
-
-            var filtered = records.filter(function(r) {
-                if (statusFilter !== "all" && r.status !== statusFilter) return false;
-                if (genderFilter !== "all" && r.gender !== genderFilter) return false;
-                return true;
-            });
-
-            if (!filtered.length) {
-                grid.innerHTML = '<p class="text-sm text-gray-500">لا توجد سجلات مطابقة.</p>';
-                return;
-            }
-
-            grid.innerHTML = "";
-            filtered.forEach(function(r) {
-                var card = document.createElement("div");
-                card.className = "bg-white rounded-2xl border border-cream-200 shadow-sm p-5 space-y-3";
-                card.innerHTML =
-                    '<div class="flex items-center justify-between border-b border-cream-200 pb-3">' +
-                        '<span class="font-extrabold text-emerald-950 text-lg">' + (r.code || "-") + '</span>' +
-                        '<span class="text-xs font-bold px-3 py-1 rounded-full bg-cream-100 text-emerald-900">' + (r.status || "pending") + '</span>' +
-                    '</div>' +
-                    '<ul class="space-y-1 text-xs sm:text-sm text-gray-700">' +
-                        '<li><strong>الاسم:</strong> ' + (r.name || "-") + '</li>' +
-                        '<li><strong>النوع:</strong> ' + (r.gender === "male" ? "عريس" : "عروس") + '</li>' +
-                        '<li><strong>السن:</strong> ' + (r.age || "-") + '</li>' +
-                        '<li><strong>المحافظة:</strong> ' + (r.city || "-") + '</li>' +
-                        '<li><strong>الهاتف:</strong> <span dir="ltr">' + (r.phone || "-") + '</span></li>' +
-                    '</ul>';
-                grid.appendChild(card);
-            });
+            grid.innerHTML = '<p class="text-sm text-gray-500">جارٍ تحميل السجل...</p>';
+            try {
+                var result = await supabaseClient.from("registration_requests").select("*").order("created_at", { ascending: false });
+                if (result.error) throw result.error;
+                var rows = result.data || [];
+                var statusFilter = document.getElementById("adm-filter-status")?.value || "all";
+                var genderFilter = document.getElementById("adm-filter-gender")?.value || "all";
+                var filtered = rows.filter(function(r) {
+                    var okStatus = statusFilter === "all" || r.status === statusFilter;
+                    var okGender = genderFilter === "all" || r.gender === genderFilter;
+                    return okStatus && okGender;
+                });
+                grid.innerHTML = "";
+                if (!filtered.length) { grid.innerHTML = '<p class="text-sm text-gray-500 col-span-full">لا توجد نتائج مطابقة.</p>'; return; }
+                filtered.forEach(function(req) {
+                    var card = document.createElement("div");
+                    card.className = "bg-cream-50 rounded-xl border border-cream-200 p-4 space-y-2";
+                    card.innerHTML =
+                        '<div class="flex items-center justify-between border-b border-cream-200 pb-2">' +
+                            '<span class="font-extrabold text-emerald-950">' + (req.profile_code || "-") + '</span>' +
+                            '<span class="text-xs px-2 py-1 rounded-full ' + (req.status === 'approved' ? 'bg-emerald-100 text-emerald-800' : req.status === 'matched' ? 'bg-blue-100 text-blue-800' : 'bg-amber-100 text-amber-800') + '">' + (req.status === 'approved' ? 'معتمد' : req.status === 'matched' ? 'تم التوفيق' : 'قيد المراجعة') + '</span>' +
+                        '</div>' +
+                        '<p class="text-sm"><strong>الاسم:</strong> ' + (req.display_name || "-") + '</p>' +
+                        '<p class="text-sm"><strong>النوع:</strong> ' + (req.gender === 'male' ? 'عريس' : 'عروس') + ' | <strong>السن:</strong> ' + (req.age || "-") + '</p>' +
+                        '<p class="text-sm"><strong>المحافظة:</strong> ' + (req.governorate || "-") + '</p>' +
+                        '<p class="text-sm"><strong>الواتساب:</strong> ' + (req.phone || "-") + '</p>';
+                    grid.appendChild(card);
+                });
+            } catch (err) { grid.innerHTML = '<p class="text-sm text-red-600">تعذر تحميل السجل: ' + err.message + '</p>'; }
         }
-        window.renderAdminList = renderAdminList;
 
+        // ============ إضافة عضو يدوياً ============
         function toggleAddMemberModal(show) {
             var modal = document.getElementById("modal-add-member");
             if (!modal) return;
-            if (show) modal.classList.remove("hidden");
-            else modal.classList.add("hidden");
+            modal.classList.toggle("hidden", !show);
         }
-        window.toggleAddMemberModal = toggleAddMemberModal;
 
-        function togglePasswordVisibility(inputId, buttonId) {
-            var input = document.getElementById(inputId);
-            var btn = document.getElementById(buttonId);
-            if (!input || !btn) return;
-            if (input.type === "password") {
-                input.type = "text";
-                btn.textContent = "إخفاء";
-            } else {
-                input.type = "password";
-                btn.textContent = "إظهار";
-            }
-        }
-        window.togglePasswordVisibility = togglePasswordVisibility;
-
-        document.getElementById("form-admin-add").addEventListener("submit", function(e) {
+        document.getElementById("form-admin-add").addEventListener("submit", async function(e) {
             e.preventDefault();
-            var records = loadRecords();
-            var newRecord = {
-                id: Date.now(),
-                code: "MW-" + Date.now().toString().slice(-6),
-                name: document.getElementById("a-name").value.trim(),
-                gender: document.getElementById("a-gender").value,
+            var gender = document.getElementById("a-gender").value;
+            var code = (gender === "male" ? "MW-1" : "MW-2") + Date.now().toString().slice(-6) + Math.floor(10 + Math.random() * 90);
+            // ✅ إصلاح: استخدام نفس الأعمدة الموجودة فعلاً في الجدول (بدون city/education/guardian_phone)
+            var payload = {
+                profile_code: code,
+                display_name: document.getElementById("a-name").value.trim(),
+                gender: gender,
                 age: document.getElementById("a-age").value,
-                city: document.getElementById("a-city").value.trim(),
+                governorate: document.getElementById("a-city").value.trim(),
                 work: document.getElementById("a-work").value.trim(),
                 job: document.getElementById("a-job").value.trim(),
-                maritalStatus: document.getElementById("a-status").value,
+                marital_status: document.getElementById("a-status").value,
                 phone: document.getElementById("a-phone").value.trim(),
-                guardian: document.getElementById("a-guardian").value.trim(),
-                religion: document.getElementById("a-religion").value.trim(),
-                specs: document.getElementById("a-specs").value.trim(),
                 height: document.getElementById("a-height").value.trim(),
                 weight: document.getElementById("a-weight").value.trim(),
-                skinTone: document.getElementById("a-skin-tone").value,
+                skin_tone: document.getElementById("a-skin-tone").value,
                 country: document.getElementById("a-country").value.trim(),
                 area: document.getElementById("a-area").value.trim(),
-                fatherJob: document.getElementById("a-father-job").value.trim(),
-                motherJob: document.getElementById("a-mother-job").value.trim(),
-                childrenCount: document.getElementById("a-children-count").value,
+                father_job: document.getElementById("a-father-job").value.trim(),
+                mother_job: document.getElementById("a-mother-job").value.trim(),
+                children_count: document.getElementById("a-children-count").value,
+                religion: document.getElementById("a-religion").value.trim(),
+                specs: document.getElementById("a-specs").value.trim(),
                 status: "approved"
             };
-            records.push(newRecord);
-            saveRecords(records);
-            document.getElementById("form-admin-add").reset();
-            toggleAddMemberModal(false);
-            renderAdminList();
-            renderPublicApprovedList();
-            notifyUser("تم إضافة العضو واعتماده بنجاح");
-        });
-
-        window.showVisitorForm = showVisitorForm;
-        window.toggleVisitorAccount = toggleVisitorAccount;
-        window.toggleVisitorNotifications = toggleVisitorNotifications;
-        window.switchMode = switchMode;
-        window.setPublicFilter = setPublicFilter;
-        window.visitorSignIn = visitorSignIn;
-        window.visitorSignUp = visitorSignUp;
-        window.visitorGoogleSignIn = visitorGoogleSignIn;
-        window.saveGoogleProfile = saveGoogleProfile;
-        window.toggleRegistrationFields = toggleRegistrationFields;
-        window.visitorForgotPassword = visitorForgotPassword;
-        window.loginAdmin = loginAdmin;
-        window.logoutAdmin = logoutAdmin;
-        window.forgotPassword = forgotPassword;
-        window.resetVisitorForm = resetVisitorForm;
-        window.showCompatibilityQuestions = showCompatibilityQuestions;
-        window.submitCompatibilityQuestions = submitCompatibilityQuestions;
-        window.continueToJourneyCandidates = continueToJourneyCandidates;
-        window.toggleJourneyMusic = toggleJourneyMusic;
-        window.startWelcomeMusic = startWelcomeMusic;
-        window.stopWelcomeMusic = stopWelcomeMusic;
-        window.toggleGuardianField = toggleGuardianField;
-        document.addEventListener("DOMContentLoaded", function() {
-            renderPublicApprovedList();
-            loadVisitorNotifications(false);
+            try {
+                var result = await supabaseClient.from("registration_requests").insert(payload);
+                if (result.error) throw result.error;
+                notifyUser("تمت إضافة العضو واعتماده: " + code);
+                toggleAddMemberModal(false);
+                this.reset();
+                loadRegistrationRequests();
+            } catch (err) { alert("تعذر إضافة العضو: " + err.message); }
         });
     </script>
 </body>
