@@ -1558,7 +1558,7 @@
     ["لون البشرة", item.skinTone || ""],
     ["عدد الأولاد", item.childrenCount != null ? item.childrenCount : ""],
     ["الالتزام الديني", item.religion || ""],
-    ["نبذة عن الحالة", item.specs || ""],
+   ["نبذة عن الحالة", (item.specs || "").split("بيانات إضافية:")[0].trim()],
     ["مواصفات شريك الحياة", item.partnerSpecs || ""]
 ];
 
