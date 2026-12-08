@@ -1491,7 +1491,7 @@
         job: item.job || "",
         maritalStatus: item.marital_status || "",
         religion: item.religion || "",
-        specs: item.specs || "",
+       specs: (item.specs || "").split("بيانات إضافية:")[0].trim(),
         height: item.height || "",
         weight: item.weight || "",
         skinTone: item.skin_tone || "",
