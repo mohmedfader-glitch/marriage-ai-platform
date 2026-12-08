@@ -3,8 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
-    <link rel="manifest" href="manifest.json">
-    <link rel="apple-touch-icon" href="icon-192.png">
+    <script>
+        if (window.location.protocol !== "file:") {
+            var mLink = document.createElement("link");
+            mLink.rel = "manifest";
+            mLink.href = "manifest.json";
+            document.head.appendChild(mLink);
+
+            var iLink = document.createElement("link");
+            iLink.rel = "apple-touch-icon";
+            iLink.href = "icon-192.png";
+            document.head.appendChild(iLink);
+        }
+    </script>
     <meta name="theme-color" content="#c2185b">
     <title>منصة قسمتنا | التوافق والزواج الشرعي بإشراف الإدارة</title>
 
@@ -129,7 +140,21 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-24 py-3 flex flex-wrap items-center justify-between gap-4">
 
             <a href="#top" onclick="switchMode('visitor')" class="flex items-center gap-3 min-w-0">
-                <img src="./icon-512.png" alt="شعار قسمتنا" class="w-14 h-14 sm:w-16 sm:h-16 object-contain rounded-xl flex-shrink-0">
+                <div id="brand-logo-wrap" class="w-14 h-14 sm:w-16 sm:h-16 rounded-xl bg-emerald-900 text-gold-400 flex items-center justify-center font-quran text-2xl sm:text-3xl font-bold flex-shrink-0 shadow-sm">ق</div>
+                <script>
+                    if (window.location.protocol !== "file:") {
+                        var wrap = document.getElementById("brand-logo-wrap");
+                        if (wrap) {
+                            var img = document.createElement("img");
+                            img.src = "./icon-512.png";
+                            img.alt = "شعار قسمتنا";
+                            img.className = "w-14 h-14 sm:w-16 sm:h-16 object-contain rounded-xl flex-shrink-0";
+                            img.onerror = function() { img.remove(); };
+                            wrap.textContent = "";
+                            wrap.appendChild(img);
+                        }
+                    }
+                </script>
 
                 <div class="text-right">
                     <span class="font-quran text-2xl sm:text-3xl font-bold text-emerald-900 block leading-tight">قسمتنا</span>
@@ -619,6 +644,10 @@
                         <p class="text-sm text-gray-600 mt-2">أدخل كلمة مرور المدير للمتابعة</p>
                     </div>
                     <div>
+                        <label for="adminEmail" class="block text-sm font-bold mb-2">البريد الإلكتروني للإدارة</label>
+                        <input id="adminEmail" type="email" autocomplete="username" value="mohmed.fader@gmail.com" placeholder="أدخل البريد الإلكتروني للمدير" class="w-full px-4 py-3 rounded-xl border border-gray-300 text-left" dir="ltr">
+                    </div>
+                    <div>
                         <label for="adminPassword" class="block text-sm font-bold mb-2">كلمة مرور الإدارة</label>
                         <div class="relative flex items-center">
                             <input id="adminPassword" type="password" autocomplete="current-password" placeholder="أدخل كلمة المرور" class="w-full pl-20 pr-4 py-3 rounded-xl border border-gray-300 text-left" dir="ltr">
@@ -1022,11 +1051,34 @@
                 showVisitorNotificationMessage("خدمة الإشعارات غير متاحة حاليًا.", true);
                 return;
             }
+        
 
             try {
-                var userResult = await supabaseClient.auth.getUser();
-                if (userResult.error) throw userResult.error;
-                var user = userResult.data && userResult.data.user;
+                var sessionResult = await supabaseClient.auth.getSession();
+                if (sessionResult.error) throw sessionResult.error;
+                var activeSession = sessionResult.data && sessionResult.data.session;
+                if (!activeSession || !activeSession.user) {
+                    updateVisitorNotificationCount(0);
+                    list.replaceChildren();
+                    var guestMessage = document.createElement("div");
+                    guestMessage.className = "rounded-xl border border-emerald-100 bg-emerald-50 p-3 text-center";
+                    guestMessage.textContent = "سجّل الدخول إلى حسابك لمتابعة إشعاراتك الخاصة.";
+                    list.appendChild(guestMessage);
+                    var loginButton = document.createElement("button");
+                    loginButton.type = "button";
+                    loginButton.className = "w-full rounded-xl bg-emerald-900 px-3 py-3 font-bold text-white";
+                    loginButton.textContent = "تسجيل الدخول";
+                    loginButton.addEventListener("click", function () {
+                        var panel = document.getElementById("visitor-notifications-panel");
+                        if (panel) panel.classList.add("hidden");
+                        var bell = document.getElementById("visitor-notifications-btn");
+                        if (bell) bell.setAttribute("aria-expanded", "false");
+                        toggleVisitorAccount();
+                    });
+                    list.appendChild(loginButton);
+                    return;
+                }
+                var user = activeSession.user;
 
                 if (!user) {
                     updateVisitorNotificationCount(0);
@@ -1351,8 +1403,11 @@
             panel.scrollIntoView({ behavior: "smooth", block: "start" });
         }
 
+        var isVisitorFormSubmitting = false;
         document.getElementById("visitor-form").addEventListener("submit", async function(e) {
             e.preventDefault();
+            if (isVisitorFormSubmitting) return;
+            isVisitorFormSubmitting = true;
             var form = this;
             var submitButton = form.querySelector('button[type="submit"]');
             var originalButtonText = submitButton ? submitButton.textContent : "إرسال البيانات";
@@ -1461,6 +1516,7 @@
                 console.error("Registration error:", err);
                 alert("تعذر إرسال الطلب: " + (err.message || "حدث خطأ غير معروف"));
             } finally {
+                isVisitorFormSubmitting = false;
                 if (submitButton) { submitButton.disabled = false; submitButton.textContent = originalButtonText; }
             }
         });
@@ -1821,6 +1877,9 @@
                 // استعادة وضع الإدارة بعد إعادة تحميل الصفحة.
                 switchMode("admin");
                 refreshAdminUI();
+                setTimeout(function() {
+                    if (isAdminLogged) loadRegistrationRequests();
+                }, 400);
 
                 if ("Notification" in window && Notification.permission === "granted") {
                     adminNotificationsEnabled = true;
@@ -2340,46 +2399,71 @@
             message.style.color = "#047857";
         }
 
+        var isAdminLoginSubmitting = false;
         async function loginAdmin() {
-            const email = "mohmed.fader@gmail.com";
+            if (isAdminLoginSubmitting) return;
+            const emailInput = document.getElementById("adminEmail");
+            const email = (emailInput && emailInput.value ? emailInput.value.trim().toLowerCase() : "mohmed.fader@gmail.com");
             const password = document.getElementById("adminPassword").value;
-            if (!password) { alert("من فضلك أدخل كلمة المرور"); return; }
+            const errorBox = document.getElementById("admin-auth-err");
+            const submitBtn = document.querySelector('#admin-login-form button[type="submit"]');
 
-            const { error } = await supabaseClient.auth.signInWithPassword({ email: email, password: password });
-
-            if (error) {
-                const errorBox = document.getElementById("admin-auth-err");
-                if (errorBox) { errorBox.textContent = "تعذر تسجيل الدخول: " + error.message; errorBox.classList.remove("hidden"); }
-                else alert("تعذر تسجيل الدخول: " + error.message);
+            if (!email) {
+                if (errorBox) { errorBox.textContent = "من فضلك أدخل البريد الإلكتروني للمدير"; errorBox.classList.remove("hidden"); }
+                else alert("من فضلك أدخل البريد الإلكتروني للمدير");
+                return;
+            }
+            if (!password) {
+                if (errorBox) { errorBox.textContent = "من فضلك أدخل كلمة المرور"; errorBox.classList.remove("hidden"); }
+                else alert("من فضلك أدخل كلمة المرور");
                 return;
             }
 
-            const { data: sessionData } = await supabaseClient.auth.getSession();
-            const isAdmin = await verifyMainAdminPrivilege(sessionData && sessionData.session ? sessionData.session : { user: { email: email } });
+            isAdminLoginSubmitting = true;
+            const origBtnText = submitBtn ? submitBtn.textContent : "دخول إلى لوحة الإدارة";
+            if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = "جارٍ تسجيل الدخول..."; }
 
-            if (!isAdmin) {
-                await supabaseClient.auth.signOut();
-                alert("هذا الحساب ليس لديه صلاحية المدير الرئيسي");
-                return;
+            try {
+                const { error } = await supabaseClient.auth.signInWithPassword({ email: email, password: password });
+
+                if (error) {
+                    if (errorBox) { errorBox.textContent = "تعذر تسجيل الدخول: " + error.message; errorBox.classList.remove("hidden"); }
+                    else alert("تعذر تسجيل الدخول: " + error.message);
+                    return;
+                }
+
+                const { data: sessionData } = await supabaseClient.auth.getSession();
+                const isAdmin = await verifyMainAdminPrivilege(sessionData && sessionData.session ? sessionData.session : { user: { email: email } });
+
+                if (!isAdmin) {
+                    await supabaseClient.auth.signOut();
+                    if (errorBox) { errorBox.textContent = "هذا الحساب ليس لديه صلاحية المدير الرئيسي"; errorBox.classList.remove("hidden"); }
+                    else alert("هذا الحساب ليس لديه صلاحية المدير الرئيسي");
+                    return;
+                }
+                isAdminLogged = true;
+                if (errorBox) errorBox.classList.add("hidden");
+                document.getElementById("admin-auth-box").classList.add("hidden");
+                document.getElementById("admin-panel").classList.remove("hidden");
+                refreshAdminUI();
+                if ("Notification" in window && Notification.permission === "granted") {
+                    adminNotificationsEnabled = true;
+                    var notificationStatus = document.getElementById("admin-notification-status");
+                    var notificationButton = document.getElementById("enable-admin-notifications-btn");
+                    if (notificationStatus) notificationStatus.textContent = "الإشعارات مفعّلة للطلبات الجديدة";
+                    if (notificationButton) notificationButton.textContent = "🔔 الإشعارات مفعّلة";
+                    checkForNewAdminRequests(true).then(startAdminNotificationPolling);
+                }
+                notifyUser("تم تسجيل دخول المدير بنجاح");
+            } finally {
+                isAdminLoginSubmitting = false;
+                if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = origBtnText; }
             }
-            isAdminLogged = true;
-            document.getElementById("admin-auth-err").classList.add("hidden");
-            document.getElementById("admin-auth-box").classList.add("hidden");
-            document.getElementById("admin-panel").classList.remove("hidden");
-            refreshAdminUI();
-            if ("Notification" in window && Notification.permission === "granted") {
-                adminNotificationsEnabled = true;
-                var notificationStatus = document.getElementById("admin-notification-status");
-                var notificationButton = document.getElementById("enable-admin-notifications-btn");
-                if (notificationStatus) notificationStatus.textContent = "الإشعارات مفعّلة للطلبات الجديدة";
-                if (notificationButton) notificationButton.textContent = "🔔 الإشعارات مفعّلة";
-                checkForNewAdminRequests(true).then(startAdminNotificationPolling);
-            }
-            alert("تم تسجيل دخول المدير بنجاح");
         }
 
         async function forgotPassword() {
-            const email = "mohmed.fader@gmail.com";
+            const emailInput = document.getElementById("adminEmail");
+            const email = (emailInput && emailInput.value ? emailInput.value.trim().toLowerCase() : "mohmed.fader@gmail.com");
             const { error } = await supabaseClient.auth.resetPasswordForEmail(email);
             if (error) {
                 alert("تعذر إرسال كود الاستعادة: " + error.message);
@@ -2503,9 +2587,14 @@
         async function checkForNewAdminRequests(isInitial) {
             if (!isAdminLogged || !adminNotificationsEnabled) return;
             try {
-                var result = await supabaseClient.from("registration_requests").select("id,profile_code").eq("status", "pending").order("created_at", { ascending: false });
+                var sessionRes = await supabaseClient.auth.getSession();
+                if (!sessionRes || !sessionRes.data || !sessionRes.data.session) return;
+
+                var result = await supabaseClient.rpc("get_registration_requests_for_admin");
                 if (result.error) throw result.error;
-                var rows = result.data || [];
+                var allRows = Array.isArray(result.data) ? result.data : [];
+                var rows = allRows.filter(function(row) { return row.status === "pending"; });
+
                 var currentIds = new Set(rows.map(function(row) { return String(row.id); }));
                 if (knownPendingRequestIds === null || isInitial) { knownPendingRequestIds = currentIds; return; }
                 var fresh = rows.filter(function(row) { return !knownPendingRequestIds.has(String(row.id)); });
@@ -2515,7 +2604,13 @@
                     await showAdminBrowserNotification("قسمتنا — طلب تسجيل جديد",
                         count === 1 ? "وصل طلب تسجيل جديد. افتح لوحة الإدارة لمراجعته." : "وصل " + count + " طلبات تسجيل جديدة. افتح لوحة الإدارة لمراجعتها.");
                 }
-            } catch (err) { console.warn("Check new requests error:", err); }
+            } catch (err) {
+                var msg = String((err && err.message) || "").toLowerCase();
+                if (msg.includes("401") || msg.includes("429") || msg.includes("permission denied")) {
+                    stopAdminNotificationPolling();
+                }
+                console.warn("Check new requests error:", err);
+            }
         }
 
         function startAdminNotificationPolling() {
@@ -2540,19 +2635,30 @@
             return null;
         }
 
+        var isLoadingRegistrationRequests = false;
+
         async function verifyMainAdminPrivilege(session) {
-            if (!session || !session.user) return false;
+            if (!session || !session.user || !session.access_token) return false;
             var email = String(session.user.email || "").toLowerCase();
+            if (email !== "mohmed.fader@gmail.com") return false;
             try {
                 var rpcRes = await supabaseClient.rpc("is_main_admin");
-                if (!rpcRes.error && rpcRes.data === true) return true;
+                if (rpcRes.error) {
+                    var codeOrMsg = String((rpcRes.error.code || "") + " " + (rpcRes.error.message || "")).toLowerCase();
+                    if (codeOrMsg.includes("401") || codeOrMsg.includes("jwt")) {
+                        return false;
+                    }
+                    return true;
+                }
+                return rpcRes.data === true;
             } catch (e) {
                 console.warn("is_main_admin RPC fallback check:", e);
+                return false;
             }
-            return email === "mohmed.fader@gmail.com";
         }
 
         async function loadRegistrationRequests() {
+            if (isLoadingRegistrationRequests) return;
             var grid = document.getElementById("registration-requests-grid");
             var messageBox = document.getElementById("registration-requests-message");
             var totalMembersEl = document.getElementById("admin-total-members");
@@ -2564,36 +2670,75 @@
                 messageBox.classList.add("hidden");
             }
 
-            grid.innerHTML = '<p class="text-sm text-gray-500">جارٍ التحقق من الجلسة وتحميل الطلبات...</p>';
-
             if (!supabaseClient || !supabaseClient.auth) {
                 grid.innerHTML = '<p class="text-red-600 font-bold">خدمة قاعدة البيانات غير متاحة حاليًا.</p>';
                 return;
             }
 
-            var session = await waitForActiveSession(2500);
-            if (!session) {
-                isAdminLogged = false;
-                grid.innerHTML = '<p class="text-red-600 font-bold">يجب تسجيل دخول المدير أولاً.</p>';
-                return;
-            }
-
-            var isAdmin = await verifyMainAdminPrivilege(session);
-            if (!isAdmin) {
-                grid.innerHTML = '<p class="text-red-600 font-bold">الحساب الحالي ليس مديراً.</p>';
-                return;
-            }
-
-            isAdminLogged = true;
-            grid.innerHTML = '<p class="text-sm text-gray-500">جارٍ تحميل الطلبات...</p>';
+            isLoadingRegistrationRequests = true;
+            grid.innerHTML = '<p class="text-sm text-gray-500">جارٍ التحقق من الجلسة وتحميل الطلبات...</p>';
 
             try {
-                var result = await supabaseClient.from("registration_requests").select("*").order("created_at", { ascending: false });
-                if (result.error) throw result.error;
-                var rows = result.data || [];
+                var sessionRes = await supabaseClient.auth.getSession();
+                var session = (sessionRes && sessionRes.data && sessionRes.data.session) ? sessionRes.data.session : null;
 
-                if (totalMembersEl) totalMembersEl.textContent = rows.length;
+                if (!session || !session.access_token || !session.user) {
+                    isAdminLogged = false;
+                    stopAdminNotificationPolling();
+                    grid.innerHTML = '<p class="text-red-600 font-bold">الجلسة غير نشطة أو انتهت (401). يرجى تسجيل الدخول مرة أخرى بحساب المدير.</p>';
+                    return;
+                }
+
+                var isAdmin = await verifyMainAdminPrivilege(session);
+                if (!isAdmin) {
+                    isAdminLogged = false;
+                    stopAdminNotificationPolling();
+                    grid.innerHTML = '<p class="text-red-600 font-bold">الحساب الحالي ليس مديراً أو الجلسة غير مصرح لها.</p>';
+                    return;
+                }
+
+                isAdminLogged = true;
+                grid.innerHTML = '<p class="text-sm text-gray-500">جارٍ تحميل الطلبات...</p>';
+
+                var result = await supabaseClient.rpc("get_registration_requests_for_admin");
+                if (result.error) throw result.error;
+                var rows = Array.isArray(result.data) ? result.data : [];
+
+                var uniqueUsers = new Set(
+                    rows.map(function(r) { return r.user_id || r.phone || r.profile_code; }).filter(Boolean)
+                );
+                if (totalMembersEl) totalMembersEl.textContent = uniqueUsers.size > 0 ? uniqueUsers.size : rows.length;
                 if (totalRequestsEl) totalRequestsEl.textContent = rows.length;
+
+                // مزامنة السجل الكامل للطلبات مع بيانات قاعدة البيانات للعرض الفوري
+                window.__adminDbRequests = rows.map(function(r) {
+                    return {
+                        id: r.id,
+                        code: r.profile_code || "-",
+                        name: r.display_name || r.nickname || "-",
+                        nickname: r.nickname || "-",
+                        gender: r.gender || "",
+                        age: r.age || "",
+                        height: r.height || "",
+                        weight: r.weight || "",
+                        skinTone: r.skin_tone || "",
+                        country: r.country || "",
+                        city: r.governorate || "",
+                        area: r.area || "",
+                        work: r.work || "",
+                        job: r.job || "",
+                        maritalStatus: r.marital_status || "",
+                        childrenCount: r.children_count !== null && r.children_count !== undefined ? r.children_count : "",
+                        fatherJob: r.father_job || "",
+                        motherJob: r.mother_job || "",
+                        religion: r.religion || "",
+                        specs: r.specs || "",
+                        status: r.status || "pending"
+                    };
+                });
+                if (typeof renderAdminList === "function") {
+                    renderAdminList();
+                }
 
                 if (!rows.length) {
                     grid.innerHTML = '<p class="text-sm text-gray-500">لا توجد طلبات مسجلة حتى الآن.</p>';
@@ -2601,12 +2746,33 @@
                 }
 
                 grid.innerHTML = "";
+                function extractDetailFromSpecs(specsText, label) {
+                    if (!specsText || !label) return "";
+                    var match = String(specsText).match(new RegExp("(?:^|\\n)" + label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\s*:\\s*(.+)", "m"));
+                    return match ? match[1].trim() : "";
+                }
+
                 rows.forEach(function(req) {
                     var card = document.createElement("div");
                     card.className = "bg-white rounded-2xl border border-cream-200 shadow-sm p-5 space-y-3";
 
                     var statusColor = req.status === "approved" ? "bg-emerald-100 text-emerald-800" : req.status === "matched" ? "bg-blue-100 text-blue-800" : "bg-amber-100 text-amber-800";
                     var statusText = req.status === "approved" ? "معتمد" : req.status === "matched" ? "تم التوفيق" : "قيد المراجعة";
+
+                    var heightVal = req.height || extractDetailFromSpecs(req.specs, "الطول") || "-";
+                    var weightVal = req.weight || extractDetailFromSpecs(req.specs, "الوزن") || "-";
+                    var jobVal = req.job || extractDetailFromSpecs(req.specs, "الوظيفة") || "-";
+                    var skinVal = req.skin_tone || extractDetailFromSpecs(req.specs, "لون البشرة") || "-";
+                    var countryVal = req.country || extractDetailFromSpecs(req.specs, "البلد") || "-";
+                    var areaVal = req.area || extractDetailFromSpecs(req.specs, "المنطقة") || "-";
+                    var fatherJobVal = req.father_job || extractDetailFromSpecs(req.specs, "وظيفة الوالد") || "-";
+                    var motherJobVal = req.mother_job || extractDetailFromSpecs(req.specs, "وظيفة الوالدة") || "-";
+                    var childrenVal = (req.children_count !== null && req.children_count !== undefined && String(req.children_count) !== "")
+                        ? String(req.children_count)
+                        : (extractDetailFromSpecs(req.specs, "عدد الأولاد") || "-");
+                    var nicknameVal = req.nickname || "-";
+
+                    var cleanSpecs = String(req.specs || "").replace(/\n\nبيانات إضافية:[\s\S]*$/m, "").trim();
 
                     card.innerHTML =
                         '<div class="flex items-center justify-between border-b border-cream-200 pb-3">' +
@@ -2618,20 +2784,32 @@
                         '</div>' +
                         '<ul class="space-y-1 text-xs sm:text-sm text-gray-700">' +
                             '<li><strong>الاسم:</strong> ' + escapeHtml(req.display_name || "-") + '</li>' +
+                            '<li><strong>الاسم المستعار:</strong> ' + escapeHtml(nicknameVal) + '</li>' +
                             '<li><strong>النوع:</strong> ' + (req.gender === "male" ? "عريس" : "عروس") + '</li>' +
                             '<li><strong>السن:</strong> ' + escapeHtml(req.age || "-") + '</li>' +
+                            '<li><strong>الطول:</strong> ' + escapeHtml(heightVal) + (heightVal !== "-" && !String(heightVal).includes("سم") ? " سم" : "") + '</li>' +
+                            '<li><strong>الوزن:</strong> ' + escapeHtml(weightVal) + (weightVal !== "-" && !String(weightVal).includes("كجم") ? " كجم" : "") + '</li>' +
+                            '<li><strong>لون البشرة:</strong> ' + escapeHtml(skinVal) + '</li>' +
+                            '<li><strong>البلد:</strong> ' + escapeHtml(countryVal) + '</li>' +
                             '<li><strong>المحافظة:</strong> ' + escapeHtml(req.governorate || "-") + '</li>' +
+                            '<li><strong>المنطقة:</strong> ' + escapeHtml(areaVal) + '</li>' +
                             '<li><strong>المؤهل/العمل:</strong> ' + escapeHtml(req.work || "-") + '</li>' +
+                            '<li><strong>الوظيفة:</strong> ' + escapeHtml(jobVal) + '</li>' +
                             '<li><strong>الحالة:</strong> ' + escapeHtml(req.marital_status || "-") + '</li>' +
+                            '<li><strong>عدد الأولاد:</strong> ' + escapeHtml(childrenVal) + '</li>' +
+                            '<li><strong>وظيفة الوالد:</strong> ' + escapeHtml(fatherJobVal) + '</li>' +
+                            '<li><strong>وظيفة الوالدة:</strong> ' + escapeHtml(motherJobVal) + '</li>' +
                             '<li><strong>الالتزام:</strong> ' + escapeHtml(req.religion || "-") + '</li>' +
-                            '<li><strong>الهاتف:</strong> <span dir="ltr">' + escapeHtml(req.phone || "-") + '</span></li>' +
-                        '</ul>';
+                        '</ul>' +
+                        '<div class="text-xs sm:text-sm text-gray-700 bg-cream-50 p-3 rounded-xl border border-cream-200 whitespace-pre-line">' +
+                            '<strong>النبذة والمواصفات:</strong> ' + escapeHtml(cleanSpecs || "-") +
+                        '</div>';
 
                     var actionsWrap = document.createElement("div");
                     actionsWrap.className = "flex flex-wrap gap-2 pt-2";
 
                     var waLink = document.createElement("a");
-                    waLink.href = "https://wa.me/" + toEgyptianWhatsApp(req.phone);
+                    waLink.href = "https://wa.me/" + ADMIN_WA_NUMBER;
                     waLink.target = "_blank";
                     waLink.rel = "noopener noreferrer";
                     waLink.className = "bg-green-600 hover:bg-green-700 text-white text-xs font-bold px-3 py-2 rounded-xl";
@@ -2664,12 +2842,19 @@
 
             } catch (err) {
                 console.error("Load requests error:", err);
-                if (messageBox) { messageBox.textContent = "تعذر تحميل الطلبات: " + err.message; messageBox.classList.remove("hidden"); }
+                var errMsg = (err && (err.message || err.details || err.hint)) ? (err.message || err.details || err.hint) : String(err);
+                var lowerErr = String(errMsg).toLowerCase();
+                if (lowerErr.includes("401") || lowerErr.includes("jwt") || lowerErr.includes("429")) {
+                    stopAdminNotificationPolling();
+                    errMsg = "انتهت صلاحية الجلسة أو تم تجاوز حد المحاولات (401/429). اضغط خروج الإدارة ثم سجل الدخول مجددًا.";
+                }
+                if (messageBox) { messageBox.textContent = "تعذر تحميل الطلبات: " + errMsg; messageBox.classList.remove("hidden"); }
                 grid.innerHTML = '<p class="text-sm text-red-600">تعذر تحميل الطلبات.</p>';
+            } finally {
+                isLoadingRegistrationRequests = false;
             }
         }
         window.loadRegistrationRequests = loadRegistrationRequests;
-
         async function approveRegistrationRequest(id, btnEl) {
             if (!id) {
                 notifyUser("رقم الطلب غير صحيح");
@@ -2736,7 +2921,14 @@
                 btnEl.textContent = "جارٍ الحذف...";
             }
             try {
-                var result = await supabaseClient.from("registration_requests").delete().eq("id", id);
+                var sessionResult = await supabaseClient.auth.getSession();
+                if (sessionResult.error || !sessionResult.data.session) {
+                    throw new Error("انتهت جلسة تسجيل الدخول. أعد تسجيل دخول الإدارة ثم حاول مرة أخرى.");
+                }
+
+                var result = await supabaseClient.rpc("admin_delete_registration_request", {
+                    p_request_id: id
+                });
                 if (result.error) throw result.error;
                 notifyUser("تم حذف الطلب بنجاح");
                 await loadRegistrationRequests();
@@ -2755,7 +2947,17 @@
         function renderAdminList() {
             var grid = document.getElementById("admin-records-grid");
             if (!grid) return;
-            var records = loadRecords();
+            var localRecs = loadRecords();
+            var dbRecs = Array.isArray(window.__adminDbRequests) ? window.__adminDbRequests : [];
+            var seenCodes = {};
+            var records = [];
+            dbRecs.concat(localRecs).forEach(function(item) {
+                var key = String(item.code || item.id || Math.random());
+                if (!seenCodes[key]) {
+                    seenCodes[key] = true;
+                    records.push(item);
+                }
+            });
             var statusFilter = document.getElementById("adm-filter-status")?.value || "all";
             var genderFilter = document.getElementById("adm-filter-gender")?.value || "all";
 
@@ -2783,9 +2985,23 @@
                         '<li><strong>الاسم:</strong> ' + escapeHtml(r.name || "-") + '</li>' +
                         '<li><strong>النوع:</strong> ' + (r.gender === "male" ? "عريس" : "عروس") + '</li>' +
                         '<li><strong>السن:</strong> ' + escapeHtml(r.age || "-") + '</li>' +
+                        '<li><strong>الطول:</strong> ' + escapeHtml(r.height || "-") + (r.height ? " سم" : "") + '</li>' +
+                        '<li><strong>الوزن:</strong> ' + escapeHtml(r.weight || "-") + (r.weight ? " كجم" : "") + '</li>' +
+                        '<li><strong>لون البشرة:</strong> ' + escapeHtml(r.skinTone || "-") + '</li>' +
+                        '<li><strong>البلد:</strong> ' + escapeHtml(r.country || "-") + '</li>' +
                         '<li><strong>المحافظة:</strong> ' + escapeHtml(r.city || "-") + '</li>' +
-                        '<li><strong>الهاتف:</strong> <span dir="ltr">' + escapeHtml(r.phone || "-") + '</span></li>' +
-                    '</ul>';
+                        '<li><strong>المنطقة:</strong> ' + escapeHtml(r.area || "-") + '</li>' +
+                        '<li><strong>المؤهل/العمل:</strong> ' + escapeHtml(r.work || "-") + '</li>' +
+                        '<li><strong>الوظيفة:</strong> ' + escapeHtml(r.job || "-") + '</li>' +
+                        '<li><strong>الحالة:</strong> ' + escapeHtml(r.maritalStatus || "-") + '</li>' +
+                        '<li><strong>عدد الأولاد:</strong> ' + escapeHtml(r.childrenCount !== undefined && r.childrenCount !== "" ? r.childrenCount : "-") + '</li>' +
+                        '<li><strong>وظيفة الوالد:</strong> ' + escapeHtml(r.fatherJob || "-") + '</li>' +
+                        '<li><strong>وظيفة الوالدة:</strong> ' + escapeHtml(r.motherJob || "-") + '</li>' +
+                        '<li><strong>الالتزام:</strong> ' + escapeHtml(r.religion || "-") + '</li>' +
+                    '</ul>' +
+                    '<div class="text-xs sm:text-sm text-gray-700 bg-cream-50 p-3 rounded-xl border border-cream-200 whitespace-pre-line">' +
+                        '<strong>النبذة والمواصفات:</strong> ' + escapeHtml(r.specs || "-") +
+                    '</div>';
                 grid.appendChild(card);
             });
         }
