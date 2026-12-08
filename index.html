@@ -1428,74 +1428,35 @@
                     "أرغب في طلب ترشيح وتواصل شرعي بخصوص الحالة صاحبة الكود السري: *" + cand.code + "* (نسبة التوافق: " + matchInfo.score + "%).";
                 var waUrl = "https://wa.me/" + ADMIN_WA_NUMBER + "?text=" + encodeURIComponent(reqMsg);
 
-                var card = document.createElement("div");
-                card.className = "bg-white rounded-2xl p-5 border border-cream-200 shadow-sm flex flex-col justify-between space-y-4";
-                card.innerHTML =
-                    '<div>' +
-                        '<div class="flex items-center justify-between border-b border-cream-200 pb-3 mb-3">' +
-                            '<div><span class="text-[11px] text-gray-500 block">الكود السري للمرشح</span><span class="font-extrabold text-emerald-950 text-lg">' + cand.code + '</span></div>' +
-                            '<span class="bg-gold-100 text-emerald-950 border border-gold-500/40 font-extrabold text-xs px-3 py-1 rounded-full">توافق ' + matchInfo.score + '%</span>' +
-                        '</div>' +
-                        '<ul class="space-y-1.5 text-xs sm:text-sm text-gray-700 mb-3">' +
-                            '<li><strong>السن والحالة:</strong> ' + cand.age + ' سنة (' + cand.maritalStatus + ')</li>' +
-                            '<li><strong>المحافظة:</strong> ' + cand.city + '</li>' +
-                            '<li><strong>المؤهل/العمل:</strong> ' + cand.work + '</li>' +
-                            '<li><strong>الالتزام:</strong> ' + cand.religion + '</li>' +
-                        '</ul>' +
-                        '<p class="text-xs text-gray-600 bg-cream-50 p-3 rounded-xl border border-cream-200">تُعرض التفاصيل الخاصة من خلال الإدارة بعد موافقة الطرفين</p>' +
-                    '</div>' +
-                    '<a href="' + waUrl + '" target="_blank" rel="noopener noreferrer" class="w-full bg-emerald-900 hover:bg-emerald-950 text-white font-bold text-xs sm:text-sm py-3 px-4 rounded-xl text-center shadow transition block">' +
-                        'طلب ترشيح عبر الإدارة (' + cand.code + ')' +
-                    '</a>';
-                grid.appendChild(card);
-            });
-        }
+               // لا نحتفظ في بطاقات الزوار إلا بالبيانات المسموح بعرضها.
+var guestRecords = (result.data || []).map(function(item) {
 
-        function setPublicFilter(filterType) {
-            currentPublicFilter = filterType || "all";
-            var buttons = { all: document.getElementById("flt-all"), male: document.getElementById("flt-male"), female: document.getElementById("flt-female") };
-            Object.keys(buttons).forEach(function(key) {
-                var btn = buttons[key];
-                if (!btn) return;
-                if (key === currentPublicFilter) {
-                    btn.classList.add("bg-emerald-900", "text-white");
-                    btn.classList.remove("text-gray-700");
-                } else {
-                    btn.classList.remove("bg-emerald-900", "text-white");
-                    btn.classList.add("text-gray-700");
-                }
-            });
-            renderPublicApprovedList();
-        }
+    var education = "";
+    var work = item.work || "";
 
-        async function renderPublicApprovedList(filterOverride, targetContainerId) {
-            var container = document.getElementById(targetContainerId || "public-approved-grid");
-            var activeFilter = filterOverride || currentPublicFilter;
-            if (!container) return;
+    // إذا كان work بالشكل: "بكالوريوس تجارة - محاسب"
+    if (work.indexOf(" - ") !== -1) {
+        var parts = work.split(" - ");
+        education = parts[0].trim();
+        work = parts.slice(1).join(" - ").trim();
+    }
 
-            container.innerHTML = '<div class="col-span-full text-center py-6 text-gray-500">جارٍ تحميل الحالات المعتمدة...</div>';
-
-            try {
-                // استخدام الدالة الآمنة التي لا تُرجع التفاصيل الشخصية الإضافية.
-                var result = await supabaseClient.rpc("get_public_approved_guest_profiles_safe");
-                if (result.error) throw result.error;
-
-                // لا نحتفظ في بطاقات الزوار إلا بالبيانات الأساسية المسموح بعرضها.
-             var guestRecords = (result.data || []).map(function(item) {
     return {
-        code: item.profile_code,
-        gender: item.gender,
-        age: item.age,
+        code: item.profile_code || "",
+        gender: item.gender || "",
+        age: item.age || "",
         city: item.city || item.governorate || "",
-        work: item.work || "",
+        education: education,
+        work: work,
         job: item.job || "",
         maritalStatus: item.marital_status || "",
         religion: item.religion || "",
-       specs: (item.specs || "").split("بيانات إضافية:")[0].trim(),
+        specs: (item.specs || "").replace(/بيانات إضافية[\s\S]*/i, "").trim(),
         height: item.height || "",
         weight: item.weight || "",
         skinTone: item.skin_tone || "",
-        childrenCount: item.children_count || 0
+        childrenCount: item.children_count || "",
+        partnerSpecs: item.partner_specs || ""
     };
 });
                 guestRecords.forEach(function(item) {
