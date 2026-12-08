@@ -1503,9 +1503,28 @@
                 });
 
                 // الاحتفاظ بالحالات المعتمدة القديمة من السجل المحلي، مع عرض الحقول الأساسية فقط.
-                var localRecords = loadRecords().filter(function(item) {
-                    return item.status === "approved";
-                });
+             var localRecords = loadRecords()
+    .filter(function(item) {
+        return item.status === "approved";
+    })
+    .map(function(item) {
+        return {
+            code: item.code,
+            gender: item.gender,
+            age: item.age,
+            city: item.city || item.governorate || "",
+            education: item.education || "",
+            work: item.work || "",
+            job: item.job || "",
+            maritalStatus: item.maritalStatus || item.marital_status || "",
+            religion: item.religion || "",
+            specs: (item.specs || "").split("بيانات إضافية:")[0].trim(),
+            height: item.height || "",
+            weight: item.weight || "",
+            skinTone: item.skinTone || item.skin_tone || "",
+            childrenCount: item.childrenCount || item.children_count || ""
+        };
+    });
                 var allRecords = guestRecords.concat(localRecords);
 
                 var seen = {};
