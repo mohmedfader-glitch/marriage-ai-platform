@@ -123,6 +123,54 @@
             </div>
         </section>
 
+        <!-- بطاقة اعرف شخصيتك للزوار -->
+        <section id="visitor-personality-section" class="py-8 sm:py-10 bg-cream-50 border-y border-emerald-100">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6">
+                <button type="button" onclick="openPersonalityQuiz()" class="w-full text-right bg-white hover:bg-emerald-50 border-2 border-gold-300 hover:border-gold-500 rounded-3xl shadow-sm p-5 sm:p-7 transition flex items-center gap-4 sm:gap-6">
+                    <span class="shrink-0 w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-emerald-100 flex items-center justify-center text-4xl sm:text-5xl">🧠</span>
+                    <span class="flex-1 min-w-0">
+                        <span class="block text-xl sm:text-2xl font-extrabold text-emerald-950">اعرف شخصيتك</span>
+                        <span class="block text-sm sm:text-base text-gray-600 mt-2 leading-7">جاوب على شوية أسئلة خفيفة واكتشف وصفًا ممتعًا لشخصيتك. الاختبار للتسلية فقط ولا يحتاج إلى تسجيل.</span>
+                        <span class="inline-flex mt-3 bg-emerald-800 text-white font-bold text-sm px-5 py-2.5 rounded-xl">ابدأ الاختبار ✨</span>
+                    </span>
+                    <span class="text-2xl text-gold-500 hidden sm:block">←</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- نافذة اختبار اعرف شخصيتك -->
+        <div id="personality-quiz-modal" class="hidden fixed inset-0 z-[100] bg-black/60 p-3 sm:p-6 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="personality-quiz-title">
+            <div class="min-h-full flex items-center justify-center">
+                <div class="w-full max-w-2xl bg-white rounded-3xl shadow-2xl overflow-hidden my-4">
+                    <div class="bg-gradient-to-l from-emerald-950 to-emerald-700 text-white p-5 sm:p-7 relative">
+                        <button type="button" onclick="closePersonalityQuiz()" class="absolute left-4 top-4 text-white/90 hover:text-white text-2xl" aria-label="إغلاق">×</button>
+                        <div class="text-4xl mb-2">🌟</div>
+                        <h2 id="personality-quiz-title" class="text-2xl font-extrabold">اعرف شخصيتك</h2>
+                        <p class="text-emerald-50 text-sm mt-2">اختار الإجابة الأقرب ليك، مفيش صح أو غلط!</p>
+                    </div>
+                    <div class="p-5 sm:p-7">
+                        <div class="flex items-center justify-between text-sm text-gray-500 mb-3"><span id="personality-progress-label">السؤال 1 من 7</span><span id="personality-progress-percent">14%</span></div>
+                        <div class="w-full h-2 bg-gray-100 rounded-full overflow-hidden mb-6"><div id="personality-progress-bar" class="h-full bg-gold-500 rounded-full" style="width:14%"></div></div>
+                        <h3 id="personality-question" class="text-lg sm:text-xl font-extrabold text-emerald-950 leading-8 mb-5">لما يكون عندك وقت فاضي، بتحب تعمل إيه؟</h3>
+                        <div id="personality-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                        <div id="personality-result" class="hidden" aria-live="polite"></div>
+                        <div class="flex items-center justify-between gap-3 mt-6">
+                            <button type="button" id="personality-back-btn" onclick="personalityPrevious()" class="hidden px-5 py-3 rounded-xl border border-emerald-200 text-emerald-900 font-bold">السابق</button>
+                            <button type="button" id="personality-next-btn" onclick="personalityNext()" disabled class="mr-auto px-7 py-3 rounded-xl bg-emerald-800 text-white font-bold opacity-50">التالي</button>
+                            <button type="button" id="personality-restart-btn" onclick="restartPersonalityQuiz()" class="hidden px-5 py-3 rounded-xl bg-gold-500 text-white font-bold">جرّب تاني 🔄</button>
+                        </div>
+                        <p class="text-center text-xs text-gray-400 mt-5">إجاباتك لا تُحفظ ولا تظهر لأي شخص. النتيجة للتسلية والتعرّف على جوانب لطيفة من شخصيتك.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <style>
+            #personality-quiz-modal button:focus-visible{outline:3px solid #d6a84b;outline-offset:2px}
+            #personality-options .personality-choice{border:1px solid #d1e4da;background:#f8fcf9;color:#064e3b;border-radius:16px;padding:15px;text-align:right;font-weight:700;line-height:1.7;transition:.2s}
+            #personality-options .personality-choice:hover{border-color:#b99139;background:#fffaf0}
+            #personality-options .personality-choice.selected{background:#065f46;color:#fff;border-color:#065f46;box-shadow:0 3px 10px #064e3b22}
+        </style>
+
         <!-- حساب الزوار -->
         <section id="visitor-account" class="py-8 bg-white border-b border-emerald-100">
             <div class="max-w-2xl mx-auto px-4 sm:px-6">
@@ -413,6 +461,41 @@
             </div>
         </div>
     </section>
+
+    <!-- Modal تعديل بيانات الحالة -->
+    <div id="modal-edit-member" class="hidden fixed inset-0 z-[60] bg-black/60 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full shadow-2xl border border-cream-200 overflow-hidden max-h-[92vh] overflow-y-auto">
+            <div class="bg-emerald-900 px-6 py-4 text-white flex items-center justify-between">
+                <div><h3 class="font-bold text-base">تعديل بيانات الحالة</h3><p id="edit-member-code" class="text-xs text-cream-200 mt-1"></p></div>
+                <button type="button" onclick="closeEditMember()" class="text-cream-200 hover:text-white text-2xl leading-none">&times;</button>
+            </div>
+            <form id="form-edit-member" class="p-6 space-y-4 text-sm">
+                <input type="hidden" id="e-id">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div><label class="block font-bold mb-1">الاسم</label><input id="e-name" class="w-full p-3 rounded-xl border border-gray-300"></div>
+                    <div><label class="block font-bold mb-1">النوع</label><select id="e-gender" class="w-full p-3 rounded-xl border border-gray-300"><option value="male">عريس</option><option value="female">عروس</option></select></div>
+                    <div><label class="block font-bold mb-1">السن</label><input id="e-age" type="number" min="18" max="100" class="w-full p-3 rounded-xl border border-gray-300"></div>
+                    <div><label class="block font-bold mb-1">المحافظة</label><input id="e-governorate" class="w-full p-3 rounded-xl border border-gray-300"></div>
+                    <div><label class="block font-bold mb-1">المنطقة / المركز</label><input id="e-area" class="w-full p-3 rounded-xl border border-gray-300"></div>
+                    <div><label class="block font-bold mb-1">البلد</label><input id="e-country" class="w-full p-3 rounded-xl border border-gray-300"></div>
+                    <div><label class="block font-bold mb-1">المؤهل / العمل</label><input id="e-work" class="w-full p-3 rounded-xl border border-gray-300"></div>
+                    <div><label class="block font-bold mb-1">الوظيفة</label><input id="e-job" class="w-full p-3 rounded-xl border border-gray-300"></div>
+                    <div><label class="block font-bold mb-1">الحالة الاجتماعية</label><input id="e-marital" class="w-full p-3 rounded-xl border border-gray-300"></div>
+                    <div><label class="block font-bold mb-1">الطول (سم)</label><input id="e-height" type="number" min="100" max="230" class="w-full p-3 rounded-xl border border-gray-300"></div>
+                    <div><label class="block font-bold mb-1">الوزن (كجم)</label><input id="e-weight" type="number" min="30" max="300" class="w-full p-3 rounded-xl border border-gray-300"></div>
+                    <div><label class="block font-bold mb-1">لون البشرة</label><select id="e-skin" class="w-full p-3 rounded-xl border border-gray-300"><option value="">غير محدد</option><option>أبيض</option><option>قمحي</option><option>خمري</option><option>أسمر</option><option>أسود</option></select></div>
+                    <div><label class="block font-bold mb-1">عدد الأولاد</label><input id="e-children" type="number" min="0" max="30" class="w-full p-3 rounded-xl border border-gray-300"></div>
+                    <div><label class="block font-bold mb-1">الالتزام الديني</label><input id="e-religion" class="w-full p-3 rounded-xl border border-gray-300"></div>
+                </div>
+                <div><label class="block font-bold mb-1">النبذة والمواصفات المطلوبة</label><textarea id="e-specs" rows="4" class="w-full p-3 rounded-xl border border-gray-300"></textarea></div>
+                <div class="flex flex-wrap justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeEditMember()" class="px-4 py-2 rounded-xl border border-gray-300 font-bold text-gray-600">إلغاء</button>
+                    <button id="edit-member-save" type="submit" class="px-6 py-2 rounded-xl bg-emerald-900 text-white font-bold">حفظ التعديلات</button>
+                </div>
+                <p id="edit-member-message" class="text-sm font-bold" role="status" aria-live="polite"></p>
+            </form>
+        </div>
+    </div>
 
     <!-- Modal إضافة عضو -->
     <div id="modal-add-member" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
@@ -1360,10 +1443,18 @@ async function loadVisitorNotifications(markAsRead) {
             const nickname = nicknameInput.value.trim();
             const role = roleInput.value;
             const birthDate = birthDateInput.value;
-            const email = emailInput.value.trim().toLowerCase();
+            // تنظيف البريد من علامات اتجاه الكتابة والمحارف المخفية التي قد تصل مع النسخ واللصق
+            const email = (emailInput.value || "")
+                .normalize("NFKC")
+                .replace(/[\u200B-\u200F\u202A-\u202E\u2060-\u206F\uFEFF]/g, "")
+                .trim()
+                .toLowerCase();
+            emailInput.value = email;
             const password = passwordInput.value;
             const confirmPassword = confirmInput.value;
             if (!name || !nickname || !role || !birthDate || !email || !password || !confirmPassword) { message.textContent = "من فضلك أكمل جميع البيانات، بما فيها تاريخ الميلاد."; message.style.color = "#dc2626"; return; }
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+            if (!emailPattern.test(email)) { message.textContent = "اكتب بريدًا إلكترونيًا صحيحًا مثل name@gmail.com، وتأكد من عدم وجود مسافات."; message.style.color = "#dc2626"; emailInput.focus(); return; }
             if (!["bride", "groom"].includes(role)) { message.textContent = "اختر نوع الحساب بشكل صحيح."; message.style.color = "#dc2626"; return; }
             if (password.length < 6) { message.textContent = "كلمة المرور يجب ألا تقل عن 6 أحرف."; message.style.color = "#dc2626"; return; }
             if (password !== confirmPassword) { message.textContent = "كلمتا المرور غير متطابقتين."; message.style.color = "#dc2626"; confirmInput.focus(); return; }
@@ -1402,7 +1493,12 @@ async function loadVisitorNotifications(markAsRead) {
             const message = document.getElementById("visitor-account-message");
             const loginButton = document.querySelector('button[onclick="visitorSignIn()"]');
             if (!emailInput || !passwordInput || !message) { alert("حقول تسجيل الدخول غير موجودة."); return; }
-            const email = emailInput.value.trim().toLowerCase();
+            const email = (emailInput.value || "")
+                .normalize("NFKC")
+                .replace(/[\u200B-\u200F\u202A-\u202E\u2060-\u206F\uFEFF]/g, "")
+                .trim()
+                .toLowerCase();
+            emailInput.value = email;
             const password = passwordInput.value;
             if (!email || !password) { message.textContent = "أدخل البريد الإلكتروني وكلمة المرور أولاً."; message.style.color = "#dc2626"; return; }
             if (!supabaseClient) { message.textContent = "خدمة تسجيل الدخول غير متاحة حالياً."; message.style.color = "#dc2626"; return; }
@@ -1606,6 +1702,9 @@ async function loadVisitorNotifications(markAsRead) {
                             '<li><strong>النوع:</strong> ' + (req.gender === "male" ? "عريس" : "عروس") + '</li>' +
                             '<li><strong>السن:</strong> ' + (req.age || "-") + '</li>' +
                             '<li><strong>المحافظة:</strong> ' + (req.governorate || "-") + '</li>' +
+                            '<li><strong>الطول:</strong> ' + (req.height ? req.height + ' سم' : 'غير محدد') + '</li>' +
+                            '<li><strong>الوزن:</strong> ' + (req.weight ? req.weight + ' كجم' : 'غير محدد') + '</li>' +
+                            '<li><strong>لون البشرة:</strong> ' + (req.skin_tone || 'غير محدد') + '</li>' +
                             '<li><strong>المؤهل/العمل:</strong> ' + (req.work || "-") + '</li>' +
                             '<li><strong>الحالة الاجتماعية:</strong> ' + (req.marital_status || "-") + '</li>' +
                             '<li><strong>الالتزام الديني:</strong> ' + (req.religion || "-") + '</li>' +
@@ -1616,6 +1715,7 @@ async function loadVisitorNotifications(markAsRead) {
                             (req.status === "pending" ? '<button onclick="approveRequest(\'' + req.id + '\')" class="bg-emerald-700 text-white text-xs font-bold px-3 py-2 rounded-lg">اعتماد</button>' : '') +
                             (req.status === "approved" ? '<button onclick="rejectRequest(\'' + req.id + '\')" class="bg-red-600 text-white text-xs font-bold px-3 py-2 rounded-lg">إلغاء الاعتماد</button>' : '') +
                             '<button onclick="markMatched(\'' + req.id + '\')" class="bg-blue-600 text-white text-xs font-bold px-3 py-2 rounded-lg">تم التوفيق</button>' +
+                            '<button onclick="openEditMember(\'' + req.id + '\')" class="bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold px-3 py-2 rounded-lg">تعديل البيانات</button>' +
                             '<a href="https://wa.me/' + toEgyptianWhatsApp(req.phone) + '" target="_blank" class="bg-green-600 text-white text-xs font-bold px-3 py-2 rounded-lg">واتساب</a>' +
                         '</div>';
                     grid.appendChild(card);
@@ -1686,11 +1786,82 @@ async function loadVisitorNotifications(markAsRead) {
                         '<p class="text-sm"><strong>الاسم:</strong> ' + (req.display_name || "-") + '</p>' +
                         '<p class="text-sm"><strong>النوع:</strong> ' + (req.gender === 'male' ? 'عريس' : 'عروس') + ' | <strong>السن:</strong> ' + (req.age || "-") + '</p>' +
                         '<p class="text-sm"><strong>المحافظة:</strong> ' + (req.governorate || "-") + '</p>' +
-                        '<p class="text-sm"><strong>الواتساب:</strong> ' + (req.phone || "-") + '</p>';
+                        '<p class="text-sm"><strong>الطول:</strong> ' + (req.height ? req.height + ' سم' : 'غير محدد') + '</p>' +
+                        '<p class="text-sm"><strong>الوزن:</strong> ' + (req.weight ? req.weight + ' كجم' : 'غير محدد') + '</p>' +
+                        '<p class="text-sm"><strong>لون البشرة:</strong> ' + (req.skin_tone || 'غير محدد') + '</p>' +
+                        '<p class="text-sm"><strong>الواتساب:</strong> ' + (req.phone || "-") + '</p>' +
+                        '<button type="button" onclick="openEditMember(\'' + req.id + '\')" class="bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold px-3 py-2 rounded-lg mt-2">تعديل البيانات</button>';
                     grid.appendChild(card);
                 });
             } catch (err) { grid.innerHTML = '<p class="text-sm text-red-600">تعذر تحميل السجل: ' + err.message + '</p>'; }
         }
+
+        // ============ تعديل بيانات حالة من لوحة الإدارة ============
+        async function openEditMember(id) {
+            try {
+                var result = await supabaseClient.from("registration_requests").select("*").eq("id", id).single();
+                if (result.error) throw result.error;
+                var r = result.data || {};
+                document.getElementById("e-id").value = r.id || "";
+                document.getElementById("edit-member-code").textContent = "كود الحالة: " + (r.profile_code || "-");
+                var values = {
+                    "e-name": r.display_name, "e-gender": r.gender, "e-age": r.age,
+                    "e-governorate": r.governorate, "e-area": r.area, "e-country": r.country,
+                    "e-work": r.work, "e-job": r.job, "e-marital": r.marital_status,
+                    "e-height": r.height, "e-weight": r.weight, "e-skin": r.skin_tone,
+                    "e-children": r.children_count, "e-religion": r.religion, "e-specs": r.specs
+                };
+                Object.keys(values).forEach(function(key) { document.getElementById(key).value = values[key] == null ? "" : values[key]; });
+                document.getElementById("edit-member-message").textContent = "";
+                document.getElementById("modal-edit-member").classList.remove("hidden");
+            } catch (err) { alert("تعذر تحميل بيانات الحالة للتعديل: " + (err.message || err)); }
+        }
+
+        function closeEditMember() {
+            document.getElementById("modal-edit-member").classList.add("hidden");
+        }
+
+        document.getElementById("form-edit-member").addEventListener("submit", async function(e) {
+            e.preventDefault();
+            var id = document.getElementById("e-id").value;
+            var button = document.getElementById("edit-member-save");
+            var message = document.getElementById("edit-member-message");
+            button.disabled = true;
+            button.textContent = "جارٍ الحفظ...";
+            message.textContent = "";
+            var payload = {
+                display_name: document.getElementById("e-name").value.trim(),
+                gender: document.getElementById("e-gender").value,
+                age: document.getElementById("e-age").value || null,
+                governorate: document.getElementById("e-governorate").value.trim(),
+                area: document.getElementById("e-area").value.trim(),
+                country: document.getElementById("e-country").value.trim(),
+                work: document.getElementById("e-work").value.trim(),
+                job: document.getElementById("e-job").value.trim(),
+                marital_status: document.getElementById("e-marital").value.trim(),
+                height: document.getElementById("e-height").value || null,
+                weight: document.getElementById("e-weight").value || null,
+                skin_tone: document.getElementById("e-skin").value,
+                children_count: document.getElementById("e-children").value === "" ? null : Number(document.getElementById("e-children").value),
+                religion: document.getElementById("e-religion").value.trim(),
+                specs: document.getElementById("e-specs").value.trim()
+            };
+            try {
+                var result = await supabaseClient.from("registration_requests").update(payload).eq("id", id);
+                if (result.error) throw result.error;
+                message.className = "text-sm font-bold text-emerald-700";
+                message.textContent = "تم حفظ التعديلات بنجاح.";
+                notifyUser("تم تعديل بيانات الحالة بنجاح");
+                await Promise.all([loadRegistrationRequests(), renderAdminList()]);
+                setTimeout(closeEditMember, 700);
+            } catch (err) {
+                message.className = "text-sm font-bold text-red-600";
+                message.textContent = "تعذر الحفظ: " + (err.message || err);
+            } finally {
+                button.disabled = false;
+                button.textContent = "حفظ التعديلات";
+            }
+        });
 
         // ============ إضافة عضو يدوياً ============
         function toggleAddMemberModal(show) {
@@ -1735,6 +1906,116 @@ async function loadVisitorNotifications(markAsRead) {
                 loadRegistrationRequests();
             } catch (err) { alert("تعذر إضافة العضو: " + err.message); }
         });
+
+        // ============ اختبار اعرف شخصيتك للزوار: للتسلية فقط ولا يحفظ الإجابات ============
+        var personalityQuestions = [
+            {q:"لما يكون عندك وقت فاضي، بتحب تعمل إيه؟", a:[
+                ["أخرج وأقابل ناس بحبهم", "social"],["أقعد في هدوء وأرتاح", "calm"],["أعمل حاجة جديدة بإبداع", "creative"],["أنجز حاجة مأجلها", "practical"]]},
+            {q:"لو أصحابك محتارين يختاروا مكان للخروج، غالبًا هتعمل إيه؟", a:[
+                ["أقترح مكان يجمعنا كلنا", "social"],["أختار مكان هادي ومريح", "calm"],["أدور على تجربة مختلفة", "creative"],["أقارن الاختيارات وأنظم الخروجة", "practical"]]},
+            {q:"إيه أكتر حاجة بتفرحك في يومك؟", a:[
+                ["لمة حلوة وكلام مع الناس", "social"],["لحظة هدوء وراحة بال", "calm"],["فكرة جديدة أو حاجة ملهمة", "creative"],["إني أخلص اللي ورايا", "practical"]]},
+            {q:"لو هتتعلم مهارة جديدة، تختار إيه؟", a:[
+                ["التواصل وتكوين علاقات", "social"],["التأمل أو نشاط يساعدني أهدأ", "calm"],["الرسم أو التصوير أو الكتابة", "creative"],["مهارة عملية تفيدني في حياتي", "practical"]]},
+            {q:"لما تحصل مشكلة مفاجئة، أول رد فعل ليك إيه؟", a:[
+                ["أكلم حد وأسمع وجهات نظر مختلفة", "social"],["أهدأ وأفكر بعيد عن الدوشة", "calm"],["أفكر في حل غير تقليدي", "creative"],["أقسم المشكلة لخطوات وأبدأ", "practical"]]},
+            {q:"أنهي وصف أقرب لطريقتك في قضاء الإجازة؟", a:[
+                ["زيارات وخروجات مع المقربين", "social"],["راحة ووقت لنفسي", "calm"],["تجربة مكان أو نشاط جديد", "creative"],["ترتيب أموري وتجهيز الأسبوع", "practical"]]},
+            {q:"لو أصحابك وصفوك بكلمة حلوة، تحب تكون إيه؟", a:[
+                ["اجتماعي وبعرف ألمّ الناس", "social"],["هادي وبريح اللي حواليا", "calm"],["مبدع وأفكاري مختلفة", "creative"],["منظم ويمكن الاعتماد عليّ", "practical"]]}
+        ];
+        var personalityAnswers = [];
+        var personalityIndex = 0;
+        function openPersonalityQuiz() {
+            var modal = document.getElementById("personality-quiz-modal");
+            if (!modal) return;
+            modal.classList.remove("hidden");
+            document.body.classList.add("overflow-hidden");
+            restartPersonalityQuiz();
+        }
+        function closePersonalityQuiz() {
+            var modal = document.getElementById("personality-quiz-modal");
+            if (modal) modal.classList.add("hidden");
+            document.body.classList.remove("overflow-hidden");
+        }
+        function renderPersonalityQuestion() {
+            var item = personalityQuestions[personalityIndex];
+            var total = personalityQuestions.length;
+            var percent = Math.round(((personalityIndex + 1) / total) * 100);
+            document.getElementById("personality-progress-label").textContent = "السؤال " + (personalityIndex + 1) + " من " + total;
+            document.getElementById("personality-progress-percent").textContent = percent + "%";
+            document.getElementById("personality-progress-bar").style.width = percent + "%";
+            document.getElementById("personality-question").textContent = item.q;
+            var options = document.getElementById("personality-options");
+            options.innerHTML = "";
+            item.a.forEach(function(choice, index) {
+                var button = document.createElement("button");
+                button.type = "button";
+                button.className = "personality-choice" + (personalityAnswers[personalityIndex] === index ? " selected" : "");
+                button.textContent = ["① ", "② ", "③ ", "④ "][index] + choice[0];
+                button.addEventListener("click", function() {
+                    personalityAnswers[personalityIndex] = index;
+                    renderPersonalityQuestion();
+                });
+                options.appendChild(button);
+            });
+            document.getElementById("personality-result").classList.add("hidden");
+            document.getElementById("personality-question").classList.remove("hidden");
+            document.getElementById("personality-options").classList.remove("hidden");
+            document.getElementById("personality-back-btn").classList.toggle("hidden", personalityIndex === 0);
+            var next = document.getElementById("personality-next-btn");
+            next.disabled = personalityAnswers[personalityIndex] === undefined;
+            next.classList.toggle("opacity-50", next.disabled);
+            next.textContent = personalityIndex === total - 1 ? "اعرف نتيجتي 🌟" : "التالي";
+            next.classList.remove("hidden");
+            document.getElementById("personality-restart-btn").classList.add("hidden");
+        }
+        function personalityNext() {
+            if (personalityAnswers[personalityIndex] === undefined) return;
+            if (personalityIndex < personalityQuestions.length - 1) {
+                personalityIndex++;
+                renderPersonalityQuestion();
+            } else showPersonalityResult();
+        }
+        function personalityPrevious() {
+            if (personalityIndex > 0) { personalityIndex--; renderPersonalityQuestion(); }
+        }
+        function showPersonalityResult() {
+            var scores = {social:0, calm:0, creative:0, practical:0};
+            personalityAnswers.forEach(function(answer, index) {
+                if (personalityQuestions[index] && personalityQuestions[index].a[answer]) scores[personalityQuestions[index].a[answer][1]]++;
+            });
+            var type = Object.keys(scores).sort(function(a,b){return scores[b]-scores[a];})[0];
+            var results = {
+                social:{title:"الشخصية الاجتماعية 🤝",desc:"بتحب اللمة والتواصل، ووجود الناس القريبة منك بيضيف بهجة ليومك. عندك روح مشاركة وبتعرف تخلق جو لطيف حواليك."},
+                calm:{title:"الشخصية الهادية 🌿",desc:"بتقدّر الهدوء وراحة البال، وبتحب تاخد وقتك في التفكير. وجود مساحة خاصة ليك بيساعدك ترجع بطاقة أحسن."},
+                creative:{title:"الشخصية المبدعة 🎨",desc:"بتحب الأفكار الجديدة والتجارب المختلفة، وعندك فضول تشوف الأمور من زوايا متنوعة. التجديد بيحمسك ويفتح لك أبوابًا جديدة."},
+                practical:{title:"الشخصية العملية 🧩",desc:"بتحب الوضوح والترتيب وتحويل الأفكار لخطوات. بتحس بالرضا لما تشوف نتيجة ملموسة لمجهودك."}
+            };
+            var result = results[type];
+            document.getElementById("personality-question").classList.add("hidden");
+            document.getElementById("personality-options").classList.add("hidden");
+            document.getElementById("personality-progress-label").textContent = "خلصت الاختبار!";
+            document.getElementById("personality-progress-percent").textContent = "100%";
+            document.getElementById("personality-progress-bar").style.width = "100%";
+            document.getElementById("personality-back-btn").classList.add("hidden");
+            document.getElementById("personality-next-btn").classList.add("hidden");
+            document.getElementById("personality-restart-btn").classList.remove("hidden");
+            var panel = document.getElementById("personality-result");
+            panel.innerHTML = `<div class="rounded-2xl border border-gold-200 bg-cream-50 p-5 sm:p-7 text-center"><div class="text-4xl mb-3">✨</div><h3 class="text-xl sm:text-2xl font-extrabold text-emerald-950 mb-3"></h3><p class="text-sm sm:text-base leading-8 text-gray-700"></p><p class="text-xs text-gray-400 mt-4">ده وصف ترفيهي بسيط، وشخصيتك أكبر وأجمل من أي اختبار 😊</p></div>`;
+            panel.querySelector("h3").textContent = result.title;
+            panel.querySelector("p").textContent = result.desc;
+            panel.classList.remove("hidden");
+        }
+        function restartPersonalityQuiz() {
+            personalityAnswers = [];
+            personalityIndex = 0;
+            renderPersonalityQuestion();
+        }
+        document.addEventListener("keydown", function(event) {
+            if (event.key === "Escape") closePersonalityQuiz();
+        });
+
     </script>
 </body>
 </html>
