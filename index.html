@@ -1646,6 +1646,31 @@ async function loadVisitorNotifications(markAsRead) {
         }
         window.sendVisitorNotification = sendVisitorNotification;
 
+        // إرسال إشعار للمشتركين بعد اعتماد عضو جديد فقط
+        async function notifySubscribersAboutApprovedMember() {
+            try {
+                var sessionResult = await supabaseClient.auth.getSession();
+                if (sessionResult.error || !sessionResult.data.session) {
+                    throw new Error("جلسة الإدارة غير متاحة لإرسال الإشعار.");
+                }
+                var response = await supabaseClient.functions.invoke("send-visitor-notifications", {
+                    body: {
+                        title: "عضو جديد في قسمتنا 💚",
+                        body: "تم اعتماد وإضافة عضو جديد إلى قسمتنا. افتح المنصة للاطلاع على أحدث الملفات المعتمدة.",
+                        url: "/marriage-ai-platform/"
+                    },
+                    headers: { Authorization: "Bearer " + sessionResult.data.session.access_token }
+                });
+                if (response.error) throw response.error;
+                if (response.data && response.data.error) throw new Error(response.data.error);
+                return response.data || {};
+            } catch (error) {
+                // لا نلغي اعتماد العضو إذا تعذر إرسال الإشعار؛ نسجل السبب للإدارة.
+                console.warn("تم اعتماد العضو لكن تعذر إرسال إشعار المشتركين:", error);
+                return { notificationError: error.message || "تعذر إرسال الإشعار" };
+            }
+        }
+
         async function checkForNewAdminRequests(isInitial) {
             if (!isAdminLogged || !adminNotificationsEnabled) return;
             try {
@@ -1733,7 +1758,15 @@ async function loadVisitorNotifications(markAsRead) {
             try {
                 var result = await supabaseClient.from("registration_requests").update({ status: "approved" }).eq("id", id);
                 if (result.error) throw result.error;
-                notifyUser("تم اعتماد الطلب بنجاح");
+                notifyUser("تم اعتماد الطلب بنجاح، جارٍ إشعار المشتركين");
+                var pushResult = await notifySubscribersAboutApprovedMember();
+                if (pushResult.notificationError) {
+                    console.warn("تعذر إرسال إشعار اعتماد العضو:", pushResult.notificationError);
+                    notifyUser("تم اعتماد العضو، لكن تعذر إرسال إشعار المشتركين. راجع إعدادات الإشعارات.");
+                } else {
+                    var sentCount = Number(pushResult.sent || 0);
+                    notifyUser("تم اعتماد العضو وإرسال الإشعار إلى " + sentCount + " جهاز/أجهزة مشتركة");
+                }
                 loadRegistrationRequests();
             } catch (err) { alert("تعذر الاعتماد: " + err.message); }
         }
@@ -1901,7 +1934,14 @@ async function loadVisitorNotifications(markAsRead) {
             try {
                 var result = await supabaseClient.from("registration_requests").insert(payload);
                 if (result.error) throw result.error;
-                notifyUser("تمت إضافة العضو واعتماده: " + code);
+                notifyUser("تمت إضافة العضو واعتماده: " + code + "، جارٍ إشعار المشتركين");
+                var pushResult = await notifySubscribersAboutApprovedMember();
+                if (pushResult.notificationError) {
+                    console.warn("تمت إضافة العضو لكن تعذر إرسال إشعار المشتركين:", pushResult.notificationError);
+                    notifyUser("تمت إضافة العضو واعتماده، لكن تعذر إرسال إشعار المشتركين.");
+                } else {
+                    notifyUser("تمت إضافة العضو واعتماده وإرسال الإشعار إلى " + Number(pushResult.sent || 0) + " جهاز/أجهزة مشتركة");
+                }
                 toggleAddMemberModal(false);
                 this.reset();
                 loadRegistrationRequests();
