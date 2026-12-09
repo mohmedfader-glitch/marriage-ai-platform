@@ -183,7 +183,7 @@
                                 <div><label for="visitor-display-name" class="block text-sm font-bold text-emerald-950 mb-1">الاسم بالكامل</label><input id="visitor-display-name" type="text" autocomplete="name" placeholder="اكتب اسمك" class="w-full p-3 rounded-xl border border-gray-300 bg-white"></div>
                                 <div><label for="visitor-nickname" class="block text-sm font-bold text-emerald-950 mb-1">الاسم المستعار (يظهر للزوار)</label><input id="visitor-nickname" type="text" autocomplete="nickname" placeholder="اختر اسمًا مستعارًا" class="w-full p-3 rounded-xl border border-gray-300 bg-white"><p class="text-xs text-emerald-700 mt-1">هذا الاسم هو الذي سيظهر على صفحتك بدلًا من اسمك الحقيقي.</p></div>
                                 <div><label for="visitor-role" class="block text-sm font-bold text-emerald-950 mb-1">نوع الحساب</label><select id="visitor-role" class="w-full p-3 rounded-xl border border-gray-300 bg-white"><option value="" selected disabled>اختر نوع الحساب</option><option value="groom">شاب / رجل</option><option value="bride">فتاة / سيدة</option></select></div>
-                                <div><label for="visitor-birth-date" class="block text-sm font-bold text-emerald-950 mb-1">تاريخ الميلاد</label><input id="visitor-birth-date" type="date" autocomplete="bday" class="w-full p-3 rounded-xl border border-gray-300 bg-white text-left" dir="ltr"></div>
+                                <div><label for="visitor-age" class="block text-sm font-bold text-emerald-950 mb-1">العمر</label><input id="visitor-age" type="number" inputmode="numeric" min="18" max="100" step="1" placeholder="اكتب عمرك بالسنوات" class="w-full p-3 rounded-xl border border-gray-300 bg-white text-right" dir="rtl"></div>
                             </div>
                             <div><label for="visitor-email" class="block text-sm font-bold text-emerald-950 mb-1">البريد الإلكتروني</label><input id="visitor-email" type="email" autocomplete="email" placeholder="أدخل بريدك الإلكتروني" class="w-full p-3 rounded-xl border border-gray-300 bg-white text-left" dir="ltr"></div>
                             <div><label for="visitor-password" class="block text-sm font-bold text-emerald-950 mb-1">كلمة المرور التي تختارها</label><input id="visitor-password" type="password" autocomplete="new-password" minlength="6" required placeholder="6 أحرف على الأقل" class="w-full p-3 rounded-xl border border-gray-300 bg-white text-left" dir="ltr"></div>
@@ -1328,21 +1328,21 @@ async function loadVisitorNotifications(markAsRead) {
                     const displayName = profile.display_name || existing.display_name || existing.full_name || existing.name || "";
                     const nickname = profile.nickname || existing.nickname || "";
                     const role = profile.role || existing.role || "";
-                    const birthDate = profile.birth_date || existing.birth_date || "";
+                    const age = profile.age || existing.age || "";
                     const nameInput = document.getElementById("visitor-display-name");
                     const nicknameInput = document.getElementById("visitor-nickname");
                     const roleInput = document.getElementById("visitor-role");
-                    const birthDateInput = document.getElementById("visitor-birth-date");
+                    const ageInput = document.getElementById("visitor-age");
                     const emailInput = document.getElementById("visitor-email");
                     if (nameInput && displayName) nameInput.value = displayName;
                     if (nicknameInput && nickname) nicknameInput.value = nickname;
                     if (roleInput) roleInput.value = ["bride", "groom"].includes(role) ? role : "";
-                    if (birthDateInput && birthDate) birthDateInput.value = birthDate;
+                    if (ageInput && age) ageInput.value = age;
                     if (emailInput && user.email) emailInput.value = user.email;
                     const accountPanel = document.getElementById("visitor-account-panel");
                     const saveButton = document.getElementById("visitor-google-profile-save");
                     const message = document.getElementById("visitor-account-message");
-                    if (displayName && nickname && ["bride", "groom"].includes(role) && birthDate) {
+                    if (displayName && nickname && ["bride", "groom"].includes(role) && age) {
                         const visitorNameField = document.getElementById("v-name");
                         const welcomeName = document.getElementById("visitor-welcome-name");
                         const formPanel = document.getElementById("visitor-form-panel");
@@ -1357,7 +1357,7 @@ async function loadVisitorNotifications(markAsRead) {
                         const registrationFields = document.getElementById("visitor-registration-fields");
                         if (registrationFields) registrationFields.classList.remove("hidden");
                         if (saveButton) saveButton.classList.remove("hidden");
-                        if (message) { message.textContent = "أكمل بيانات ملفك لأول مرة: الاسم والاسم المستعار والنوع وتاريخ الميلاد."; message.style.color = "#047857"; }
+                        if (message) { message.textContent = "أكمل بيانات ملفك لأول مرة: الاسم والاسم المستعار والنوع والعمر."; message.style.color = "#047857"; }
                     }
                 }, 0);
             }
@@ -1393,12 +1393,13 @@ async function loadVisitorNotifications(markAsRead) {
             const name = document.getElementById("visitor-display-name")?.value.trim() || "";
             const nickname = document.getElementById("visitor-nickname")?.value.trim() || "";
             const role = document.getElementById("visitor-role")?.value || "";
-            const birthDate = document.getElementById("visitor-birth-date")?.value || "";
+            const age = Number(document.getElementById("visitor-age")?.value || 0);
             const message = document.getElementById("visitor-account-message");
-            if (!name || !nickname || !["bride", "groom"].includes(role) || !birthDate) { if (message) { message.textContent = "أكمل الاسم والاسم المستعار والنوع وتاريخ الميلاد."; message.style.color = "#dc2626"; } return; }
+            if (!name || !nickname || !["bride", "groom"].includes(role) || !age) { if (message) { message.textContent = "أكمل الاسم والاسم المستعار والنوع والعمر."; message.style.color = "#dc2626"; } return; }
+            if (!Number.isInteger(age) || age < 18 || age > 100) { if (message) { message.textContent = "اكتب عمرًا صحيحًا من 18 إلى 100 سنة."; message.style.color = "#dc2626"; } return; }
             const button = document.getElementById("visitor-google-profile-save");
             if (button) { button.disabled = true; button.textContent = "جارٍ حفظ البيانات..."; }
-            const { error } = await supabaseClient.auth.updateUser({ data: { display_name: name, nickname: nickname, role: role, birth_date: birthDate } });
+            const { error } = await supabaseClient.auth.updateUser({ data: { display_name: name, nickname: nickname, role: role, age: age } });
             if (error) { if (message) { message.textContent = "تعذر حفظ البيانات: " + error.message; message.style.color = "#dc2626"; } if (button) { button.disabled = false; button.textContent = "حفظ بيانات الحساب ومتابعة"; } return; }
             const visitorNameField = document.getElementById("v-name");
             const welcomeName = document.getElementById("visitor-welcome-name");
@@ -1433,16 +1434,16 @@ async function loadVisitorNotifications(markAsRead) {
             const nameInput = document.getElementById("visitor-display-name");
             const nicknameInput = document.getElementById("visitor-nickname");
             const roleInput = document.getElementById("visitor-role");
-            const birthDateInput = document.getElementById("visitor-birth-date");
+            const ageInput = document.getElementById("visitor-age");
             const emailInput = document.getElementById("visitor-email");
             const passwordInput = document.getElementById("visitor-password");
             const confirmInput = document.getElementById("visitor-password-confirm");
             const message = document.getElementById("visitor-account-message");
-            if (!nameInput || !nicknameInput || !roleInput || !birthDateInput || !emailInput || !passwordInput || !confirmInput || !message) { alert("بعض حقول التسجيل غير موجودة في الصفحة."); return; }
+            if (!nameInput || !nicknameInput || !roleInput || !ageInput || !emailInput || !passwordInput || !confirmInput || !message) { alert("بعض حقول التسجيل غير موجودة في الصفحة."); return; }
             const name = nameInput.value.trim();
             const nickname = nicknameInput.value.trim();
             const role = roleInput.value;
-            const birthDate = birthDateInput.value;
+            const age = Number(ageInput.value);
             // تنظيف البريد من علامات اتجاه الكتابة والمحارف المخفية التي قد تصل مع النسخ واللصق
             const email = (emailInput.value || "")
                 .normalize("NFKC")
@@ -1452,7 +1453,8 @@ async function loadVisitorNotifications(markAsRead) {
             emailInput.value = email;
             const password = passwordInput.value;
             const confirmPassword = confirmInput.value;
-            if (!name || !nickname || !role || !birthDate || !email || !password || !confirmPassword) { message.textContent = "من فضلك أكمل جميع البيانات، بما فيها تاريخ الميلاد."; message.style.color = "#dc2626"; return; }
+            if (!name || !nickname || !role || !age || !email || !password || !confirmPassword) { message.textContent = "من فضلك أكمل جميع البيانات، بما فيها العمر."; message.style.color = "#dc2626"; return; }
+            if (!Number.isInteger(age) || age < 18 || age > 100) { message.textContent = "اكتب عمرًا صحيحًا من 18 إلى 100 سنة."; message.style.color = "#dc2626"; ageInput.focus(); return; }
             const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
             if (!emailPattern.test(email)) { message.textContent = "اكتب بريدًا إلكترونيًا صحيحًا مثل name@gmail.com، وتأكد من عدم وجود مسافات."; message.style.color = "#dc2626"; emailInput.focus(); return; }
             if (!["bride", "groom"].includes(role)) { message.textContent = "اختر نوع الحساب بشكل صحيح."; message.style.color = "#dc2626"; return; }
@@ -1464,7 +1466,7 @@ async function loadVisitorNotifications(markAsRead) {
             if (button) { button.disabled = true; button.textContent = "جارٍ إنشاء الحساب..."; }
             message.textContent = "جارٍ إنشاء الحساب..."; message.style.color = "#047857";
             try {
-                const { data, error } = await supabaseClient.auth.signUp({ email: email, password: password, options: { data: { display_name: name, nickname: nickname, role: role, birth_date: birthDate }, emailRedirectTo: window.location.origin + window.location.pathname } });
+                const { data, error } = await supabaseClient.auth.signUp({ email: email, password: password, options: { data: { display_name: name, nickname: nickname, role: role, age: age }, emailRedirectTo: window.location.origin + window.location.pathname } });
                 if (error) throw error;
                 if (data && data.session) {
                     message.textContent = "تم إنشاء الحساب وتسجيل الدخول بنجاح."; message.style.color = "#047857";
